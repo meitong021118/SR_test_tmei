@@ -1,0 +1,143 @@
+{
+  "architecture": ["lop2", "lop3", "vlop", "lop4"],
+  "lop2": {
+      "sadl2torch": {
+        "base_model_sadl_i": "/src/models/nnlf_lop2_model_int16.sadl",
+        "base_model_torch": "../common/resources/nnlf_lop2_model.pt",
+        "base_model_quantizers": "../common/resources/nnlf_lop2_quantizers.json",
+        "base_model_params_to_new": "../common/resources/nnlf_lop2_params_to_new_model.json"
+      },
+      "decoder_bin": "/path/to/decoder/bin",
+      "intra_filters": "/path/to/intra/filters",
+      "dataset": {
+        "orig_path": "/path/to/dataset/orig",
+        "deco_path": "/path/to/dataset/deco",
+        "bit-depth": 10,
+        "data_cfg": "resources/datasets/jvet.json"
+      },
+      "nnvc": {
+        "log": "log_dec.txt",
+        "bs": "bs.yuv",
+        "rec": "rec_before_dbf.yuv",
+        "pred": "pred.yuv",
+        "ipb": "bpm.yuv"
+      },
+      "training": {
+        "output_path": "/path/to/output",
+        "num_models": 1,
+        "batch-size": 64,
+        "block-size": 128,
+        "pad-size": 8,
+        "min-tid": 0,
+        "num_layers": 106,
+        "slice-type": "*",
+        "input-keys": ["rec_before_dbf_Y", "rec_before_dbf_U", "rec_before_dbf_V", "pred_Y", "pred_U", "pred_V", "bs_Y", "bs_U", "bs_V", "ipb_Y"],
+        "label-keys": ["orig_Y", "orig_U", "orig_V", "mask_Y", "mask_U", "mask_V"]
+    }
+  },
+  "lop3": {
+    "sadl2torch": {
+      "base_model_sadl_i": "/src/models/nnlf_lop3_model_int16.sadl",
+      "base_model_torch": "../common/resources/nnlf_lop3_model.pt",
+      "base_model_quantizers": "../common/resources/nnlf_lop3_quantizers.json",
+      "base_model_params_to_new": "../common/resources/nnlf_lop3_params_to_new_model.json"
+    },
+    "decoder_bin": "/path/to/decoder/bin",
+    "intra_filters": "/path/to/intra/filters",
+    "dataset": {
+      "orig_path": "/path/to/dataset/orig",
+      "deco_path": "/path/to/dataset/deco",
+      "bit-depth": 10,
+      "data_cfg": "resources/datasets/jvet.json"
+    },
+    "nnvc": {
+      "log": "log_dec.txt",
+      "bs": "bs.yuv",
+      "rec": "rec_before_dbf.yuv",
+      "pred": "pred.yuv",
+      "ipb": "bpm.yuv"
+    },
+    "training": {
+      "output_path": "/path/to/output",
+      "num_models": 1,
+      "batch-size": 64,
+      "block-size": 128,
+      "pad-size": 8,
+      "min-tid": 0,
+      "num_layers": 84,
+      "slice-type": "*",
+      "input-keys": ["rec_before_dbf_Y", "rec_before_dbf_U", "rec_before_dbf_V", "pred_Y", "pred_U", "pred_V", "bs_Y", "bs_U", "bs_V", "ipb_Y"],
+      "label-keys": ["orig_Y", "orig_U", "orig_V", "mask_Y", "mask_U", "mask_V"]
+    }
+  },
+  "vlop": {
+    "sadl2torch": {
+      "base_model_sadl_i": "/src/models/nnlf_vlop_model_int16.sadl",
+      "base_model_torch": "../common/resources/nnlf_vlop_model.pt",
+      "base_model_quantizers": "../common/resources/nnlf_vlop_quantizers.json",
+      "base_model_params_to_new": "../common/resources/nnlf_vlop_params_to_new_model.json"
+    },
+    "decoder_bin": "/path/to/decoder/bin",
+    "intra_filters": "/path/to/intra/filters",
+    "dataset": {
+      "orig_path": "/path/to/dataset/orig",
+      "deco_path": "/path/to/dataset/deco",
+      "bit-depth": 10,
+      "data_cfg": "resources/datasets/jvet.json"
+    },
+    "nnvc": {
+      "log": "log_dec.txt",
+      "bs": "bs.yuv",
+      "rec": "rec_before_dbf.yuv",
+      "pred": "pred.yuv",
+      "ipb": "bpm.yuv"
+    },
+    "training": {
+      "output_path": "/path/to/output",
+      "num_models": 1,
+      "batch-size": 64,
+      "block-size": 128,
+      "pad-size": 8,
+      "min-tid": 0,
+      "num_layers": 53,
+      "slice-type": "*",
+      "input-keys": ["rec_before_dbf_Y", "rec_before_dbf_U", "rec_before_dbf_V", "pred_Y", "pred_U", "pred_V", "bs_Y", "bs_U", "bs_V", "ipb_Y"],
+      "label-keys": ["orig_Y", "orig_U", "orig_V", "mask_Y", "mask_U", "mask_V"]
+    }
+  },
+  "lop4": {
+    "sadl2torch": {
+      "base_model_sadl_i": "/src/models/nnlf_lop4_model_int16.sadl",
+      "base_model_torch": "../common/resources/nnlf_lop4_model.pt",
+      "base_model_quantizers": "../common/resources/nnlf_lop4_quantizers.json",
+      "base_model_params_to_new": "../common/resources/nnlf_lop4_params_to_new_model.json"
+    },
+    "decoder_bin": "/path/to/decoder/bin",
+    "intra_filters": "/path/to/intra/filters",
+    "dataset": {
+      "orig_path": "/path/to/dataset/orig",
+      "deco_path": "/path/to/dataset/deco",
+      "bit-depth": 10,
+      "data_cfg": "resources/datasets/jvet.json"
+    },
+    "nnvc": {
+      "log": "log_dec.txt",
+      "bs": "bs.yuv",
+      "rec": "rec_before_dbf.yuv",
+      "pred": "pred.yuv",
+      "ipb": "bpm.yuv"
+    },
+    "training": {
+      "output_path": "/path/to/output",
+      "num_models": 1,
+      "batch-size": 64,
+      "block-size": 128,
+      "pad-size": 8,
+      "min-tid": 0,
+      "num_layers": 88,
+      "slice-type": "*",
+      "input-keys": ["rec_before_dbf_Y", "rec_before_dbf_U", "rec_before_dbf_V", "pred_Y", "pred_U", "pred_V", "bs_Y", "bs_U", "bs_V", "ipb_Y"],
+      "label-keys": ["orig_Y", "orig_U", "orig_V", "mask_Y", "mask_U", "mask_V"]
+    }
+  }
+}

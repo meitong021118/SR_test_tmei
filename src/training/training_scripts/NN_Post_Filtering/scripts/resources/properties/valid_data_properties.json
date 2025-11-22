@@ -1,0 +1,158 @@
+{
+    "A1_Tango": {
+        "width": 3840,
+        "height": 2160,
+        "frames": 294,
+        "fps": 60
+    },
+    "A1_FoodMarket": {
+        "width": 3840,
+        "height": 2160,
+        "frames": 300,
+        "fps": 60
+    },
+    "A1_CampfireParty": {
+        "width": 3840,
+        "height": 2160,
+        "frames": 300,
+        "fps": 30
+    },
+    "A2_CatRobot": {
+        "width": 3840,
+        "height": 2160,
+        "frames": 300,
+        "fps": 60
+    },
+    "A2_DaylightRoad": {
+        "width": 3840,
+        "height": 2160,
+        "frames": 300,
+        "fps": 60
+    },
+    "A2_ParkRunning": {
+        "width": 3840,
+        "height": 2160,
+        "frames": 300,
+        "fps": 50
+    },
+    "B_MarketPlace": {
+        "width": 1920,
+        "height": 1080,
+        "frames": 600,
+        "fps": 60
+    },
+    "B_RitualDance": {
+        "width": 1920,
+        "height": 1080,
+        "frames": 600,
+        "fps": 60
+    },
+    "B_Cactus": {
+        "width": 1920,
+        "height": 1080,
+        "frames": 500,
+        "fps": 50
+    },
+    "B_BasketBallDrive": {
+        "width": 1920,
+        "height": 1080,
+        "frames": 500,
+        "fps": 50
+    },
+    "B_BQTerrace": {
+        "width": 1920,
+        "height": 1080,
+        "frames": 600,
+        "fps": 60
+    },
+    "C_BasketballDrill": {
+        "width": 832,
+        "height": 480,
+        "frames": 500,
+        "fps": 50
+    },
+    "C_BQMall": {
+        "width": 832,
+        "height": 480,
+        "frames": 600,
+        "fps": 60
+    },
+    "C_PartyScene": {
+        "width": 832,
+        "height": 480,
+        "frames": 500,
+        "fps": 50
+    },
+    "C_RaceHorses_big": {
+        "width": 832,
+        "height": 480,
+        "frames": 300,
+        "fps": 30
+    },
+    "D_BasketBallPass": {
+        "width": 416,
+        "height": 240,
+        "frames": 500,
+        "fps": 50
+    },
+    "D_BQSquare": {
+        "width": 416,
+        "height": 240,
+        "frames": 600,
+        "fps": 60
+    },
+    "D_BlowingBubbles": {
+        "width": 416,
+        "height": 240,
+        "frames": 500,
+        "fps": 50
+    },
+    "D_RaceHorses_s": {
+        "width": 416,
+        "height": 240,
+        "frames": 300,
+        "fps": 30
+    },
+    "E_FourPeople": {
+        "width": 1280,
+        "height": 720,
+        "frames": 600,
+        "fps": 60
+    },
+    "E_Johnny": {
+        "width": 1280,
+        "height": 720,
+        "frames": 600,
+        "fps": 60
+    },
+    "E_KristenAndSara": {
+        "width": 1280,
+        "height": 720,
+        "frames": 600,
+        "fps": 60
+    },
+    "F_BBDrillText": {
+        "width": 832,
+        "height": 480,
+        "frames": 500,
+        "fps": 50
+    },
+    "F_ArenaOfValor": {
+        "width": 1920,
+        "height": 1080,
+        "frames": 600,
+        "fps": 60
+    },
+    "F_SlideEditing": {
+        "width": 1280,
+        "height": 720,
+        "frames": 300,
+        "fps": 30
+    },
+    "F_SlideShow": {
+        "width": 1280,
+        "height": 720,
+        "frames": 500,
+        "fps": 20
+    }
+}

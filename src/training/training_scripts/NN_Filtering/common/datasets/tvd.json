@@ -1,0 +1,183 @@
+{
+  "Bamboo_3840x2160_25fps_10bit_420.yuv": {
+    "md5": "417ec97fde7e7d555d47635c08b0511a",
+    "width": 3840,
+    "height": 2160,
+    "bitdepth": 10,
+    "frame_count": 65,
+    "framerate": 25,
+    "chromaformat": 420,
+    "poc": [ 2, 8, 16, 20, 26, 35, 40, 48, 51, 60 ]
+  },
+  "BlackBird_3840x2160_25fps_10bit_420.yuv": {
+    "md5": "3331bec30d2da445a3a45ad33f49bfcb",
+    "width": 3840,
+    "height": 2160,
+    "bitdepth": 10,
+    "frame_count": 65,
+    "framerate": 25,
+    "chromaformat": 420,
+    "poc": [ 2, 8, 16, 20, 26, 35, 40, 48, 51, 60 ]
+  },
+  "BoyDressing1_3840x2160_50fps_10bit_420.yuv": {
+    "md5": "5b26c09c918183a609612b22c24dd60f",
+    "width": 3840,
+    "height": 2160,
+    "bitdepth": 10,
+    "frame_count": 65,
+    "framerate": 50,
+    "chromaformat": 420,
+    "poc": [ 2, 8, 16, 20, 26, 35, 40, 48, 51, 60 ]
+  },
+  "BoyDressing2_3840x2160_50fps_10bit_420.yuv": {
+    "md5": "b6a54e698d1947c6ccb446127604bb22",
+    "width": 3840,
+    "height": 2160,
+    "bitdepth": 10,
+    "frame_count": 65,
+    "framerate": 50,
+    "chromaformat": 420,
+    "poc": [ 2, 8, 16, 20, 26, 35, 40, 48, 51, 60 ]
+  },
+  "BoyMakingUp1_3840x2160_50fps_10bit_420.yuv": {
+    "md5": "1cf02f40797f2929b164e3368dc19461",
+    "width": 3840,
+    "height": 2160,
+    "bitdepth": 10,
+    "frame_count": 65,
+    "framerate": 50,
+    "chromaformat": 420,
+    "poc": [ 2, 8, 16, 20, 26, 35, 40, 48, 51, 60 ]
+  },
+  "BoyMakingUp2_3840x2160_50fps_10bit_420.yuv": {
+    "md5": "a8374fe5e54202ba0b1125c51cf2edc1",
+    "width": 3840,
+    "height": 2160,
+    "bitdepth": 10,
+    "frame_count": 65,
+    "framerate": 50,
+    "chromaformat": 420,
+    "poc": [ 2, 8, 16, 20, 26, 35, 40, 48, 51, 60 ]
+  },
+  "BoyWithCostume_3840x2160_50fps_10bit_420.yuv": {
+    "md5": "65da41fe87b2d18cc196eeeb610acf57",
+    "width": 3840,
+    "height": 2160,
+    "bitdepth": 10,
+    "frame_count": 65,
+    "framerate": 50,
+    "chromaformat": 420,
+    "poc": [ 2, 8, 16, 20, 26, 35, 40, 48, 51, 60 ]
+  },
+  "BuildingTouristAttraction1_3840x2160_25fps_10bit_420.yuv": {
+    "md5": "f0f64b41408cd2e9e2be13b13c3f3e31",
+    "width": 3840,
+    "height": 2160,
+    "bitdepth": 10,
+    "frame_count": 65,
+    "framerate": 25,
+    "chromaformat": 420,
+    "poc": [ 2, 8, 16, 20, 26, 35, 40, 48, 51, 60 ]
+  },
+  "BuildingTouristAttraction2_3840x2160_25fps_10bit_420.yuv": {
+    "md5": "c5bec9db9f784341de5c3e12a3d81e81",
+    "width": 3840,
+    "height": 2160,
+    "bitdepth": 10,
+    "frame_count": 65,
+    "framerate": 25,
+    "chromaformat": 420,
+    "poc": [ 2, 8, 16, 20, 26, 35, 40, 48, 51, 60 ]
+  },
+  "BuildingTouristAttraction3_3840x2160_25fps_10bit_420.yuv": {
+    "md5": "8e721df7912a0591f96af27dbcf5b8b2",
+    "width": 3840,
+    "height": 2160,
+    "bitdepth": 10,
+    "frame_count": 65,
+    "framerate": 25,
+    "chromaformat": 420,
+    "poc": [ 2, 8, 16, 20, 26, 35, 40, 48, 51, 60 ]
+  },
+  "CableCar_3840x2160_25fps_10bit_420.yuv": {
+    "md5": "6972cbf995811bdfee5e57c72cab2c2d",
+    "width": 3840,
+    "height": 2160,
+    "bitdepth": 10,
+    "frame_count": 65,
+    "framerate": 25,
+    "chromaformat": 420,
+    "poc": [ 2, 8, 16, 20, 26, 35, 40, 48, 51, 60 ]
+  },
+  "ChefCooking1_3840x2160_25fps_10bit_420.yuv": {
+    "md5": "dff50209498f70582c24645771d1ff46",
+    "width": 3840,
+    "height": 2160,
+    "bitdepth": 10,
+    "frame_count": 65,
+    "framerate": 25,
+    "chromaformat": 420,
+    "poc": [ 2, 8, 16, 20, 26, 35, 40, 48, 51, 60 ]
+  },
+  "ChefCooking2_3840x2160_25fps_10bit_420.yuv": {
+    "md5": "a4c829b6733373ad16403c8443d2c5d3",
+    "width": 3840,
+    "height": 2160,
+    "bitdepth": 10,
+    "frame_count": 65,
+    "framerate": 25,
+    "chromaformat": 420,
+    "poc": [ 2, 8, 16, 20, 26, 35, 40, 48, 51, 60 ]
+  },
+  "ChefCooking3_3840x2160_25fps_10bit_420.yuv": {
+    "md5": "1ed3426a5a01dcaeca80765ca8f16953",
+    "width": 3840,
+    "height": 2160,
+    "bitdepth": 10,
+    "frame_count": 65,
+    "framerate": 25,
+    "chromaformat": 420,
+    "poc": [ 2, 8, 16, 20, 26, 35, 40, 48, 51, 60 ]
+  },
+  "ChefCooking4_3840x2160_25fps_10bit_420.yuv": {
+    "md5": "a53124f490022c8e691747c716fea2b2",
+    "width": 3840,
+    "height": 2160,
+    "bitdepth": 10,
+    "frame_count": 65,
+    "framerate": 25,
+    "chromaformat": 420,
+    "poc": [ 2, 8, 16, 20, 26, 35, 40, 48, 51, 60 ]
+  },
+  "ChefCooking5_3840x2160_25fps_10bit_420.yuv": {
+    "md5": "b945fe16177af5f9c6415f634daa784d",
+    "width": 3840,
+    "height": 2160,
+    "bitdepth": 10,
+    "frame_count": 65,
+    "framerate": 25,
+    "chromaformat": 420,
+    "poc": [ 2, 8, 16, 20, 26, 35, 40, 48, 51, 60 ]
+  },
+  "ChefCuttingUp1_3840x2160_25fps_10bit_420.yuv": {
+    "md5": "c276467df09918cdd664fcc945902109",
+    "width": 3840,
+    "height": 2160,
+    "bitdepth": 10,
+    "frame_count": 65,
+    "framerate": 25,
+    "chromaformat": 420,
+    "poc": [ 2, 8, 16, 20, 26, 35, 40, 48, 51, 60 ]
+  },
+  "ChefCuttingUp2_3840x2160_25fps_10bit_420.yuv": {
+    "md5": "ba983c9e6098e8cca9ea0fea785133a5",
+    "width": 3840,
+    "height": 2160,
+    "bitdepth": 10,
+    "frame_count": 65,
+    "framerate": 25,
+    "chromaformat": 420,
+    "poc": [ 2, 8, 16, 20, 26, 35, 40, 48, 51, 60 ]
+  }
+}
+

@@ -1,0 +1,57 @@
+{    
+ "stage1": {
+  "encdec": {
+    "vtm_option": "--NnsrModelName=default_rpr --ScalingRatioHor=2 --ScalingRatioVer=2 --FractionNumFrames=1 --UpscaledOutput=2",
+    "vtm_dec_option": "--NnsrModelName=default_rpr --UpscaledOutput=2"
+  },
+  "encdec_valid": {
+    "vtm_option": "--NnsrModelName=default_rpr --ScalingRatioHor=2 --ScalingRatioVer=2 --FractionNumFrames=1 --UpscaledOutput=2",
+    "vtm_dec_option": "--NnsrModelName=default_rpr --UpscaledOutput=2"
+  }
+ },
+
+
+ "stage2": {
+  "encdec_bvi": {
+    "vtm_option": "--NnsrModelName=default_rpr --ScalingRatioHor=2 --ScalingRatioVer=2 --FractionNumFrames=1 --UpscaledOutput=2",
+    "vtm_dec_option": "--UpscaledOutput=2"
+  },
+  "encdec_bvi_valid": {
+    "vtm_option": "--NnsrModelName=default_rpr --ScalingRatioHor=2 --ScalingRatioVer=2 --FractionNumFrames=1 --UpscaledOutput=2",
+    "vtm_dec_option": "--NnsrModelName=default_rpr --UpscaledOutput=2"
+  },
+  "encdec_tvd": {
+    "vtm_option": "--NnsrModelName=default_rpr --ScalingRatioHor=2 --ScalingRatioVer=2 --FractionNumFrames=1 --UpscaledOutput=2",
+    "vtm_dec_option": "--NnsrModelName=default_rpr --UpscaledOutput=2"
+  },
+  "encdec_tvd_valid": {
+    "vtm_option": "--NnsrModelName=default_rpr --ScalingRatioHor=2 --ScalingRatioVer=2 --FractionNumFrames=1 --UpscaledOutput=2",
+    "vtm_dec_option": "--NnsrModelName=default_rpr --UpscaledOutput=2"
+  }
+ },
+ 
+ 
+ "stage3": {
+  "training": {
+   "mse_epoch": 58,
+   "max_epochs": 60,
+   "component_loss_weightings": [
+    12,
+    2
+   ],
+   "dataloader": {
+    "batch_size": 128
+   },
+   "optimizer": {
+    "lr": 0.0004
+   },
+   "lr_scheduler": {
+    "milestones": [
+    55,
+    57,
+    58
+    ]
+   }
+  }
+ }
+}

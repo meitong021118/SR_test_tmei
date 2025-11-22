@@ -1,0 +1,1 @@
+/usr/bin/c++  -ffast-math -Wall -fstrict-aliasing   CMakeFiles/naive_quantization.dir/naive_quantization.cpp.o  -o naive_quantization 

@@ -1,0 +1,23 @@
+{
+  "DryRedPepper_3840x2160_25fps_10bit_420.yuv": {
+    "md5": "ebc91939ee9c73633f2723893b0362b1",
+    "width": 3840,
+    "height": 2160,
+    "bitdepth": 10,
+    "frame_count": 65,
+    "framerate": 25,
+    "chromaformat": 420,
+    "poc": [ 2, 8, 16, 20, 26, 35, 40, 48, 51, 60 ]
+  },
+  "FilmMachine_3840x2160_25fps_10bit_420.yuv": {
+    "md5": "5aa6f9b5f6e33f871b025284e3921872",
+    "width": 3840,
+    "height": 2160,
+    "bitdepth": 10,
+    "frame_count": 65,
+    "framerate": 25,
+    "chromaformat": 420,
+    "poc": [ 2, 8, 16, 20, 26, 35, 40, 48, 51, 60 ]
+  }
+}
+

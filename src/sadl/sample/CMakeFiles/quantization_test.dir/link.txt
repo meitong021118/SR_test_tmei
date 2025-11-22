@@ -1,0 +1,1 @@
+/usr/bin/c++  -ffast-math -Wall -fstrict-aliasing   CMakeFiles/quantization_test.dir/quantization_test.cpp.o  -o quantization_test 

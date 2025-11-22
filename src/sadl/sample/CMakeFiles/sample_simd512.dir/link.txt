@@ -1,0 +1,1 @@
+/usr/bin/c++  -ffast-math -Wall -fstrict-aliasing   CMakeFiles/sample_simd512.dir/sample.cpp.o  -o sample_simd512 

@@ -1,0 +1,5004 @@
+diff --git a/config.py b/config.py
+index 720fc1f..7b68b92 100755
+--- a/config.py
++++ b/config.py
+@@ -52,7 +52,7 @@ def TEMPORAL_CONTEXT(): return True
+ #def OPT_QP(): return False
+ def OPT_QP(): return True
+ 
+-#def SPARSE(): return False
++# def SPARSE(): return False
+ def SPARSE(): return True
+ 
+ # Use center PUT for temporal contexts in UC14A
+diff --git a/framework/mpeg_applications/tf_custom/__init__.py b/framework/mpeg_applications/tf_custom/__init__.py
+new file mode 100644
+index 0000000..79faef8
+--- /dev/null
++++ b/framework/mpeg_applications/tf_custom/__init__.py
+@@ -0,0 +1,57 @@
++# The copyright in this software is being made available under the BSD
++# License, included below. This software may be subject to other third party
++# and contributor rights, including patent rights, and no such rights are
++# granted under this license.
++#
++# Copyright (c) 2010-2022, ITU/ISO/IEC
++# All rights reserved.
++#
++# Redistribution and use in source and binary forms, with or without
++# modification, are permitted provided that the following conditions are met:
++#  * Redistributions of source code must retain the above copyright notice,
++#    this list of conditions and the following disclaimer.
++#  * Redistributions in binary form must reproduce the above copyright notice,
++#    this list of conditions and the following disclaimer in the documentation
++#    and/or other materials provided with the distribution.
++#  * Neither the name of the ITU/ISO/IEC nor the names of its contributors may
++#    be used to endorse or promote products derived from this software without
++#    specific prior written permission.
++#
++# THIS SOFTWARE IS PROVIDED BY THE COPYRIGHT HOLDERS AND CONTRIBUTORS "AS IS"
++# AND ANY EXPRESS OR IMPLIED WARRANTIES, INCLUDING, BUT NOT LIMITED TO, THE
++# IMPLIED WARRANTIES OF MERCHANTABILITY AND FITNESS FOR A PARTICULAR PURPOSE
++# ARE DISCLAIMED. IN NO EVENT SHALL THE COPYRIGHT HOLDER OR CONTRIBUTORS
++# BE LIABLE FOR ANY DIRECT, INDIRECT, INCIDENTAL, SPECIAL, EXEMPLARY, OR
++# CONSEQUENTIAL DAMAGES (INCLUDING, BUT NOT LIMITED TO, PROCUREMENT OF
++# SUBSTITUTE GOODS OR SERVICES; LOSS OF USE, DATA, OR PROFITS; OR BUSINESS
++# INTERRUPTION) HOWEVER CAUSED AND ON ANY THEORY OF LIABILITY, WHETHER IN
++# CONTRACT, STRICT LIABILITY, OR TORT (INCLUDING NEGLIGENCE OR OTHERWISE)
++# ARISING IN ANY WAY OUT OF THE USE OF THIS SOFTWARE, EVEN IF ADVISED OF
++# THE POSSIBILITY OF SUCH DAMAGE.
++#
++
++
++class Colour:
++    Y = 0
++    Cb = 1
++    Cr = 2
++    YCbCr = 3
++    NUM_COLOURS = 4
++
++
++class Metric:
++    LOSS = 0
++    PSNR = 1
++    DELTA_PSNR_WRT_VTM = 2
++    DELTA_PSNR_WRT_BASE = 3
++    NUM_METRICS = 4
++
++
++COLOUR_LABEL = {Colour.Y: "Y", Colour.Cb: "Cb", Colour.Cr: "Cr", Colour.YCbCr: "YCbCr"}
++COLOUR_WEIGHTS = {Colour.Y: 4.0 / 6.0, Colour.Cb: 1.0 / 6.0, Colour.Cr: 1.0 / 6.0}
++METRIC_LABEL = {
++    Metric.LOSS: "Loss",
++    Metric.PSNR: "PSNR",
++    Metric.DELTA_PSNR_WRT_VTM: "dPSNR_wrt_VTM",
++    Metric.DELTA_PSNR_WRT_BASE: "dPSNR_wrt_base",
++}
+diff --git a/framework/mpeg_applications/tf_custom/dataset.py b/framework/mpeg_applications/tf_custom/dataset.py
+new file mode 100644
+index 0000000..0780f81
+--- /dev/null
++++ b/framework/mpeg_applications/tf_custom/dataset.py
+@@ -0,0 +1,600 @@
++# The copyright in this software is being made available under the BSD
++# License, included below. This software may be subject to other third party
++# and contributor rights, including patent rights, and no such rights are
++# granted under this license.
++#
++# Copyright (c) 2010-2022, ITU/ISO/IEC
++# All rights reserved.
++#
++# Redistribution and use in source and binary forms, with or without
++# modification, are permitted provided that the following conditions are met:
++#  * Redistributions of source code must retain the above copyright notice,
++#    this list of conditions and the following disclaimer.
++#  * Redistributions in binary form must reproduce the above copyright notice,
++#    this list of conditions and the following disclaimer in the documentation
++#    and/or other materials provided with the distribution.
++#  * Neither the name of the ITU/ISO/IEC nor the names of its contributors may
++#    be used to endorse or promote products derived from this software without
++#    specific prior written permission.
++#
++# THIS SOFTWARE IS PROVIDED BY THE COPYRIGHT HOLDERS AND CONTRIBUTORS "AS IS"
++# AND ANY EXPRESS OR IMPLIED WARRANTIES, INCLUDING, BUT NOT LIMITED TO, THE
++# IMPLIED WARRANTIES OF MERCHANTABILITY AND FITNESS FOR A PARTICULAR PURPOSE
++# ARE DISCLAIMED. IN NO EVENT SHALL THE COPYRIGHT HOLDER OR CONTRIBUTORS
++# BE LIABLE FOR ANY DIRECT, INDIRECT, INCIDENTAL, SPECIAL, EXEMPLARY, OR
++# CONSEQUENTIAL DAMAGES (INCLUDING, BUT NOT LIMITED TO, PROCUREMENT OF
++# SUBSTITUTE GOODS OR SERVICES; LOSS OF USE, DATA, OR PROFITS; OR BUSINESS
++# INTERRUPTION) HOWEVER CAUSED AND ON ANY THEORY OF LIABILITY, WHETHER IN
++# CONTRACT, STRICT LIABILITY, OR TORT (INCLUDING NEGLIGENCE OR OTHERWISE)
++# ARISING IN ANY WAY OUT OF THE USE OF THIS SOFTWARE, EVEN IF ADVISED OF
++# THE POSSIBILITY OF SUCH DAMAGE.
++#
++
++import random
++from pathlib import Path
++from typing import List, Optional, Tuple, Union
++
++import numpy as np
++import tensorflow as tf
++
++from framework.mpeg_applications.tf_custom.file_system import (
++    check_directory,
++    list_dirs,
++    list_selected_dirs,
++    read_json_file,
++)
++from framework.mpeg_applications.tf_custom.image_ops import (
++    extract_patches,
++    extract_random_patches,
++    interleave_image,
++    pad_image,
++    read_image,
++)
++
++
++class Dataset:
++    def __init__(
++        self,
++        root_dir: str,
++        properties_file: str,
++        sequence_qps: Union[Tuple[str], List[str]],
++        bit_depth: int,
++        block_size: int,
++        pad_size: int,
++        use_frame_type: bool,
++        frame_type: str,
++        use_frame_qps: bool,
++        min_frame_qp: int,
++        max_frame_qp: int,
++        use_random_patches: bool,
++        num_patches: int,
++        is_validation: bool,
++        cache_dataset: bool,
++    ):
++        """
++        Constructor
++        :param root_dir: Root directory for the dataset
++        :param properties_file: JSON file with sequence properties for the dataset
++        :param sequence_qps: List of sequence QPs
++        :param bit_depth: Bit-depth for the data
++        :param block_size: Block size, without padding
++        :param pad_size: Padding size
++        :param use_frame_type: Enable/disable the frame selection based on its type
++        :param frame_type: Frame type (i.e. I or B)
++        :param use_frame_qps: Enable/disable the frame selection based on the frame QP
++        :param min_frame_qp: Minimum frame QP (inclusive)
++        :param max_frame_qp: Maximum frame QP (inclusive)
++        :param use_random_patches: Enable/disable the extraction of ramdom patches
++        :param num_patches: Number of random patches to be extracted
++        :param is_validation: Is this the validation dataset?, that means JVET
++        :param cache_dataset: Enable/disable dataset caching in memory
++        """
++        check_directory(root_dir)
++        self._deco_dir = Path(root_dir) / "deco"
++        self._orig_dir = Path(root_dir) / "orig"
++
++        self._sequence_qps = sequence_qps
++        self._bit_depth = bit_depth
++        self._block_size = block_size
++        self._pad_size = pad_size
++
++        self._seq_config = None
++        self._seq_width = None
++        self._seq_height = None
++        self._seq_num_blocks = None
++        self._load_seq_properties(properties_file)
++
++        self._use_frame_type = use_frame_type
++        self._frame_type = frame_type
++
++        self._use_frame_qps = use_frame_qps
++        self._min_frame_qp = min_frame_qp
++        self._max_frame_qp = max_frame_qp
++
++        self._use_random_patches = use_random_patches
++        if self._use_random_patches:
++            assert num_patches > 0, "At least one patch must be extracted per frame"
++        self._num_patches = num_patches
++
++        self._is_validation = is_validation
++        self._cache_dataset = cache_dataset
++
++    def _load_seq_properties(self, properties_file: str) -> None:
++        """
++        Loads the properties file that contains the sequence info, such as tags and dimensions. In addition, three
++        tables are created to map the sequence name to: (1) width, (2) height and (3) number of non-overlapping
++        blocks available
++        :param properties_file: Absolute path to the dataset properties file
++        """
++        self._seq_config = read_json_file(Path(properties_file))
++
++        tags = []
++        widths = []
++        heights = []
++        num_blocks = []
++
++        for seq_tag in self._seq_config.keys():
++            tags.append(seq_tag)
++            w = self._seq_config[seq_tag]["width"]
++            h = self._seq_config[seq_tag]["height"]
++
++            num_h_blocks = w // (self._block_size * 2)
++            if w % (self._block_size * 2) > 0:
++                num_h_blocks += 1
++
++            num_v_blocks = h // (self._block_size * 2)
++            if h % (self._block_size * 2) > 0:
++                num_v_blocks += 1
++
++            widths.append(w)
++            heights.append(h)
++            num_blocks.append(num_h_blocks * num_v_blocks)
++
++        tags = tf.constant(tags)
++        widths = tf.constant(widths)
++        heights = tf.constant(heights)
++        num_blocks = tf.constant(num_blocks)
++
++        self._seq_width = tf.lookup.StaticHashTable(
++            tf.lookup.KeyValueTensorInitializer(tags, widths, tf.string, tf.int32),
++            default_value=tf.constant(-1),
++        )
++        self._seq_height = tf.lookup.StaticHashTable(
++            tf.lookup.KeyValueTensorInitializer(tags, heights, tf.string, tf.int32),
++            default_value=tf.constant(-1),
++        )
++        self._seq_num_blocks = tf.lookup.StaticHashTable(
++            tf.lookup.KeyValueTensorInitializer(tags, num_blocks, tf.string, tf.int32),
++            default_value=tf.constant(-1),
++        )
++
++    def _get_file_list(
++        self, deco_seq_dirs: List[Path]
++    ) -> Tuple[
++        List[str],
++        List[str],
++        List[str],
++        List[str],
++        List[str],
++        List[str],
++        List[float],
++        List[np.array],
++        List[np.array],
++    ]:
++        """
++        Gets the filenames of the images to be processed (reconstruction and original), the frame QP and the random
++        top-left corner positions to extract the patches
++        :param deco_seq_dirs: List of decoded sequence directories
++        :return Lists of reconstruction and original images (one luma and two chroma each), list of frame QPs and list
++        of top-left corner positions
++        """
++        orig_y = []
++        orig_u = []
++        orig_v = []
++
++        reco_y = []
++        reco_u = []
++        reco_v = []
++
++        qp = []
++
++        pos_x = []
++        pos_y = []
++
++        luma_bs = self._block_size * 2
++
++        # here just simply hard-coded how many frames we extract for seqs in each class
++        # based on total frames in each class (500 frames for each class)
++        # e.g. A class: 1494 frames, 6 seqs, extract 84 frames in each seq
++        # B class: 2800 frames, 5 seqs, extract 100 frames in each seq
++        # C class: 1900 frames, 4 seqs, extract 125 frames in each seq
++        # D class: 1900 frames, 4 seqs, extract 125 frames in each seq
++        # F class: 1900 frames, 4 seqs, extract 125 frames in each seq
++        if self._is_validation:
++            frame_dict = {"A": 84, "B": 100, "C": 125, "D": 125, "F": 125}
++
++        for deco_seq_dir in deco_seq_dirs:
++            seq_name = deco_seq_dir.name
++
++            if self._is_validation:
++                num_frames = frame_dict[seq_name[0]]
++
++            w = self._seq_config[seq_name]["width"]
++            h = self._seq_config[seq_name]["height"]
++
++            if self._use_random_patches:
++                max_x = (
++                    luma_bs * (w // luma_bs)
++                    if w % luma_bs > 0
++                    else luma_bs * (w // luma_bs) - luma_bs
++                )
++                x_range = range(self._pad_size, max_x + 1, 2)
++
++                max_y = (
++                    luma_bs * (h // luma_bs)
++                    if h % luma_bs > 0
++                    else luma_bs * (h // luma_bs) - luma_bs
++                )
++                y_range = range(self._pad_size, max_y + 1, 2)
++
++            if len(self._sequence_qps) > 0:
++                qp_dirs = list_selected_dirs(deco_seq_dir, self._sequence_qps)
++            else:
++                qp_dirs = list_dirs(deco_seq_dir)
++
++            for qp_dir in qp_dirs:
++                frames_info = read_json_file(qp_dir / "frames_info.json")
++
++                reco_img_dir = qp_dir / "images"
++                orig_img_dir = self._orig_dir / seq_name / "images"
++
++                reco_files = reco_img_dir.glob("*_y.png")
++
++                if self._is_validation:
++                    reco_files_cp = reco_img_dir.glob("*_y.png")
++                    total_frames = len(list(reco_files_cp))
++                    random_pocs = np.random.choice(
++                        total_frames - 1, num_frames, replace=False
++                    )
++
++                for reco_file in reco_files:
++                    curr_poc = str(int(reco_file.stem.split("_")[0]))
++
++                    if self._is_validation and int(curr_poc) not in random_pocs:
++                        continue
++
++                    curr_frame_type = frames_info[curr_poc]["frame_type"]
++                    curr_frame_qp = frames_info[curr_poc]["QP"]
++
++                    if self._use_frame_type and self._frame_type != curr_frame_type:
++                        continue
++
++                    if self._use_frame_qps and (
++                        curr_frame_qp < self._min_frame_qp
++                        or curr_frame_qp > self._max_frame_qp
++                    ):
++                        continue
++
++                    orig_y.append(str(orig_img_dir / reco_file.name))
++                    orig_u.append(
++                        str(orig_img_dir / f'{reco_file.name.replace("y", "u")}')
++                    )
++                    orig_v.append(
++                        str(orig_img_dir / f'{reco_file.name.replace("y", "v")}')
++                    )
++
++                    reco_y.append(str(reco_file))
++                    reco_u.append(
++                        str(reco_img_dir / f'{reco_file.name.replace("y", "u")}')
++                    )
++                    reco_v.append(
++                        str(reco_img_dir / f'{reco_file.name.replace("y", "v")}')
++                    )
++
++                    qp.append(float(curr_frame_qp))
++
++                    if self._use_random_patches:
++                        pos_x.append(
++                            np.array(random.sample(x_range, self._num_patches))
++                        )
++                        pos_y.append(
++                            np.array(random.sample(y_range, self._num_patches))
++                        )
++                    else:
++                        pos_x.append(0)
++                        pos_y.append(0)
++
++        return orig_y, orig_u, orig_v, reco_y, reco_u, reco_v, qp, pos_x, pos_y
++
++    @tf.function
++    def read_images(
++        self, orig_y, orig_u, orig_v, reco_y, reco_u, reco_v, qp, pos_x, pos_y
++    ):
++        seq_tag = tf.strings.split(orig_y, "/")[-3]
++        width = self._seq_width.lookup(seq_tag)
++        height = self._seq_height.lookup(seq_tag)
++
++        orig_y = read_image(orig_y, self._bit_depth, width, height)
++        orig_u = read_image(orig_u, self._bit_depth, width // 2, height // 2)
++        orig_v = read_image(orig_v, self._bit_depth, width // 2, height // 2)
++
++        reco_y = read_image(reco_y, self._bit_depth, width, height)
++        reco_u = read_image(reco_u, self._bit_depth, width // 2, height // 2)
++        reco_v = read_image(reco_v, self._bit_depth, width // 2, height // 2)
++
++        qp_step = tf.math.pow(2.0, (qp - 42) / 6.0)
++        pos_x = tf.cast(pos_x, tf.int32)
++        pos_y = tf.cast(pos_y, tf.int32)
++
++        return (
++            seq_tag,
++            orig_y,
++            orig_u,
++            orig_v,
++            reco_y,
++            reco_u,
++            reco_v,
++            qp_step,
++            pos_x,
++            pos_y,
++        )
++
++    @tf.function
++    def pre_process_input(self, seq_tag, y, u, v, qp_step, pos_x, pos_y):
++        """
++        Creates input patches
++        :param seq_tag: Sequence tag/name
++        :param y: luma image
++        :param u: cb image
++        :param v: cr image
++        :param qp_step: QP step
++        :param pos_x: left corner positions
++        :param pos_y: top corner positions
++        :return: Input patches
++        """
++        with tf.device("/gpu:0"):
++            width = self._seq_width.lookup(seq_tag)
++            height = self._seq_height.lookup(seq_tag)
++
++            pos_xx = (pos_x - self._pad_size) // 2
++            pos_yy = (pos_y - self._pad_size) // 2
++
++            y = pad_image(y, width, height, self._block_size * 2, self._pad_size)
++            u = pad_image(
++                u, width // 2, height // 2, self._block_size, self._pad_size // 2
++            )
++            v = pad_image(
++                v, width // 2, height // 2, self._block_size, self._pad_size // 2
++            )
++
++            y_tl, y_tr, y_bl, y_br = interleave_image(y)
++
++            if self._use_random_patches:
++                y_tl = extract_random_patches(
++                    y_tl,
++                    self._block_size + self._pad_size,
++                    pos_xx,
++                    pos_yy,
++                    self._num_patches,
++                )
++                y_tr = extract_random_patches(
++                    y_tr,
++                    self._block_size + self._pad_size,
++                    pos_xx,
++                    pos_yy,
++                    self._num_patches,
++                )
++                y_bl = extract_random_patches(
++                    y_bl,
++                    self._block_size + self._pad_size,
++                    pos_xx,
++                    pos_yy,
++                    self._num_patches,
++                )
++                y_br = extract_random_patches(
++                    y_br,
++                    self._block_size + self._pad_size,
++                    pos_xx,
++                    pos_yy,
++                    self._num_patches,
++                )
++                u = extract_random_patches(
++                    u,
++                    self._block_size + self._pad_size,
++                    pos_xx,
++                    pos_yy,
++                    self._num_patches,
++                )
++                v = extract_random_patches(
++                    v,
++                    self._block_size + self._pad_size,
++                    pos_xx,
++                    pos_yy,
++                    self._num_patches,
++                )
++
++                qp_step = tf.fill(
++                    [
++                        self._num_patches,
++                        self._block_size + self._pad_size,
++                        self._block_size + self._pad_size,
++                        1,
++                    ],
++                    qp_step,
++                )
++            else:
++                y_tl = extract_patches(
++                    y_tl, self._block_size + self._pad_size, self._block_size
++                )
++                y_tr = extract_patches(
++                    y_tr, self._block_size + self._pad_size, self._block_size
++                )
++                y_bl = extract_patches(
++                    y_bl, self._block_size + self._pad_size, self._block_size
++                )
++                y_br = extract_patches(
++                    y_br, self._block_size + self._pad_size, self._block_size
++                )
++                u = extract_patches(
++                    u, self._block_size + self._pad_size, self._block_size
++                )
++                v = extract_patches(
++                    v, self._block_size + self._pad_size, self._block_size
++                )
++
++                qp_step = tf.fill(
++                    [
++                        self._seq_num_blocks[seq_tag],
++                        self._block_size + self._pad_size,
++                        self._block_size + self._pad_size,
++                        1,
++                    ],
++                    qp_step,
++                )
++
++            return tf.concat([y_tl, y_tr, y_bl, y_br, u, v, qp_step], axis=3)
++
++    @tf.function
++    def pre_process_label(self, seq_tag, y, u, v, pos_x, pos_y):
++        """
++        Creates label patches
++        :param seq_tag: Sequence tag/name
++        :param y: luma image
++        :param u: cb image
++        :param v: cr image
++        :param pos_x: left corner positions
++        :param pos_y: top corner positions
++        :return: Label patches
++        """
++        with tf.device("/gpu:0"):
++            pos_x = pos_x - self._pad_size
++            pos_y = pos_y - self._pad_size
++
++            width = self._seq_width.lookup(seq_tag)
++            height = self._seq_height.lookup(seq_tag)
++
++            mask = tf.ones_like(y)
++
++            block_size = self._block_size * 2
++
++            mod = tf.math.floormod(height, block_size)
++            out_height = tf.cond(
++                tf.greater(mod, 0), lambda: height + block_size - mod, lambda: height
++            )
++
++            mod = tf.math.floormod(width, block_size)
++            out_width = tf.cond(
++                tf.greater(mod, 0), lambda: width + block_size - mod, lambda: width
++            )
++
++            y = tf.image.pad_to_bounding_box(y, 0, 0, out_height, out_width)
++            mask = tf.image.pad_to_bounding_box(mask, 0, 0, out_height, out_width)
++            u = tf.image.pad_to_bounding_box(u, 0, 0, out_height // 2, out_width // 2)
++            v = tf.image.pad_to_bounding_box(v, 0, 0, out_height // 2, out_width // 2)
++
++            if self._use_random_patches:
++                y = extract_random_patches(
++                    y, block_size, pos_x, pos_y, self._num_patches
++                )
++                mask = extract_random_patches(
++                    mask, block_size, pos_x, pos_y, self._num_patches
++                )
++                u = extract_random_patches(
++                    u, self._block_size, pos_x // 2, pos_y // 2, self._num_patches
++                )
++                v = extract_random_patches(
++                    v, self._block_size, pos_x // 2, pos_y // 2, self._num_patches
++                )
++            else:
++                y = extract_patches(y, block_size, block_size)
++                mask = extract_patches(mask, block_size, block_size)
++                u = extract_patches(u, self._block_size, self._block_size)
++                v = extract_patches(v, self._block_size, self._block_size)
++
++            y_tl, y_tr, y_bl, y_br = interleave_image(y)
++            mask_tl, mask_tr, mask_bl, mask_br = interleave_image(mask)
++
++            return tf.concat(
++                [
++                    y_tl,
++                    y_tr,
++                    y_bl,
++                    y_br,
++                    u,
++                    v,
++                    mask_tl,
++                    mask_tr,
++                    mask_bl,
++                    mask_br,
++                    mask_tl,
++                    mask_tl,
++                ],
++                axis=3,
++            )
++
++    def _apply_pipeline(
++        self, deco_seq_dirs: List[Path], batch_size: int, seed: int
++    ) -> tf.data.Dataset:
++        """
++        Applies the data pipeline
++        :param deco_seq_dirs: List of decoded sequence directories
++        :param batch_size: Batch size
++        :param seed: Seed for "random" operations
++        :return: dataset
++        """
++        file_list = self._get_file_list(deco_seq_dirs)
++
++        dataset = tf.data.Dataset.from_tensor_slices(file_list)
++        dataset = dataset.shuffle(
++            buffer_size=len(dataset), seed=seed, reshuffle_each_iteration=False
++        )
++
++        dataset = dataset.interleave(
++            lambda *args: tf.data.Dataset.from_tensors(self.read_images(*args)),
++            num_parallel_calls=tf.data.experimental.AUTOTUNE,
++        )
++
++        dataset = dataset.interleave(
++            lambda seq_tag, orig_y, orig_u, orig_v, reco_y, reco_u, reco_v, qp, pos_x, pos_y: tf.data.Dataset.zip(
++                (
++                    tf.data.Dataset.from_tensor_slices(
++                        self.pre_process_input(
++                            seq_tag, reco_y, reco_u, reco_v, qp, pos_x, pos_y
++                        )
++                    ),
++                    tf.data.Dataset.from_tensor_slices(
++                        self.pre_process_label(
++                            seq_tag, orig_y, orig_u, orig_v, pos_x, pos_y
++                        )
++                    ),
++                )
++            ),
++            num_parallel_calls=tf.data.experimental.AUTOTUNE,
++        )
++
++        dataset = dataset.batch(batch_size, drop_remainder=True)
++        if self._cache_dataset:
++            dataset = dataset.cache()
++
++        dataset = dataset.prefetch(tf.data.experimental.AUTOTUNE)
++
++        return dataset
++
++    def create(
++        self, seq_name: Optional[str], batch_size: int, seed: int = 1234
++    ) -> tf.data.Dataset:
++        """
++        Creates the dataset
++        :param seq_name: Sequence name
++        :param batch_size: Batch size
++        :param seed: Seed for "random" operations
++        :return: Dataset
++        """
++        if seq_name is None:
++            deco_seq_dirs = list_dirs(self._deco_dir)
++            random.shuffle(deco_seq_dirs)
++        else:
++            deco_seq_dirs = [self._deco_dir / seq_name]
++
++        dataset = self._apply_pipeline(deco_seq_dirs, batch_size, seed)
++        return dataset
+diff --git a/framework/mpeg_applications/tf_custom/file_system.py b/framework/mpeg_applications/tf_custom/file_system.py
+new file mode 100644
+index 0000000..b31019d
+--- /dev/null
++++ b/framework/mpeg_applications/tf_custom/file_system.py
+@@ -0,0 +1,127 @@
++# The copyright in this software is being made available under the BSD
++# License, included below. This software may be subject to other third party
++# and contributor rights, including patent rights, and no such rights are
++# granted under this license.
++#
++# Copyright (c) 2010-2022, ITU/ISO/IEC
++# All rights reserved.
++#
++# Redistribution and use in source and binary forms, with or without
++# modification, are permitted provided that the following conditions are met:
++#  * Redistributions of source code must retain the above copyright notice,
++#    this list of conditions and the following disclaimer.
++#  * Redistributions in binary form must reproduce the above copyright notice,
++#    this list of conditions and the following disclaimer in the documentation
++#    and/or other materials provided with the distribution.
++#  * Neither the name of the ITU/ISO/IEC nor the names of its contributors may
++#    be used to endorse or promote products derived from this software without
++#    specific prior written permission.
++#
++# THIS SOFTWARE IS PROVIDED BY THE COPYRIGHT HOLDERS AND CONTRIBUTORS "AS IS"
++# AND ANY EXPRESS OR IMPLIED WARRANTIES, INCLUDING, BUT NOT LIMITED TO, THE
++# IMPLIED WARRANTIES OF MERCHANTABILITY AND FITNESS FOR A PARTICULAR PURPOSE
++# ARE DISCLAIMED. IN NO EVENT SHALL THE COPYRIGHT HOLDER OR CONTRIBUTORS
++# BE LIABLE FOR ANY DIRECT, INDIRECT, INCIDENTAL, SPECIAL, EXEMPLARY, OR
++# CONSEQUENTIAL DAMAGES (INCLUDING, BUT NOT LIMITED TO, PROCUREMENT OF
++# SUBSTITUTE GOODS OR SERVICES; LOSS OF USE, DATA, OR PROFITS; OR BUSINESS
++# INTERRUPTION) HOWEVER CAUSED AND ON ANY THEORY OF LIABILITY, WHETHER IN
++# CONTRACT, STRICT LIABILITY, OR TORT (INCLUDING NEGLIGENCE OR OTHERWISE)
++# ARISING IN ANY WAY OUT OF THE USE OF THIS SOFTWARE, EVEN IF ADVISED OF
++# THE POSSIBILITY OF SUCH DAMAGE.
++#
++
++import json
++import os
++from pathlib import Path
++from typing import Dict, List, Tuple, Union
++
++
++def check_directory(input_path: str) -> None:
++    """
++    Checks whether the given path exists and corresponds to a directory
++    :param input_path: Absolute path
++    :return:
++    """
++    assert os.path.exists(input_path) and os.path.isdir(
++        input_path
++    ), f"{input_path} is not a directory"
++
++
++def check_file(input_path: str) -> None:
++    """
++    Checks whether the given path exists and corresponds to a file
++    :param input_path: Absolute path
++    """
++    assert os.path.exists(input_path) and os.path.isfile(
++        input_path
++    ), f"{input_path} is not a file"
++
++
++def list_dirs(input_dir: Path) -> List[Path]:
++    """
++    Lists the subdirectories of the given directory
++    :param input_dir: Input directory
++    :return: List of directories
++    """
++    return [f for f in input_dir.iterdir() if f.is_dir()]
++
++
++def list_selected_dirs(
++    input_dir: Path, pattern: Union[Tuple[str], List[str]]
++) -> List[Path]:
++    """
++    Lists the subdirectories that contain a given text in their names
++    :param input_dir: Input directory
++    :param pattern: text to match
++    :return: List of directories
++    """
++    return [f for f in input_dir.iterdir() if f.is_dir() and f.name in pattern]
++
++
++def read_json_file(json_path: Path) -> Dict:
++    """
++    Reads JSON file
++    :param json_path: Absolute path to the JSON file
++    :return: Dictionary containing JSON file data
++    """
++    assert json_path.exists() and json_path.is_file(), f"{json_path} is not a file"
++    with open(json_path, "r") as stream:
++        config = json.load(stream)
++    return config
++
++
++def write_json_file(content: Dict, output_file: Path) -> None:
++    """
++    Writes a dictionary to a JSON file
++    :param content: Dictionary to be saved
++    :param output_file: Absolute path to the JSON file
++    """
++    assert (
++        output_file.parent.exists() and output_file.parent.is_dir()
++    ), f"The parent directory {output_file.parent} does not exist"
++    with open(output_file, "w") as stream:
++        json.dump(content, stream, sort_keys=True, indent=4)
++
++
++def create_vtm_config_file(
++    cfg_file: Path, filename: Path, width: int, height: int, fps: int, num_frames: int
++) -> None:
++    """
++    Creates the sequence config file for VTM encoding
++    :param cfg_file: Output file name
++    :param filename: YUV file name
++    :param width: Width of the YUV
++    :param height: Height of the YUV
++    :param fps: Frame rate of the YUV
++    :param num_frames: Number of frames to be encoded
++    """
++    with open(cfg_file, "w") as stream:
++        stream.write(f"InputFile:           {filename}\n")
++        stream.write(f"SourceWidth:         {width}\n")
++        stream.write(f"SourceHeight:        {height}\n")
++        stream.write(f"InputBitDepth:       10\n")
++        stream.write(f"InputChromaFormat:   420\n")
++        stream.write(f"FrameRate:           {fps}\n")
++        stream.write(f"FrameSkip:           0\n")
++        stream.write(f"FramesToBeEncoded:   {num_frames}\n")
++        stream.write(f"Level:               5.1\n")
+diff --git a/framework/mpeg_applications/tf_custom/image_ops.py b/framework/mpeg_applications/tf_custom/image_ops.py
+new file mode 100644
+index 0000000..ef7bce8
+--- /dev/null
++++ b/framework/mpeg_applications/tf_custom/image_ops.py
+@@ -0,0 +1,204 @@
++# The copyright in this software is being made available under the BSD
++# License, included below. This software may be subject to other third party
++# and contributor rights, including patent rights, and no such rights are
++# granted under this license.
++#
++# Copyright (c) 2010-2022, ITU/ISO/IEC
++# All rights reserved.
++#
++# Redistribution and use in source and binary forms, with or without
++# modification, are permitted provided that the following conditions are met:
++#  * Redistributions of source code must retain the above copyright notice,
++#    this list of conditions and the following disclaimer.
++#  * Redistributions in binary form must reproduce the above copyright notice,
++#    this list of conditions and the following disclaimer in the documentation
++#    and/or other materials provided with the distribution.
++#  * Neither the name of the ITU/ISO/IEC nor the names of its contributors may
++#    be used to endorse or promote products derived from this software without
++#    specific prior written permission.
++#
++# THIS SOFTWARE IS PROVIDED BY THE COPYRIGHT HOLDERS AND CONTRIBUTORS "AS IS"
++# AND ANY EXPRESS OR IMPLIED WARRANTIES, INCLUDING, BUT NOT LIMITED TO, THE
++# IMPLIED WARRANTIES OF MERCHANTABILITY AND FITNESS FOR A PARTICULAR PURPOSE
++# ARE DISCLAIMED. IN NO EVENT SHALL THE COPYRIGHT HOLDER OR CONTRIBUTORS
++# BE LIABLE FOR ANY DIRECT, INDIRECT, INCIDENTAL, SPECIAL, EXEMPLARY, OR
++# CONSEQUENTIAL DAMAGES (INCLUDING, BUT NOT LIMITED TO, PROCUREMENT OF
++# SUBSTITUTE GOODS OR SERVICES; LOSS OF USE, DATA, OR PROFITS; OR BUSINESS
++# INTERRUPTION) HOWEVER CAUSED AND ON ANY THEORY OF LIABILITY, WHETHER IN
++# CONTRACT, STRICT LIABILITY, OR TORT (INCLUDING NEGLIGENCE OR OTHERWISE)
++# ARISING IN ANY WAY OUT OF THE USE OF THIS SOFTWARE, EVEN IF ADVISED OF
++# THE POSSIBILITY OF SUCH DAMAGE.
++#
++
++from typing import Tuple
++
++import tensorflow as tf
++
++
++@tf.function
++def read_image(filename: str, bit_depth: int, width: int, height: int) -> tf.Tensor:
++    """
++    Reads an image
++    :param filename: Absolute path to the image
++    :param bit_depth: Target bit-depth
++    :param width: Width of the image
++    :param height: Height of the image
++    :return: 4D tensor BHWC
++    """
++    image = tf.io.read_file(filename)
++    image = tf.image.decode_png(image, 1, tf.uint16)
++    image = tf.cast(tf.image.resize(image, [height, width]), tf.uint16)
++    image = tf.bitwise.right_shift(image, 16 - bit_depth)
++    image = tf.expand_dims(image, axis=0)
++    image = normalise_image(image, bit_depth)
++    return image
++
++
++@tf.function
++def normalise_image(image: tf.Tensor, bit_depth: int) -> tf.Tensor:
++    """
++    Normalises an image to the range [0, 1]
++    :param image: Input image
++    :param bit_depth: Bit-depth of the image
++    :return: Normalised image, 4D tensor BHWC
++    """
++    image = tf.cast(image, tf.float32) / (2**bit_depth - 1)
++    return image
++
++
++@tf.function
++def pad_image(
++    in_image: tf.Tensor, width: int, height: int, block_size: int, pad_size: int
++) -> tf.Tensor:
++    """
++    Applies padding to the input image
++    :param in_image: Input image
++    :param width: Width of the image
++    :param height: Height of the image
++    :param block_size: Size of the actual block (final output size)
++    :param pad_size: Number of samples added to each side of the block size
++    :return: Padded image
++    """
++    left = tf.expand_dims(in_image[:, :, 0, :], axis=2)
++    left = tf.tile(left, [1, 1, pad_size, 1])
++
++    right = tf.expand_dims(in_image[:, :, -1, :], axis=2)
++
++    mod = tf.math.floormod(width, block_size)
++    right = tf.cond(
++        tf.greater(mod, 0),
++        lambda: tf.tile(right, [1, 1, pad_size + block_size - mod, 1]),
++        lambda: tf.tile(right, [1, 1, pad_size, 1]),
++    )
++
++    out_image = tf.concat([left, in_image, right], axis=2)
++
++    top = tf.expand_dims(out_image[:, 0, :, :], axis=1)
++    top = tf.tile(top, [1, pad_size, 1, 1])
++
++    bottom = tf.expand_dims(out_image[:, -1, :, :], axis=1)
++
++    mod = tf.math.floormod(height, block_size)
++    bottom = tf.cond(
++        tf.greater(mod, 0),
++        lambda: tf.tile(bottom, [1, pad_size + block_size - mod, 1, 1]),
++        lambda: tf.tile(bottom, [1, pad_size, 1, 1]),
++    )
++
++    out_image = tf.concat([top, out_image, bottom], axis=1)
++    return out_image
++
++
++@tf.function
++def interleave_image(
++    image: tf.Tensor,
++) -> Tuple[tf.Tensor, tf.Tensor, tf.Tensor, tf.Tensor]:
++    """
++    Interleaves an image into four partitions.
++    Example: http://casu.ast.cam.ac.uk/surveys-projects/wfcam/technical/interleaving
++    :param image: Input image
++    :return: Four image partitions
++    """
++    tl = image[:, 0::2, 0::2, :]
++    tr = image[:, 0::2, 1::2, :]
++    bl = image[:, 1::2, 0::2, :]
++    br = image[:, 1::2, 1::2, :]
++    return tl, tr, bl, br
++
++
++@tf.function
++def de_interleave_luma(block: tf.Tensor, block_sie: int = 2) -> tf.Tensor:
++    """
++    De-interleaves four image partitions into a single image
++    :param block: Image partitions in the form BHWC, where B = 4
++    :param block_sie:
++    :return: Full image
++    """
++    return tf.nn.depth_to_space(block, block_sie)
++
++
++@tf.function
++def extract_patches(image: tf.Tensor, block_size: int, step: int) -> tf.Tensor:
++    """
++    Extracts patches of an image in Z-scan order
++    :param image: Input image
++    :param block_size: Block/patch size
++    :param step: Step size
++    :return: Patches concatenated in the batch dimension
++    """
++    patches = tf.image.extract_patches(
++        image, [1, block_size, block_size, 1], [1, step, step, 1], [1, 1, 1, 1], "VALID"
++    )
++    patches = tf.reshape(patches, [-1, block_size, block_size, image.shape[-1]])
++
++    return patches
++
++
++@tf.function
++def extract_random_patches(
++    image: tf.Tensor, block_size: int, pos_x, pos_y, num_patches: int
++) -> tf.Tensor:
++    """
++    Extracts random patches out of the input image
++    :param image: Input image 4D tensor
++    :param block_size: Patch size
++    :param pos_x: Left corner position
++    :param pos_y: Top corner position
++    :param num_patches: Number of patches to be extracted
++    :return: Patches concatenated in the batch dimension
++    """
++    patches = []
++
++    for i in range(num_patches):
++        patch = tf.image.crop_to_bounding_box(
++            image, pos_y[i], pos_x[i], block_size, block_size
++        )
++        patch = tf.squeeze(patch, axis=0)
++        patches.append(patch)
++
++    patches = tf.stack(patches, axis=0)
++    return patches
++
++
++@tf.function
++def merge_images(first: tf.Tensor, second: tf.Tensor) -> tf.Tensor:
++    """
++    Merges two images in the channel dimension
++    :param first: First image
++    :param second: Second image
++    :return: Merged images
++    """
++    return tf.concat([first, second], axis=3)
++
++
++@tf.function
++def add_zeros_to_image(image: tf.Tensor, channels: int = 3) -> tf.Tensor:
++    """
++    Add zero-filled channels to the input image
++    :param image: Input image
++    :param channels: Number of zero-filled channels to add
++    :return: Image with zero padded channels
++    """
++    zero_bs = tf.zeros_like(image)[:, :, :, :channels]
++    image = merge_images(image, zero_bs)
++    return image
+diff --git a/framework/mpeg_applications/tf_custom/metrics.py b/framework/mpeg_applications/tf_custom/metrics.py
+new file mode 100644
+index 0000000..f4e875f
+--- /dev/null
++++ b/framework/mpeg_applications/tf_custom/metrics.py
+@@ -0,0 +1,139 @@
++# The copyright in this software is being made available under the BSD
++# License, included below. This software may be subject to other third party
++# and contributor rights, including patent rights, and no such rights are
++# granted under this license.
++#
++# Copyright (c) 2010-2022, ITU/ISO/IEC
++# All rights reserved.
++#
++# Redistribution and use in source and binary forms, with or without
++# modification, are permitted provided that the following conditions are met:
++#  * Redistributions of source code must retain the above copyright notice,
++#    this list of conditions and the following disclaimer.
++#  * Redistributions in binary form must reproduce the above copyright notice,
++#    this list of conditions and the following disclaimer in the documentation
++#    and/or other materials provided with the distribution.
++#  * Neither the name of the ITU/ISO/IEC nor the names of its contributors may
++#    be used to endorse or promote products derived from this software without
++#    specific prior written permission.
++#
++# THIS SOFTWARE IS PROVIDED BY THE COPYRIGHT HOLDERS AND CONTRIBUTORS "AS IS"
++# AND ANY EXPRESS OR IMPLIED WARRANTIES, INCLUDING, BUT NOT LIMITED TO, THE
++# IMPLIED WARRANTIES OF MERCHANTABILITY AND FITNESS FOR A PARTICULAR PURPOSE
++# ARE DISCLAIMED. IN NO EVENT SHALL THE COPYRIGHT HOLDER OR CONTRIBUTORS
++# BE LIABLE FOR ANY DIRECT, INDIRECT, INCIDENTAL, SPECIAL, EXEMPLARY, OR
++# CONSEQUENTIAL DAMAGES (INCLUDING, BUT NOT LIMITED TO, PROCUREMENT OF
++# SUBSTITUTE GOODS OR SERVICES; LOSS OF USE, DATA, OR PROFITS; OR BUSINESS
++# INTERRUPTION) HOWEVER CAUSED AND ON ANY THEORY OF LIABILITY, WHETHER IN
++# CONTRACT, STRICT LIABILITY, OR TORT (INCLUDING NEGLIGENCE OR OTHERWISE)
++# ARISING IN ANY WAY OUT OF THE USE OF THIS SOFTWARE, EVEN IF ADVISED OF
++# THE POSSIBILITY OF SUCH DAMAGE.
++#
++
++from typing import Dict, Tuple
++
++import tensorflow as tf
++
++from framework.mpeg_applications.tf_custom import Colour, COLOUR_WEIGHTS, Metric
++from framework.mpeg_applications.tf_custom.image_ops import de_interleave_luma
++
++
++@tf.function
++def compute_metrics(
++    ground_truth: tf.Tensor, prediction: tf.Tensor
++) -> Tuple[tf.Tensor, tf.Tensor]:
++    """
++    Computes the MSE and the PSNR between two 4D tensors (single channel), the computation is done in the batch dimension
++    :param ground_truth: Ground-truth tensor
++    :param prediction: Test tensor
++    :return: MSE and PSNR
++    """
++    mse = tf.reduce_mean(
++        tf.math.squared_difference(ground_truth, prediction), axis=[1, 2, 3]
++    )
++    psnr = 10.0 * (tf.math.log(1.0 / mse) / tf.math.log(10.0))
++    return mse, psnr
++
++
++@tf.function
++def compute_loss(
++    ground_truth: tf.Tensor,
++    prediction: tf.Tensor,
++    loss_weights: Dict[int, float] = COLOUR_WEIGHTS,
++) -> Tuple[Dict[int, tf.Tensor], Dict[int, tf.Tensor]]:
++    """
++    Computes the loss function and the associated PSNR for all channels
++    :param ground_truth: Ground-truth tensor
++    :param prediction: Test tensor
++    :param loss_weights: Weights used to compute the average across all channels
++    :return: Channel-wise loss and channel-wise PSNR
++    """
++    mask = ground_truth[:, :, :, 6:]
++    ground_truth = ground_truth[:, :, :, :6]
++    ground_truth = tf.multiply(ground_truth, mask)
++    prediction = tf.multiply(prediction, mask)
++
++    y_orig = de_interleave_luma(ground_truth[:, :, :, :4])
++    y_pred = de_interleave_luma(prediction[:, :, :, :4])
++    y_mse, y_psnr = compute_metrics(y_orig, y_pred)
++
++    cb_mse, cb_psnr = compute_metrics(
++        ground_truth[:, :, :, 4:5], prediction[:, :, :, 4:5]
++    )
++    cr_mse, cr_psnr = compute_metrics(
++        ground_truth[:, :, :, 5:6], prediction[:, :, :, 5:6]
++    )
++
++    y_weight = loss_weights[Colour.Y]
++    cb_weight = loss_weights[Colour.Cb]
++    cr_weight = loss_weights[Colour.Cr]
++
++    mse = y_weight * y_mse + cb_weight * cb_mse + cr_weight * cr_mse
++    psnr = y_weight * y_psnr + cb_weight * cb_psnr + cr_weight * cr_psnr
++
++    mse = {Colour.Y: y_mse, Colour.Cb: cb_mse, Colour.Cr: cr_mse, Colour.YCbCr: mse}
++    psnr = {
++        Colour.Y: y_psnr,
++        Colour.Cb: cb_psnr,
++        Colour.Cr: cr_psnr,
++        Colour.YCbCr: psnr,
++    }
++
++    return mse, psnr
++
++
++@tf.function
++def compute_psnr_gain(
++    test_psnr: Dict[int, tf.Tensor], base_psnr: Dict[int, tf.Tensor]
++) -> Dict[int, tf.Tensor]:
++    """
++    Computes the PSNR gain (delta PSNR = filtered reconstruction PSNR - VTM reconstruction PSNR).
++    Note that if any input PSNR is infinite, the PSNR gain is zero
++    :param test_psnr: PSNR of the filtered reconstruction
++    :param base_psnr: PSNR of the VTM reconstruction
++    :return: PSNR gain
++    """
++    psnr_gain = {}
++    for colour in test_psnr.keys():
++        diff = test_psnr[colour] - base_psnr[colour]
++        is_inf = tf.reduce_any(
++            [tf.math.is_inf(test_psnr[colour]), tf.math.is_inf(base_psnr[colour])],
++            axis=0,
++        )
++        psnr_gain[colour] = tf.where(is_inf, 0.0, diff)
++    return psnr_gain
++
++
++def compute_epoch_metrics(
++    batch_metrics: Dict[int, Dict[int, tf.metrics.Mean]],
++    epoch_metrics: Dict[int, Dict[int, int]],
++) -> None:
++    """
++    Computes the epoch metrics
++    :param batch_metrics: Batch metrics before accumulation
++    :param epoch_metrics: Epoch metrics
++    """
++    for colour in range(Colour.NUM_COLOURS):
++        for metric in range(Metric.NUM_METRICS):
++            epoch_metrics[colour][metric] = batch_metrics[colour][metric].result()
++            batch_metrics[colour][metric].reset_states()
+diff --git a/framework/mpeg_applications/tf_custom/quantisation.py b/framework/mpeg_applications/tf_custom/quantisation.py
+new file mode 100644
+index 0000000..644550e
+--- /dev/null
++++ b/framework/mpeg_applications/tf_custom/quantisation.py
+@@ -0,0 +1,78 @@
++# The copyright in this software is being made available under the BSD
++# License, included below. This software may be subject to other third party
++# and contributor rights, including patent rights, and no such rights are
++# granted under this license.
++#
++# Copyright (c) 2010-2022, ITU/ISO/IEC
++# All rights reserved.
++#
++# Redistribution and use in source and binary forms, with or without
++# modification, are permitted provided that the following conditions are met:
++#  * Redistributions of source code must retain the above copyright notice,
++#    this list of conditions and the following disclaimer.
++#  * Redistributions in binary form must reproduce the above copyright notice,
++#    this list of conditions and the following disclaimer in the documentation
++#    and/or other materials provided with the distribution.
++#  * Neither the name of the ITU/ISO/IEC nor the names of its contributors may
++#    be used to endorse or promote products derived from this software without
++#    specific prior written permission.
++#
++# THIS SOFTWARE IS PROVIDED BY THE COPYRIGHT HOLDERS AND CONTRIBUTORS "AS IS"
++# AND ANY EXPRESS OR IMPLIED WARRANTIES, INCLUDING, BUT NOT LIMITED TO, THE
++# IMPLIED WARRANTIES OF MERCHANTABILITY AND FITNESS FOR A PARTICULAR PURPOSE
++# ARE DISCLAIMED. IN NO EVENT SHALL THE COPYRIGHT HOLDER OR CONTRIBUTORS
++# BE LIABLE FOR ANY DIRECT, INDIRECT, INCIDENTAL, SPECIAL, EXEMPLARY, OR
++# CONSEQUENTIAL DAMAGES (INCLUDING, BUT NOT LIMITED TO, PROCUREMENT OF
++# SUBSTITUTE GOODS OR SERVICES; LOSS OF USE, DATA, OR PROFITS; OR BUSINESS
++# INTERRUPTION) HOWEVER CAUSED AND ON ANY THEORY OF LIABILITY, WHETHER IN
++# CONTRACT, STRICT LIABILITY, OR TORT (INCLUDING NEGLIGENCE OR OTHERWISE)
++# ARISING IN ANY WAY OUT OF THE USE OF THIS SOFTWARE, EVEN IF ADVISED OF
++# THE POSSIBILITY OF SUCH DAMAGE.
++#
++
++import deepCABAC
++
++import numpy as np
++from pathlib import Path
++from typing import Dict, Union
++
++from framework.multiplier_model import TensorFlowModel
++
++
++def quantise_overfitted_model(
++    base_model: TensorFlowModel,
++    parameters: Dict[str, np.array],
++    quant_level: int,
++    input_file: Union[str,  Path],
++    output_file: Union[str, Path],
++) -> None:
++    """
++    Quantises a floating-point (over-fitted) model to fixed-point
++    :param base_model: Base model
++    :param parameters: Model parameters used (replace the base model weights)
++    :param quant_level: Quantisation level, i.e. 16
++    :param input_file: Original NNR bitstream
++    :param output_file: Output NNR bitstream
++    """
++    quantizers = base_model.restore_and_quantize(parameters, quant_level)
++
++    # Encode quantize info array
++    encoder = deepCABAC.Encoder()
++    encoder.initCtxModels(10, 1)
++    chan_skip_list = np.zeros(quantizers.shape[0], dtype=np.int16)
++    encoder.encodeLayer(quantizers, 0, 0, 1, chan_skip_list)
++    quantizers_bs = bytearray(encoder.finish().tobytes())
++
++    # open nnr bitstream
++    with open(input_file, "rb") as file:
++        nnr_bs = bytearray(file.read())
++
++    # append quantizers_bs to nnr bitstream
++    # first byte is size of quantizers_bs
++    bs = bytearray(len(quantizers_bs).to_bytes(length=1, byteorder="big"))
++    bs.extend(quantizers_bs)
++    bs.extend(nnr_bs)
++
++    # write to file
++    with open(output_file, "wb") as file:
++        file.write(bs)
+diff --git a/framework/mpeg_applications/utils/icnn_tools.py b/framework/mpeg_applications/utils/icnn_tools.py
+index 61bacd9..aab39a0 100644
+--- a/framework/mpeg_applications/utils/icnn_tools.py
++++ b/framework/mpeg_applications/utils/icnn_tools.py
+@@ -363,13 +363,14 @@ def iter_opt(ref_perf,
+         agg_center_model_it = add(center_model_diff_it_i, center_model_old)
+ 
+         out_val_perf_it_i = model_env.eval_model(agg_center_model_it, bn_folding=inc_bn_folding)
++        # 0 -> MSE, 1 -> PSNR gain, 2 -> PSNR
+ 
+         if crit == 'acc':
+-            val_perf_it_i = out_val_perf_it_i[0]
++            val_perf_it_i = out_val_perf_it_i[1]
+         elif crit == 'loss':
+-            val_perf_it_i = out_val_perf_it_i[2]
++            val_perf_it_i = out_val_perf_it_i[0]
+         elif crit == 'f1':
+-            val_perf_it_i = out_val_perf_it_i[5]
++            val_perf_it_i = out_val_perf_it_i[2]
+ 
+         log_perf += [val_perf_it_i]
+ 
+@@ -391,11 +392,10 @@ def iter_opt(ref_perf,
+                              (hyperparam_it >= lower_bound) and (hyperparam_it <= upper_bound)) or \
+                             (val_perf_opt < ref_perf * 0.997 and (hyperparam_it >= lower_bound) and
+                              (hyperparam_it <= upper_bound))
+-
+         if opt_condition:
+             if direction == 'ascend': # desirable: maximize sparsity and QP
+                 if crit == 'acc' or crit == 'f1':
+-                    opt_update_condition = (val_perf_it_i >= val_perf_opt) or (val_perf_it_i >= ref_perf - 0.1)
++                    opt_update_condition = (val_perf_it_i >= val_perf_opt) or (val_perf_it_i >= ref_perf - 0.005)
+                 elif crit == 'loss':
+                     opt_update_condition = (val_perf_it_i <= val_perf_opt)
+             elif direction == 'descend': # which is usually not desirable
+@@ -432,12 +432,13 @@ if config.OPT_QP():
+     
+         model_cabac = add(prior_model_params, model_param_cabac)
+         out_val_perf = icnn_mdl.eval_model(model_cabac, bn_folding=inc_bn_folding)
++        # 0 -> MSE, 1 -> PSNR, 2 -> PSNR_gain
+         if crit == 'acc':
+-            val_perf = out_val_perf[0]
++            val_perf = out_val_perf[1]
+         elif crit == 'loss':
+-            val_perf = out_val_perf[2]
++            val_perf = out_val_perf[0]
+         elif crit == 'f1':
+-            val_perf = out_val_perf[5]
++            val_perf = out_val_perf[2]
+ 
+         print('Initial NCTM difference-updated model perf: {:.3f} with qp={}'.format(val_perf, qp))
+         print('-----------------------------------------------------------------------------------------------')
+diff --git a/framework/multiplier_model/__init__.py b/framework/multiplier_model/__init__.py
+new file mode 100644
+index 0000000..7301ae4
+--- /dev/null
++++ b/framework/multiplier_model/__init__.py
+@@ -0,0 +1,436 @@
++# The copyright in this software is being made available under the BSD
++# License, included below. This software may be subject to other third party
++# and contributor rights, including patent rights, and no such rights are
++# granted under this license.
++#
++# Copyright (c) 2010-2022, ITU/ISO/IEC
++# All rights reserved.
++#
++# Redistribution and use in source and binary forms, with or without
++# modification, are permitted provided that the following conditions are met:
++#  * Redistributions of source code must retain the above copyright notice,
++#    this list of conditions and the following disclaimer.
++#  * Redistributions in binary form must reproduce the above copyright notice,
++#    this list of conditions and the following disclaimer in the documentation
++#    and/or other materials provided with the distribution.
++#  * Neither the name of the ITU/ISO/IEC nor the names of its contributors may
++#    be used to endorse or promote products derived from this software without
++#    specific prior written permission.
++#
++# THIS SOFTWARE IS PROVIDED BY THE COPYRIGHT HOLDERS AND CONTRIBUTORS "AS IS"
++# AND ANY EXPRESS OR IMPLIED WARRANTIES, INCLUDING, BUT NOT LIMITED TO, THE
++# IMPLIED WARRANTIES OF MERCHANTABILITY AND FITNESS FOR A PARTICULAR PURPOSE
++# ARE DISCLAIMED. IN NO EVENT SHALL THE COPYRIGHT HOLDER OR CONTRIBUTORS
++# BE LIABLE FOR ANY DIRECT, INDIRECT, INCIDENTAL, SPECIAL, EXEMPLARY, OR
++# CONSEQUENTIAL DAMAGES (INCLUDING, BUT NOT LIMITED TO, PROCUREMENT OF
++# SUBSTITUTE GOODS OR SERVICES; LOSS OF USE, DATA, OR PROFITS; OR BUSINESS
++# INTERRUPTION) HOWEVER CAUSED AND ON ANY THEORY OF LIABILITY, WHETHER IN
++# CONTRACT, STRICT LIABILITY, OR TORT (INCLUDING NEGLIGENCE OR OTHERWISE)
++# ARISING IN ANY WAY OUT OF THE USE OF THIS SOFTWARE, EVEN IF ADVISED OF
++# THE POSSIBILITY OF SUCH DAMAGE.
++#
++
++
++import logging
++from typing import Any, Dict, Tuple, List
++
++from framework.mpeg_applications.tf_custom import Colour
++from framework.mpeg_applications.tf_custom.file_system import check_directory
++from framework.mpeg_applications.tf_custom.image_ops import add_zeros_to_image
++from framework.mpeg_applications.tf_custom.metrics import (
++    compute_loss,
++    compute_psnr_gain,
++)
++
++LOGGER = logging.getLogger()
++import nnc_core
++import tensorflow as tf
++import onnx
++import tf2onnx
++import numpy as np
++from framework.multiplier_model.nnfilter import FilterWithMultipliers
++
++
++class TensorFlowModel(nnc_core.nnr_model.NNRModel):
++    def __init__(self):
++        self.model = None
++        self.__model_info = None
++        self.__model_parameters = None
++        self.dataset = None
++        self.onnx_model = None
++
++    def load_model(self, model_path: str) -> Dict[str, np.array]:
++        """
++        Loads the models
++        :param model_path: Absolute path to the model
++        :return: Parameters of model
++        """
++        check_directory(model_path)
++        self.model = tf.keras.models.load_model(model_path)
++        org_model, self.__model_info = self.tensorflow_to_nctm()
++        return org_model["parameters"]
++
++    def set_dataset(self, dataset: tf.data.Dataset) -> None:
++        """
++        Assigns the given dataset to be used with the model
++        :param dataset: Dataset
++        """
++        self.dataset = dataset
++
++    def load_from_zoo(
++        self, model_name, dataset_path, batch_size, num_workers, max_iterations
++    ):
++        pass
++
++    @property
++    def model_info(self):
++        return self.__model_info
++
++    @property
++    def model_parameters(self):
++        return self.__model_parameters
++
++    def tensorflow_to_nctm(self) -> Tuple[Dict[str, Any], Dict[str, int]]:
++        """
++        Converts the TensorFlow model to NCTM format
++        """
++        model_data = {"parameters": {}, "reduction_method": "uniform"}
++
++        model_info = {
++            "parameter_type": {},
++            "parameter_dimensions": {},
++            "parameter_index": {},
++            "block_identifier": {},
++            "topology_storage_format": None,
++            "topology_compression_format": nnc_core.nnr_model.TopologyCompressionFormat.NNR_PT_RAW,
++        }
++
++        for idx, weight in enumerate(self.model.variables):
++            if "multiplier" in weight.name:
++                if "_" not in weight.name:
++                    var_name = "m0"
++                else:
++                    var_name = f'm{weight.name.split("/")[0].split("_")[1]}'
++            else:
++                var_name = weight.name
++
++            model_data["parameters"][var_name] = weight.numpy()
++            model_info["parameter_dimensions"][var_name] = weight.shape
++            model_info["parameter_index"][var_name] = idx
++            model_info["parameter_type"][var_name] = (
++                "conv.weight" if "kernel" in var_name else "conv.bias"
++            )
++
++        model_info[
++            "topology_storage_format"
++        ] = nnc_core.nnr_model.TopologyStorageFormat.NNR_TPL_TEF
++
++        return model_data, model_info
++
++    def save_state_dict(self, path, model_data):
++        pass
++
++    def preprocess(self, image, label):
++        pass
++
++    def eval_model(
++        self,
++        parameters: Dict[str, np.array],
++        bn_folding: bool = False,
++        verbose: bool = False,
++    ) -> Tuple[float, float, float]:
++        """
++        Evaluates the model with the given parameters
++        :param parameters: Parameters used to update the model (new weightS)
++        :param bn_folding: Enable/disable batch normalisation folding
++        :param verbose: Enable/disable verbosity
++        :return:
++        """
++        Model = self.model
++
++        if len(parameters.keys()) > 0:
++            for weight in Model.variables:
++                if "multiplier" in weight.name:
++                    if "_" not in weight.name:
++                        var_name = "m0"
++                    else:
++                        var_name = f'm{weight.name.split("/")[0].split("_")[1]}'
++                else:
++                    var_name = weight.name
++                if var_name in parameters:
++                    weight.assign(parameters[var_name])
++
++        pad_size = 8
++        block_size = 64
++
++        mse = tf.metrics.Mean()
++        psnr = tf.metrics.Mean()
++        psnr_gain = tf.metrics.Mean()
++
++        for input_data, label_data in self.dataset:
++            input_data = add_zeros_to_image(input_data)
++
++            _, vtm_psnr = compute_loss(
++                label_data,
++                input_data[
++                    :,
++                    pad_size // 2 : pad_size // 2 + block_size,
++                    pad_size // 2 : pad_size // 2 + block_size,
++                    :6,
++                ],
++            )
++
++            prediction = Model(input_data)
++            pred_mse, pred_psnr = compute_loss(label_data, prediction)
++            pred_psnr_gain = compute_psnr_gain(pred_psnr, vtm_psnr)
++
++            mse.update_state(tf.reduce_mean(pred_mse[Colour.YCbCr]))
++            psnr.update_state(tf.reduce_mean(pred_psnr[Colour.YCbCr]))
++            psnr_gain.update_state(tf.reduce_mean(pred_psnr_gain[Colour.YCbCr]))
++
++        mse = mse.result().numpy()
++        psnr = psnr.result().numpy()
++        psnr_gain = psnr_gain.result().numpy()
++
++        del Model
++        return mse, psnr_gain, psnr
++
++    def train_model(self, parameters):
++        pass
++
++    def restore_and_save(
++        self, parameters: Dict[str, np.array], output_dir: str
++    ) -> None:
++        """
++        Restores and saves the model. The input parameters are used to update the model weights
++        :param parameters: weights to be restored
++        :param output_dir: Directory to save the restored model
++        """
++        Model = self.model
++
++        for weight in Model.variables:
++            if "multiplier" in weight.name:
++                if "_" not in weight.name:
++                    var_name = "m0"
++                else:
++                    var_name = f'm{weight.name.split("/")[0].split("_")[1]}'
++            else:
++                var_name = weight.name
++            if var_name in parameters:
++                weight.assign(parameters[var_name])
++
++        tf.saved_model.save(Model, output_dir)
++        del Model
++
++    def restore_model_without_slice(
++        self, parameters: Dict[str, np.array]
++    ) -> FilterWithMultipliers:
++        """
++        Restores a model without the slicing operations
++        :param parameters: weights to be restored
++        :return: Restored model
++        """
++        model = FilterWithMultipliers()
++        for weight in model.variables:
++            if "multiplier" in weight.name:
++                if "_" not in weight.name:
++                    var_name = "m0"
++                else:
++                    var_name = f'm{weight.name.split("/")[0].split("_")[1]}'
++            else:
++                var_name = weight.name
++            if var_name in parameters:
++                weight.assign(parameters[var_name])
++        tf.keras.backend.clear_session()
++        return model
++
++    def restore_and_convert_to_onnx(
++        self, parameters: Dict[str, np.array]
++    ) -> onnx.ModelProto:
++        """
++        Restores and converts the model to ONNX format
++        :param parameters: weights to update model parameters
++        :return: ONNX model
++        """
++        model = self.restore_model_without_slice(parameters)
++        model_onnx, _ = tf2onnx.convert.from_keras(
++            model, [tf.TensorSpec(shape=(1, 72, 72, 10))], opset=13
++        )
++        del model
++        return model_onnx
++
++    def restore_and_quantize(
++        self, parameters: Dict[str, np.array], quant_level: int
++    ) -> np.ndarray:
++        """
++        Restores and quantises an over-fittede model
++        :param parameters: weight-update parameters
++        :param quant_level: Quantisation level
++        :return: Quantisers
++        """
++        model = self.restore_model_without_slice(parameters)
++        quantizers_dict = model.quantize(quant_level, self.dataset, 0)
++        q_list = []
++        internal_list = []
++        for param in quantizers_dict:
++            q_list.append(quant_level - quantizers_dict[param]["quantizer"])
++            if "kernel" in param or "multiplier" in param:
++                internal_list.append(quantizers_dict[param]["internal"])
++        return np.array(q_list + internal_list).astype(np.int32)
++
++
++def parse_quantizers(
++    quantizer_list: np.ndarray, num_layer: int, max_q: int
++) -> Dict[str, Any]:
++    """
++    Parses a list of quantisers
++    :param quantizer_list: Quantisers
++    :param num_layer: Number of layers in the model
++    :param max_q: Maximum quantiser supported
++    :return: Quantisation info
++    """
++    quant_info = {}
++    internal_start = 3 * num_layer
++    input_q = quantizer_list[0]
++    # 0 -> input quantizer, 1:105 -> layer quantizer, 106: -> layer internal
++    quant_info["input0"] = {"quantizer": max_q - input_q, "internal": 0}
++    quantizer_list = quantizer_list[1:]
++    for i in range(num_layer):
++        k_internal = quantizer_list[internal_start + i * 2]
++        m_internal = quantizer_list[internal_start + i * 2 + 1]
++        quant_info[f"conv2d_{i}/kernel"] = {
++            "quantizer": max_q - quantizer_list[i * 3],
++            "internal": k_internal,
++        }
++        quant_info[f"conv2d_{i}/bias"] = {
++            "quantizer": max_q - quantizer_list[i * 3 + 1],
++            "internal": 0,
++        }
++        quant_info[f"multiplier_{i}"] = {
++            "quantizer": max_q - quantizer_list[i * 3 + 2],
++            "internal": m_internal,
++        }
++    quant_info["conv2d/kernel"] = quant_info["conv2d_0/kernel"]
++    quant_info["conv2d/bias"] = quant_info["conv2d_0/bias"]
++    quant_info["multiplier"] = quant_info["multiplier_0"]
++    return quant_info
++
++
++def quantize_array(
++    array: np.array, qtype: np.dtype, quantizer: int, low: int, high: int
++):
++    quantize_array = np.multiply(array, 2**quantizer)
++    quantize_array = np.clip(quantize_array, low, high)
++    return quantize_array.astype(qtype)
++
++
++def quantize_onnx(
++    onnx_model: onnx.ModelProto, quantizers: List[int], quant_level: int
++) -> onnx.ModelProto:
++    """
++    Quantises an ONNX model
++    :param onnx_model: Model
++    :param quantizers: Quantisers
++    :param quant_level: Quantisation level
++    :return: quantised ONNX model
++    """
++    quant_info = parse_quantizers(quantizers, 35, quant_level)
++    onnx.checker.check_model(onnx_model)
++    model_graph = onnx_model.graph
++    initializers = model_graph.initializer
++
++    HIGHEST = 2 ** (quant_level - 1) - 1
++    LOWEST = -HIGHEST
++
++    if quant_level == 16:
++        data_type = np.int16
++        onnx_type = onnx.TensorProto.INT16
++    elif quant_level == 32:
++        data_type = np.int32
++        onnx_type = onnx.TensorProto.INT32
++    else:
++        raise ValueError("The type is not supported for quantisation")
++
++    # tensor data is in the initializer
++    for initializer in initializers:
++        initializer.data_type = onnx_type
++        layer_name = initializer.name.split("/")[1]
++        if "multiplier" in layer_name:
++            var_name = layer_name
++        elif "Conv2D" in initializer.name:
++            var_name = layer_name + "/kernel"
++        elif "BiasAdd" in initializer.name:
++            var_name = layer_name + "/bias"
++
++        org_array = np.frombuffer(initializer.raw_data, dtype=np.float32)
++        quantizer = quant_info[var_name]["quantizer"]
++
++        initializer.raw_data = quantize_array(
++            org_array, data_type, quantizer, LOWEST, HIGHEST
++        ).tobytes()
++
++    # Add additional info in node (eg. quantizer and internal integer)
++    nodes = model_graph.node
++    for node in nodes:
++        if node.input[0] == "args_0":
++            quantizer_attribute = onnx.helper.make_attribute(
++                "quantizer", quant_info["input0"]["quantizer"]
++            )
++            node.attribute.append(quantizer_attribute)
++            continue
++
++        if node.op_type == "Conv":
++            layer_name = node.output[0].split("/")[1]
++            kernel_name = layer_name + "/kernel"
++            bias_name = layer_name + "/bias"
++            q_attr = onnx.helper.make_attribute(
++                "quantizer",
++                [
++                    quant_info[kernel_name]["quantizer"],
++                    quant_info[bias_name]["quantizer"],
++                ],
++            )
++            i_attr = onnx.helper.make_attribute(
++                "internal", quant_info[kernel_name]["internal"]
++            )
++            node.attribute.append(q_attr)
++            node.attribute.append(i_attr)
++            continue
++
++        if node.op_type == "Mul":
++            layer_name = node.output[0].split("/")[1]
++            var_name = layer_name
++            q_attr = onnx.helper.make_attribute(
++                "quantizer", quant_info[var_name]["quantizer"]
++            )
++            i_attr = onnx.helper.make_attribute(
++                "internal", quant_info[var_name]["internal"]
++            )
++            node.attribute.append(q_attr)
++            node.attribute.append(i_attr)
++            continue
++
++        if node.op_type == "LeakyRelu":
++            layer_name = node.output[0].split("/")[1]
++            var_name = layer_name
++            for attri in node.attribute:
++                if attri.name == "alpha":
++                    alpha_f = attri.f
++                    scale = float(HIGHEST) / abs(alpha_f)
++                    quantizer = int(np.log2(scale))
++                    alpha_q = data_type(alpha_f * 2**quantizer)
++                    attri.f = alpha_q
++            q_attr = onnx.helper.make_attribute("quantizer", quantizer)
++            node.attribute.append(q_attr)
++            continue
++
++    # change data type of input and output
++    inputs = model_graph.input
++    for graph_input in inputs:
++        graph_input.type.tensor_type.elem_type = onnx_type
++
++    outputs = model_graph.output
++    for graph_output in outputs:
++        graph_output.type.tensor_type.elem_type = onnx_type
++
++    return onnx_model
+diff --git a/framework/multiplier_model/nnfilter.py b/framework/multiplier_model/nnfilter.py
+new file mode 100644
+index 0000000..0db3b02
+--- /dev/null
++++ b/framework/multiplier_model/nnfilter.py
+@@ -0,0 +1,1321 @@
++# The copyright in this software is being made available under the BSD
++# License, included below. This software may be subject to other third party
++# and contributor rights, including patent rights, and no such rights are
++# granted under this license.
++#
++# Copyright (c) 2010-2022, ITU/ISO/IEC
++# All rights reserved.
++#
++# Redistribution and use in source and binary forms, with or without
++# modification, are permitted provided that the following conditions are met:
++#  * Redistributions of source code must retain the above copyright notice,
++#    this list of conditions and the following disclaimer.
++#  * Redistributions in binary form must reproduce the above copyright notice,
++#    this list of conditions and the following disclaimer in the documentation
++#    and/or other materials provided with the distribution.
++#  * Neither the name of the ITU/ISO/IEC nor the names of its contributors may
++#    be used to endorse or promote products derived from this software without
++#    specific prior written permission.
++#
++# THIS SOFTWARE IS PROVIDED BY THE COPYRIGHT HOLDERS AND CONTRIBUTORS "AS IS"
++# AND ANY EXPRESS OR IMPLIED WARRANTIES, INCLUDING, BUT NOT LIMITED TO, THE
++# IMPLIED WARRANTIES OF MERCHANTABILITY AND FITNESS FOR A PARTICULAR PURPOSE
++# ARE DISCLAIMED. IN NO EVENT SHALL THE COPYRIGHT HOLDER OR CONTRIBUTORS
++# BE LIABLE FOR ANY DIRECT, INDIRECT, INCIDENTAL, SPECIAL, EXEMPLARY, OR
++# CONSEQUENTIAL DAMAGES (INCLUDING, BUT NOT LIMITED TO, PROCUREMENT OF
++# SUBSTITUTE GOODS OR SERVICES; LOSS OF USE, DATA, OR PROFITS; OR BUSINESS
++# INTERRUPTION) HOWEVER CAUSED AND ON ANY THEORY OF LIABILITY, WHETHER IN
++# CONTRACT, STRICT LIABILITY, OR TORT (INCLUDING NEGLIGENCE OR OTHERWISE)
++# ARISING IN ANY WAY OUT OF THE USE OF THIS SOFTWARE, EVEN IF ADVISED OF
++# THE POSSIBILITY OF SUCH DAMAGE.
++#
++
++from typing import Any, Dict, List, Union
++
++import numpy as np
++import tensorflow as tf
++from tensorflow.keras import Model
++from tensorflow.keras.layers import Conv2D, InputLayer, Layer, LeakyReLU
++
++from framework.mpeg_applications.tf_custom.image_ops import add_zeros_to_image
++
++
++class Multiplier(Layer):
++    """
++    Multiplier layer. It is initialised with ones
++    """
++
++    def __init__(self, units=1, dtype=tf.float32):
++        super(Multiplier, self).__init__()
++        self.units = units
++        self._multiplier = None
++        self.type = dtype
++
++    def build(self, input_shape):
++        self._multiplier = tf.Variable(
++            initial_value=tf.ones_initializer()(shape=(self.units), dtype=self.type),
++            trainable=False,
++        )
++
++    def call(self, inputs, **kwargs):
++        return tf.math.multiply(inputs, self._multiplier)
++
++    def get_config(self):
++        config = super(Multiplier, self).get_config()
++        config.update({"units": self.units})
++        return config
++
++
++class FilterWithMultipliers(Model):
++    """
++    Qualcomm"s NN filter with multiplier layers and removing the slicing layers
++    Let W be the conv kernel, b the bias terms and c the multipliers. The layer is applied in the following order:
++    (w * x + b) * c
++    """
++
++    def __init__(self, dtype=tf.float32, **kwargs):
++        super(FilterWithMultipliers, self).__init__(dtype=dtype)
++        self.built = True
++        self._input = InputLayer(input_shape=[72, 72, 10], dtype=dtype)
++        self._conv1 = Conv2D(
++            filters=72,
++            kernel_size=(3, 3),
++            strides=(1, 1),
++            padding="same",
++            dilation_rate=(1, 1),
++            dtype=dtype,
++        )
++        self._multiplier1 = Multiplier(units=72, dtype=dtype)
++        self._leaky1 = LeakyReLU(alpha=tf.cast(0.2, dtype).numpy(), dtype=dtype)
++        self._conv2 = Conv2D(
++            filters=72,
++            kernel_size=(1, 1),
++            strides=(1, 1),
++            padding="same",
++            dilation_rate=(1, 1),
++            dtype=dtype,
++        )
++        self._multiplier2 = Multiplier(units=72, dtype=dtype)
++        self._leaky2 = LeakyReLU(alpha=tf.cast(0.2, dtype).numpy(), dtype=dtype)
++        self._conv3 = Conv2D(
++            filters=24,
++            kernel_size=(1, 1),
++            strides=(1, 1),
++            padding="same",
++            dilation_rate=(1, 1),
++            dtype=dtype,
++        )
++        self._multiplier3 = Multiplier(units=24, dtype=dtype)
++        self._conv4 = Conv2D(
++            filters=24,
++            kernel_size=(3, 3),
++            strides=(1, 1),
++            padding="same",
++            dilation_rate=(1, 1),
++            dtype=dtype,
++        )
++        self._multiplier4 = Multiplier(units=24, dtype=dtype)
++        self._conv5 = Conv2D(
++            filters=72,
++            kernel_size=(1, 1),
++            strides=(1, 1),
++            padding="same",
++            dilation_rate=(1, 1),
++            dtype=dtype,
++        )
++        self._multiplier5 = Multiplier(units=72, dtype=dtype)
++        self._leaky3 = LeakyReLU(alpha=tf.cast(0.2, dtype).numpy(), dtype=dtype)
++        self._conv6 = Conv2D(
++            filters=24,
++            kernel_size=(1, 1),
++            strides=(1, 1),
++            padding="same",
++            dilation_rate=(1, 1),
++            dtype=dtype,
++        )
++        self._multiplier6 = Multiplier(units=24, dtype=dtype)
++        self._conv7 = Conv2D(
++            filters=24,
++            kernel_size=(3, 3),
++            strides=(1, 1),
++            padding="same",
++            dilation_rate=(1, 1),
++            dtype=dtype,
++        )
++        self._multiplier7 = Multiplier(units=24, dtype=dtype)
++        self._conv8 = Conv2D(
++            filters=72,
++            kernel_size=(1, 1),
++            strides=(1, 1),
++            padding="same",
++            dilation_rate=(1, 1),
++            dtype=dtype,
++        )
++        self._multiplier8 = Multiplier(units=72, dtype=dtype)
++        self._leaky4 = LeakyReLU(alpha=tf.cast(0.2, dtype).numpy(), dtype=dtype)
++        self._conv9 = Conv2D(
++            filters=24,
++            kernel_size=(1, 1),
++            strides=(1, 1),
++            padding="same",
++            dilation_rate=(1, 1),
++            dtype=dtype,
++        )
++        self._multiplier9 = Multiplier(units=24, dtype=dtype)
++        self._conv10 = Conv2D(
++            filters=24,
++            kernel_size=(3, 3),
++            strides=(1, 1),
++            padding="same",
++            dilation_rate=(1, 1),
++            dtype=dtype,
++        )
++        self._multiplier10 = Multiplier(units=24, dtype=dtype)
++        self._conv11 = Conv2D(
++            filters=72,
++            kernel_size=(1, 1),
++            strides=(1, 1),
++            padding="same",
++            dilation_rate=(1, 1),
++            dtype=dtype,
++        )
++        self._multiplier11 = Multiplier(units=72, dtype=dtype)
++        self._leaky5 = LeakyReLU(alpha=tf.cast(0.2, dtype).numpy(), dtype=dtype)
++        self._conv12 = Conv2D(
++            filters=24,
++            kernel_size=(1, 1),
++            strides=(1, 1),
++            padding="same",
++            dilation_rate=(1, 1),
++            dtype=dtype,
++        )
++        self._multiplier12 = Multiplier(units=24, dtype=dtype)
++        self._conv13 = Conv2D(
++            filters=24,
++            kernel_size=(3, 3),
++            strides=(1, 1),
++            padding="same",
++            dilation_rate=(1, 1),
++            dtype=dtype,
++        )
++        self._multiplier13 = Multiplier(units=24, dtype=dtype)
++        self._conv14 = Conv2D(
++            filters=72,
++            kernel_size=(1, 1),
++            strides=(1, 1),
++            padding="same",
++            dilation_rate=(1, 1),
++            dtype=dtype,
++        )
++        self._multiplier14 = Multiplier(units=72, dtype=dtype)
++        self._leaky6 = LeakyReLU(alpha=tf.cast(0.2, dtype).numpy(), dtype=dtype)
++        self._conv15 = Conv2D(
++            filters=24,
++            kernel_size=(1, 1),
++            strides=(1, 1),
++            padding="same",
++            dilation_rate=(1, 1),
++            dtype=dtype,
++        )
++        self._multiplier15 = Multiplier(units=24, dtype=dtype)
++        self._conv16 = Conv2D(
++            filters=24,
++            kernel_size=(3, 3),
++            strides=(1, 1),
++            padding="same",
++            dilation_rate=(1, 1),
++            dtype=dtype,
++        )
++        self._multiplier16 = Multiplier(units=24, dtype=dtype)
++        self._conv17 = Conv2D(
++            filters=72,
++            kernel_size=(1, 1),
++            strides=(1, 1),
++            padding="same",
++            dilation_rate=(1, 1),
++            dtype=dtype,
++        )
++        self._multiplier17 = Multiplier(units=72, dtype=dtype)
++        self._leaky7 = LeakyReLU(alpha=tf.cast(0.2, dtype).numpy(), dtype=dtype)
++        self._conv18 = Conv2D(
++            filters=24,
++            kernel_size=(1, 1),
++            strides=(1, 1),
++            padding="same",
++            dilation_rate=(1, 1),
++            dtype=dtype,
++        )
++        self._multiplier18 = Multiplier(units=24, dtype=dtype)
++        self._conv19 = Conv2D(
++            filters=24,
++            kernel_size=(3, 3),
++            strides=(1, 1),
++            padding="same",
++            dilation_rate=(1, 1),
++            dtype=dtype,
++        )
++        self._multiplier19 = Multiplier(units=24, dtype=dtype)
++        self._conv20 = Conv2D(
++            filters=72,
++            kernel_size=(1, 1),
++            strides=(1, 1),
++            padding="same",
++            dilation_rate=(1, 1),
++            dtype=dtype,
++        )
++        self._multiplier20 = Multiplier(units=72, dtype=dtype)
++        self._leaky8 = LeakyReLU(alpha=tf.cast(0.2, dtype).numpy(), dtype=dtype)
++        self._conv21 = Conv2D(
++            filters=24,
++            kernel_size=(1, 1),
++            strides=(1, 1),
++            padding="same",
++            dilation_rate=(1, 1),
++            dtype=dtype,
++        )
++        self._multiplier21 = Multiplier(units=24, dtype=dtype)
++        self._conv22 = Conv2D(
++            filters=24,
++            kernel_size=(3, 3),
++            strides=(1, 1),
++            padding="same",
++            dilation_rate=(1, 1),
++            dtype=dtype,
++        )
++        self._multiplier22 = Multiplier(units=24, dtype=dtype)
++        self._conv23 = Conv2D(
++            filters=72,
++            kernel_size=(1, 1),
++            strides=(1, 1),
++            padding="same",
++            dilation_rate=(1, 1),
++            dtype=dtype,
++        )
++        self._multiplier23 = Multiplier(units=72, dtype=dtype)
++        self._leaky9 = LeakyReLU(alpha=tf.cast(0.2, dtype).numpy(), dtype=dtype)
++        self._conv24 = Conv2D(
++            filters=24,
++            kernel_size=(1, 1),
++            strides=(1, 1),
++            padding="same",
++            dilation_rate=(1, 1),
++            dtype=dtype,
++        )
++        self._multiplier24 = Multiplier(units=24, dtype=dtype)
++        self._conv25 = Conv2D(
++            filters=24,
++            kernel_size=(3, 3),
++            strides=(1, 1),
++            padding="same",
++            dilation_rate=(1, 1),
++            dtype=dtype,
++        )
++        self._multiplier25 = Multiplier(units=24, dtype=dtype)
++        self._conv26 = Conv2D(
++            filters=72,
++            kernel_size=(1, 1),
++            strides=(1, 1),
++            padding="same",
++            dilation_rate=(1, 1),
++            dtype=dtype,
++        )
++        self._multiplier26 = Multiplier(units=72, dtype=dtype)
++        self._leaky10 = LeakyReLU(alpha=tf.cast(0.2, dtype).numpy(), dtype=dtype)
++        self._conv27 = Conv2D(
++            filters=24,
++            kernel_size=(1, 1),
++            strides=(1, 1),
++            padding="same",
++            dilation_rate=(1, 1),
++            dtype=dtype,
++        )
++        self._multiplier27 = Multiplier(units=24, dtype=dtype)
++        self._conv28 = Conv2D(
++            filters=24,
++            kernel_size=(3, 3),
++            strides=(1, 1),
++            padding="same",
++            dilation_rate=(1, 1),
++            dtype=dtype,
++        )
++        self._multiplier28 = Multiplier(units=24, dtype=dtype)
++        self._conv29 = Conv2D(
++            filters=72,
++            kernel_size=(1, 1),
++            strides=(1, 1),
++            padding="same",
++            dilation_rate=(1, 1),
++            dtype=dtype,
++        )
++        self._multiplier29 = Multiplier(units=72, dtype=dtype)
++        self._leaky11 = LeakyReLU(alpha=tf.cast(0.2, dtype).numpy(), dtype=dtype)
++        self._conv30 = Conv2D(
++            filters=24,
++            kernel_size=(1, 1),
++            strides=(1, 1),
++            padding="same",
++            dilation_rate=(1, 1),
++            dtype=dtype,
++        )
++        self._multiplier30 = Multiplier(units=24, dtype=dtype)
++        self._conv31 = Conv2D(
++            filters=24,
++            kernel_size=(3, 3),
++            strides=(1, 1),
++            padding="same",
++            dilation_rate=(1, 1),
++            dtype=dtype,
++        )
++        self._multiplier31 = Multiplier(units=24, dtype=dtype)
++        self._conv32 = Conv2D(
++            filters=72,
++            kernel_size=(1, 1),
++            strides=(1, 1),
++            padding="same",
++            dilation_rate=(1, 1),
++            dtype=dtype,
++        )
++        self._multiplier32 = Multiplier(units=72, dtype=dtype)
++        self._leaky12 = LeakyReLU(alpha=tf.cast(0.2, dtype).numpy(), dtype=dtype)
++        self._conv33 = Conv2D(
++            filters=24,
++            kernel_size=(1, 1),
++            strides=(1, 1),
++            padding="same",
++            dilation_rate=(1, 1),
++            dtype=dtype,
++        )
++        self._multiplier33 = Multiplier(units=24, dtype=dtype)
++        self._conv34 = Conv2D(
++            filters=24,
++            kernel_size=(3, 3),
++            strides=(1, 1),
++            padding="same",
++            dilation_rate=(1, 1),
++            dtype=dtype,
++        )
++        self._multiplier34 = Multiplier(units=24, dtype=dtype)
++        self._conv35 = Conv2D(
++            filters=6,
++            kernel_size=(3, 3),
++            strides=(1, 1),
++            padding="same",
++            dilation_rate=(1, 1),
++            dtype=dtype,
++        )
++        self._multiplier35 = Multiplier(units=6, dtype=dtype)
++        if dtype == tf.float32:
++            self.build([None, 72, 72, 10])
++
++    def load_weights(self, base_model_dir: str = None) -> None:
++        """
++        Loads weights from the pretrained model
++        :param base_model_dir: Absolute path to the base model
++        """
++
++        trained_model = tf.keras.models.load_model(base_model_dir)
++        for org_var, new_var in zip(trained_model.variables, self.variables):
++            assert org_var.name == new_var.name, "The models have different variables"
++            new_var.assign(org_var)
++
++    def call(self, input_1):
++        """
++        Applies CNN
++        :param input_1: Patches of size 72x72x10
++        :return: filtered patches
++        """
++        x = self._input(input_1)
++
++        y = self._conv1(x)
++        y = self._multiplier1(y)
++        y = self._leaky1(y)
++
++        y = self._conv2(y)
++        y = self._multiplier2(y)
++        y = self._leaky2(y)
++
++        y = self._conv3(y)
++        y = self._multiplier3(y)
++
++        y = self._conv4(y)
++        y = self._multiplier4(y)
++
++        y = self._conv5(y)
++        y = self._multiplier5(y)
++        y = self._leaky3(y)
++
++        y = self._conv6(y)
++        y = self._multiplier6(y)
++
++        y = self._conv7(y)
++        y = self._multiplier7(y)
++
++        y = self._conv8(y)
++        y = self._multiplier8(y)
++        y = self._leaky4(y)
++
++        y = self._conv9(y)
++        y = self._multiplier9(y)
++
++        y = self._conv10(y)
++        y = self._multiplier10(y)
++
++        y = self._conv11(y)
++        y = self._multiplier11(y)
++        y = self._leaky5(y)
++
++        y = self._conv12(y)
++        y = self._multiplier12(y)
++
++        y = self._conv13(y)
++        y = self._multiplier13(y)
++
++        y = self._conv14(y)
++        y = self._multiplier14(y)
++        y = self._leaky6(y)
++
++        y = self._conv15(y)
++        y = self._multiplier15(y)
++
++        y = self._conv16(y)
++        y = self._multiplier16(y)
++
++        y = self._conv17(y)
++        y = self._multiplier17(y)
++        y = self._leaky7(y)
++
++        y = self._conv18(y)
++        y = self._multiplier18(y)
++
++        y = self._conv19(y)
++        y = self._multiplier19(y)
++
++        y = self._conv20(y)
++        y = self._multiplier20(y)
++        y = self._leaky8(y)
++
++        y = self._conv21(y)
++        y = self._multiplier21(y)
++
++        y = self._conv22(y)
++        y = self._multiplier22(y)
++
++        y = self._conv23(y)
++        y = self._multiplier23(y)
++        y = self._leaky9(y)
++
++        y = self._conv24(y)
++        y = self._multiplier24(y)
++
++        y = self._conv25(y)
++        y = self._multiplier25(y)
++
++        y = self._conv26(y)
++        y = self._multiplier26(y)
++        y = self._leaky10(y)
++
++        y = self._conv27(y)
++        y = self._multiplier27(y)
++
++        y = self._conv28(y)
++        y = self._multiplier28(y)
++
++        y = self._conv29(y)
++        y = self._multiplier29(y)
++        y = self._leaky11(y)
++
++        y = self._conv30(y)
++        y = self._multiplier30(y)
++
++        y = self._conv31(y)
++        y = self._multiplier31(y)
++
++        y = self._conv32(y)
++        y = self._multiplier32(y)
++        y = self._leaky12(y)
++
++        y = self._conv33(y)
++        y = self._multiplier33(y)
++
++        y = self._conv34(y)
++        y = self._multiplier34(y)
++
++        y = self._conv35(y)
++        y = self._multiplier35(y)
++        return y
++
++    def get_config(self):
++        config = super(FilterWithMultipliers, self).get_config()
++        config.update({"name": self.name})
++        return config
++
++    @classmethod
++    def from_config(cls, config, custom_objects=None):
++        return cls(**config)
++
++    def compute_quantizer(self, tensor_max: tf.Tensor, quantize_max: int) -> int:
++        """
++        Computes the quantiser based on te maximum value
++        :param tensor_max: Maximum absolute value in the tensor
++        :param quantize_max: Maximum absolute value supported
++        :return: quantiser
++        """
++        scale = float(quantize_max) / tensor_max
++        quantizer = tf.math.log(scale) / tf.math.log(2.0)
++        return int(quantizer)
++
++    def quantize(
++        self, quant_level: int, dataset: tf.data.Dataset = None, scale: int = 0
++    ) -> Dict[str, Any]:
++        """
++        Quantises the model
++        :param quant_level: Quantisation level
++        :param dataset: Dataset
++        :param scale: Scale
++        :return: Quantisation information
++        """
++        highest_val = 2 ** (quant_level - 1) - 1
++        computation_highest_val = 2 ** (2 * quant_level - 1) - 1
++        max_q = quant_level - 2
++
++        # Simple Quantization
++        quantize_info = {
++            "input0": {"org_array": None, "quantizer": max_q, "internal": 0}
++        }
++
++        for var in self.variables:
++            org_array = tf.convert_to_tensor(var.numpy(), dtype=var.dtype)
++            abs_highest = tf.reduce_max(tf.abs(org_array))
++            quantizer = min(self.compute_quantizer(abs_highest, highest_val), max_q)
++            if "bias" in var.name or "kernel" in var.name:
++                # conv2d/bias:0:0, conv2d_1/kernel:0:0 -> conv2d/bias, conv2d_1/bias (conv2d/kernel, conv2d_1/kernel)
++                var_name = var.name.split(":")[0]
++            if "multiplier" in var.name:
++                # multiplier/Variable:0:0 -> multiplier, multiplier_1 ...
++                var_name = var.name.split("/")[0]
++
++            quantize_info[var_name] = {
++                "org_array": var.numpy(),
++                "quantizer": quantizer,
++                "internal": 0,
++            }
++
++        if dataset is not None:
++            quantize_info = self.quantize_calibration(
++                quantize_info,
++                computation_highest_val,
++                highest_val,
++                max_q,
++                scale,
++                dataset,
++            )
++
++        return quantize_info
++
++    def quantize_calibration(
++        self,
++        quantize_info: Dict,
++        computation_highest: int,
++        value_highest: int,
++        max_q: int,
++        scale: int,
++        dataset: tf.data.Dataset,
++    ) -> Dict[str, Any]:
++        """
++        Calibrates the quantisation
++        :param quantize_info: Quantisation information
++        :param computation_highest: Highest accumulated value
++        :param value_highest:
++        :param max_q: Maximum supported quantiser
++        :param scale: Scale
++        :param dataset: Calibration dataset
++        :return: Quantisation info
++        """
++        max_values_per_layer = []
++        for input_data, _ in dataset:
++            input_data = add_zeros_to_image(input_data)
++            max_abs_outpus = self.get_max_out(input_data, quantize_info)
++            max_values_per_layer.append(max_abs_outpus)
++
++        max_values = np.amax(max_values_per_layer, axis=0)
++        # quantizer for input
++        max_input = max_values[0]
++        input_s = float(value_highest) / max_input
++        input_q = int(np.log2(input_s))
++        input_q = min(input_q, max_q)
++        quantize_info["input0"]["quantizer"] = input_q
++
++        current_q = input_q
++        layer_idx = 0
++        # quantizer for kernel, bias and multiplier
++        for idx in range(1, len(max_values), 4):
++            if layer_idx == 0:
++                kernel_name = "conv2d/kernel"
++                bias_name = "conv2d/bias"
++                mul_name = "multiplier"
++            else:
++                kernel_name = f"conv2d_{layer_idx}/kernel"
++                bias_name = f"conv2d_{layer_idx}/bias"
++                mul_name = f"multiplier_{layer_idx}"
++
++            # conv2d
++            max_conv_middle = max_values[idx]
++            kernel_max_q = (
++                int(np.log2(float(computation_highest) / max_conv_middle))
++                - current_q
++                - scale
++            )
++            kernel_max_q = min(kernel_max_q, quantize_info[kernel_name]["quantizer"])
++            max_conv = max_values[idx + 1]
++            output_q_conv = min(
++                int(np.log2(float(value_highest) / max_conv)) - scale, max_q
++            )
++            quantize_info[kernel_name]["quantizer"] = kernel_max_q
++            quantize_info[kernel_name]["internal"] = max(current_q - output_q_conv, 0)
++            current_q = current_q - quantize_info[kernel_name]["internal"]
++
++            # bias
++            max_bias = max_values[idx + 2]
++            output_q = min(
++                int(np.log2(float(value_highest) / max_bias)) - scale,
++                max_q,
++                quantize_info[bias_name]["quantizer"],
++            )
++            quantize_info[bias_name]["quantizer"] = output_q
++            current_q = output_q
++
++            # multiplier
++            max_mul = max_values[idx + 3]
++            output_q = min(int(np.log2(float(value_highest) / max_mul)) - scale, max_q)
++            quantize_info[mul_name]["internal"] = max(current_q - output_q, 0)
++            current_q = current_q - quantize_info[mul_name]["internal"]
++
++            layer_idx += 1
++
++        return quantize_info
++
++    def get_max_out(
++        self, input_data: tf.Tensor, quantize_info: Dict[str, Any]
++    ) -> List[Union[float, tf.Tensor]]:
++        """
++        Computes the maximum absolute value output for each layer in the NN
++        :param input_data: Input data (batch)
++        :param quantize_info: Quantisation information
++        :return: List of maximum absolute values per layer
++        """
++        max_outputs = []
++        x = self._input(input_data)
++
++        max_outputs.append(tf.reduce_max(tf.abs(x)).numpy())
++
++        abs_conv_mean = tf.reduce_mean(
++            tf.abs(quantize_info["conv2d/kernel"]["org_array"])
++        )
++        input_c = float(tf.shape(x)[3])
++        kernel_w = float(tf.shape(quantize_info["conv2d/kernel"]["org_array"])[0])
++        # max value for computation
++        max_outputs.append(
++            abs_conv_mean * max_outputs[-1] * input_c * kernel_w * kernel_w
++        )
++
++        y = self._conv1(x)
++        # max value after conv
++        max_outputs.append(
++            tf.reduce_max(tf.abs(y - quantize_info["conv2d/bias"]["org_array"])).numpy()
++        )
++        # max value after bias
++        max_outputs.append(tf.reduce_max(tf.abs(y)).numpy())
++        y = self._multiplier1(y)
++        max_outputs.append(tf.reduce_max(tf.abs(y)).numpy())
++        y = self._leaky1(y)
++
++        abs_conv = tf.abs(quantize_info["conv2d_1/kernel"]["org_array"])
++        abs_conv_mean = tf.reduce_mean(abs_conv)
++        input_c = float(tf.shape(y)[3])
++        kernel_w = float(tf.shape(abs_conv)[0])
++        max_outputs.append(
++            abs_conv_mean * max_outputs[-1] * input_c * kernel_w * kernel_w
++        )
++        y = self._conv2(y)
++        max_outputs.append(
++            tf.reduce_max(
++                tf.abs(y - quantize_info["conv2d_1/bias"]["org_array"])
++            ).numpy()
++        )
++        max_outputs.append(tf.reduce_max(tf.abs(y)).numpy())
++        y = self._multiplier2(y)
++        max_outputs.append(tf.reduce_max(tf.abs(y)).numpy())
++        y = self._leaky2(y)
++
++        abs_conv = tf.abs(quantize_info["conv2d_2/kernel"]["org_array"])
++        abs_conv_mean = tf.reduce_mean(abs_conv)
++        input_c = float(tf.shape(y)[3])
++        kernel_w = float(tf.shape(abs_conv)[0])
++        max_outputs.append(
++            abs_conv_mean * max_outputs[-1] * input_c * kernel_w * kernel_w
++        )
++        y = self._conv3(y)
++        max_outputs.append(
++            tf.reduce_max(
++                tf.abs(y - quantize_info["conv2d_2/bias"]["org_array"])
++            ).numpy()
++        )
++        max_outputs.append(tf.reduce_max(tf.abs(y)).numpy())
++        y = self._multiplier3(y)
++        max_outputs.append(tf.reduce_max(tf.abs(y)).numpy())
++
++        abs_conv = tf.abs(quantize_info["conv2d_3/kernel"]["org_array"])
++        abs_conv_mean = tf.reduce_mean(abs_conv)
++        input_c = float(tf.shape(y)[3])
++        kernel_w = float(tf.shape(abs_conv)[0])
++        max_outputs.append(
++            abs_conv_mean * max_outputs[-1] * input_c * kernel_w * kernel_w
++        )
++        y = self._conv4(y)
++        max_outputs.append(
++            tf.reduce_max(
++                tf.abs(y - quantize_info["conv2d_3/bias"]["org_array"])
++            ).numpy()
++        )
++        max_outputs.append(tf.reduce_max(tf.abs(y)).numpy())
++        y = self._multiplier4(y)
++        max_outputs.append(tf.reduce_max(tf.abs(y)).numpy())
++
++        abs_conv = tf.abs(quantize_info["conv2d_4/kernel"]["org_array"])
++        abs_conv_mean = tf.reduce_mean(abs_conv)
++        input_c = float(tf.shape(y)[3])
++        kernel_w = float(tf.shape(abs_conv)[0])
++        max_outputs.append(
++            abs_conv_mean * max_outputs[-1] * input_c * kernel_w * kernel_w
++        )
++        y = self._conv5(y)
++        max_outputs.append(
++            tf.reduce_max(
++                tf.abs(y - quantize_info["conv2d_4/bias"]["org_array"])
++            ).numpy()
++        )
++        max_outputs.append(tf.reduce_max(tf.abs(y)).numpy())
++        y = self._multiplier5(y)
++        max_outputs.append(tf.reduce_max(tf.abs(y)).numpy())
++        y = self._leaky3(y)
++
++        abs_conv = tf.abs(quantize_info["conv2d_5/kernel"]["org_array"])
++        abs_conv_mean = tf.reduce_mean(abs_conv)
++        input_c = float(tf.shape(y)[3])
++        kernel_w = float(tf.shape(abs_conv)[0])
++        max_outputs.append(
++            abs_conv_mean * max_outputs[-1] * input_c * kernel_w * kernel_w
++        )
++        y = self._conv6(y)
++        max_outputs.append(
++            tf.reduce_max(
++                tf.abs(y - quantize_info["conv2d_5/bias"]["org_array"])
++            ).numpy()
++        )
++        max_outputs.append(tf.reduce_max(tf.abs(y)).numpy())
++        y = self._multiplier6(y)
++        max_outputs.append(tf.reduce_max(tf.abs(y)).numpy())
++
++        abs_conv = tf.abs(quantize_info["conv2d_6/kernel"]["org_array"])
++        abs_conv_mean = tf.reduce_mean(abs_conv)
++        input_c = float(tf.shape(y)[3])
++        kernel_w = float(tf.shape(abs_conv)[0])
++        max_outputs.append(
++            abs_conv_mean * max_outputs[-1] * input_c * kernel_w * kernel_w
++        )
++        y = self._conv7(y)
++        max_outputs.append(
++            tf.reduce_max(
++                tf.abs(y - quantize_info["conv2d_6/bias"]["org_array"])
++            ).numpy()
++        )
++        max_outputs.append(tf.reduce_max(tf.abs(y)).numpy())
++        y = self._multiplier7(y)
++        max_outputs.append(tf.reduce_max(tf.abs(y)).numpy())
++
++        abs_conv = tf.abs(quantize_info["conv2d_7/kernel"]["org_array"])
++        abs_conv_mean = tf.reduce_mean(abs_conv)
++        input_c = float(tf.shape(y)[3])
++        kernel_w = float(tf.shape(abs_conv)[0])
++        max_outputs.append(
++            abs_conv_mean * max_outputs[-1] * input_c * kernel_w * kernel_w
++        )
++        y = self._conv8(y)
++        max_outputs.append(
++            tf.reduce_max(
++                tf.abs(y - quantize_info["conv2d_7/bias"]["org_array"])
++            ).numpy()
++        )
++        max_outputs.append(tf.reduce_max(tf.abs(y)).numpy())
++        y = self._multiplier8(y)
++        max_outputs.append(tf.reduce_max(tf.abs(y)).numpy())
++        y = self._leaky4(y)
++
++        abs_conv = tf.abs(quantize_info["conv2d_8/kernel"]["org_array"])
++        abs_conv_mean = tf.reduce_mean(abs_conv)
++        input_c = float(tf.shape(y)[3])
++        kernel_w = float(tf.shape(abs_conv)[0])
++        max_outputs.append(
++            abs_conv_mean * max_outputs[-1] * input_c * kernel_w * kernel_w
++        )
++        y = self._conv9(y)
++        max_outputs.append(
++            tf.reduce_max(
++                tf.abs(y - quantize_info["conv2d_8/bias"]["org_array"])
++            ).numpy()
++        )
++        max_outputs.append(tf.reduce_max(tf.abs(y)).numpy())
++        y = self._multiplier9(y)
++        max_outputs.append(tf.reduce_max(tf.abs(y)).numpy())
++
++        abs_conv = tf.abs(quantize_info["conv2d_9/kernel"]["org_array"])
++        abs_conv_mean = tf.reduce_mean(abs_conv)
++        input_c = float(tf.shape(y)[3])
++        kernel_w = float(tf.shape(abs_conv)[0])
++        max_outputs.append(
++            abs_conv_mean * max_outputs[-1] * input_c * kernel_w * kernel_w
++        )
++        y = self._conv10(y)
++        max_outputs.append(
++            tf.reduce_max(
++                tf.abs(y - quantize_info["conv2d_9/bias"]["org_array"])
++            ).numpy()
++        )
++        max_outputs.append(tf.reduce_max(tf.abs(y)).numpy())
++        y = self._multiplier10(y)
++        max_outputs.append(tf.reduce_max(tf.abs(y)).numpy())
++
++        abs_conv = tf.abs(quantize_info["conv2d_10/kernel"]["org_array"])
++        abs_conv_mean = tf.reduce_mean(abs_conv)
++        input_c = float(tf.shape(y)[3])
++        kernel_w = float(tf.shape(abs_conv)[0])
++        max_outputs.append(
++            abs_conv_mean * max_outputs[-1] * input_c * kernel_w * kernel_w
++        )
++        y = self._conv11(y)
++        max_outputs.append(
++            tf.reduce_max(
++                tf.abs(y - quantize_info["conv2d_10/bias"]["org_array"])
++            ).numpy()
++        )
++        max_outputs.append(tf.reduce_max(tf.abs(y)).numpy())
++        y = self._multiplier11(y)
++        max_outputs.append(tf.reduce_max(tf.abs(y)).numpy())
++        y = self._leaky5(y)
++
++        abs_conv = tf.abs(quantize_info["conv2d_11/kernel"]["org_array"])
++        abs_conv_mean = tf.reduce_mean(abs_conv)
++        input_c = float(tf.shape(y)[3])
++        kernel_w = float(tf.shape(abs_conv)[0])
++        max_outputs.append(
++            abs_conv_mean * max_outputs[-1] * input_c * kernel_w * kernel_w
++        )
++        y = self._conv12(y)
++        max_outputs.append(
++            tf.reduce_max(
++                tf.abs(y - quantize_info["conv2d_11/bias"]["org_array"])
++            ).numpy()
++        )
++        max_outputs.append(tf.reduce_max(tf.abs(y)).numpy())
++        y = self._multiplier12(y)
++        max_outputs.append(tf.reduce_max(tf.abs(y)).numpy())
++
++        abs_conv = tf.abs(quantize_info["conv2d_12/kernel"]["org_array"])
++        abs_conv_mean = tf.reduce_mean(abs_conv)
++        input_c = float(tf.shape(y)[3])
++        kernel_w = float(tf.shape(abs_conv)[0])
++        max_outputs.append(
++            abs_conv_mean * max_outputs[-1] * input_c * kernel_w * kernel_w
++        )
++        y = self._conv13(y)
++        max_outputs.append(
++            tf.reduce_max(
++                tf.abs(y - quantize_info["conv2d_12/bias"]["org_array"])
++            ).numpy()
++        )
++        max_outputs.append(tf.reduce_max(tf.abs(y)).numpy())
++        y = self._multiplier13(y)
++        max_outputs.append(tf.reduce_max(tf.abs(y)).numpy())
++
++        abs_conv = tf.abs(quantize_info["conv2d_13/kernel"]["org_array"])
++        abs_conv_mean = tf.reduce_mean(abs_conv)
++        input_c = float(tf.shape(y)[3])
++        kernel_w = float(tf.shape(abs_conv)[0])
++        max_outputs.append(
++            abs_conv_mean * max_outputs[-1] * input_c * kernel_w * kernel_w
++        )
++        y = self._conv14(y)
++        max_outputs.append(
++            tf.reduce_max(
++                tf.abs(y - quantize_info["conv2d_13/bias"]["org_array"])
++            ).numpy()
++        )
++        max_outputs.append(tf.reduce_max(tf.abs(y)).numpy())
++        y = self._multiplier14(y)
++        max_outputs.append(tf.reduce_max(tf.abs(y)).numpy())
++        y = self._leaky6(y)
++
++        abs_conv = tf.abs(quantize_info["conv2d_14/kernel"]["org_array"])
++        abs_conv_mean = tf.reduce_mean(abs_conv)
++        input_c = float(tf.shape(y)[3])
++        kernel_w = float(tf.shape(abs_conv)[0])
++        max_outputs.append(
++            abs_conv_mean * max_outputs[-1] * input_c * kernel_w * kernel_w
++        )
++        y = self._conv15(y)
++        max_outputs.append(
++            tf.reduce_max(
++                tf.abs(y - quantize_info["conv2d_14/bias"]["org_array"])
++            ).numpy()
++        )
++        max_outputs.append(tf.reduce_max(tf.abs(y)).numpy())
++        y = self._multiplier15(y)
++        max_outputs.append(tf.reduce_max(tf.abs(y)).numpy())
++
++        abs_conv = tf.abs(quantize_info["conv2d_15/kernel"]["org_array"])
++        abs_conv_mean = tf.reduce_mean(abs_conv)
++        input_c = float(tf.shape(y)[3])
++        kernel_w = float(tf.shape(abs_conv)[0])
++        max_outputs.append(
++            abs_conv_mean * max_outputs[-1] * input_c * kernel_w * kernel_w
++        )
++        y = self._conv16(y)
++        max_outputs.append(
++            tf.reduce_max(
++                tf.abs(y - quantize_info["conv2d_15/bias"]["org_array"])
++            ).numpy()
++        )
++        max_outputs.append(tf.reduce_max(tf.abs(y)).numpy())
++        y = self._multiplier16(y)
++        max_outputs.append(tf.reduce_max(tf.abs(y)).numpy())
++
++        abs_conv = tf.abs(quantize_info["conv2d_16/kernel"]["org_array"])
++        abs_conv_mean = tf.reduce_mean(abs_conv)
++        input_c = float(tf.shape(y)[3])
++        kernel_w = float(tf.shape(abs_conv)[0])
++        max_outputs.append(
++            abs_conv_mean * max_outputs[-1] * input_c * kernel_w * kernel_w
++        )
++        y = self._conv17(y)
++        max_outputs.append(
++            tf.reduce_max(
++                tf.abs(y - quantize_info["conv2d_16/bias"]["org_array"])
++            ).numpy()
++        )
++        max_outputs.append(tf.reduce_max(tf.abs(y)).numpy())
++        y = self._multiplier17(y)
++        max_outputs.append(tf.reduce_max(tf.abs(y)).numpy())
++        y = self._leaky7(y)
++
++        abs_conv = tf.abs(quantize_info["conv2d_17/kernel"]["org_array"])
++        abs_conv_mean = tf.reduce_mean(abs_conv)
++        input_c = float(tf.shape(y)[3])
++        kernel_w = float(tf.shape(abs_conv)[0])
++        max_outputs.append(
++            abs_conv_mean * max_outputs[-1] * input_c * kernel_w * kernel_w
++        )
++        y = self._conv18(y)
++        max_outputs.append(
++            tf.reduce_max(
++                tf.abs(y - quantize_info["conv2d_17/bias"]["org_array"])
++            ).numpy()
++        )
++        max_outputs.append(tf.reduce_max(tf.abs(y)).numpy())
++        y = self._multiplier18(y)
++        max_outputs.append(tf.reduce_max(tf.abs(y)).numpy())
++
++        abs_conv = tf.abs(quantize_info["conv2d_18/kernel"]["org_array"])
++        abs_conv_mean = tf.reduce_mean(abs_conv)
++        input_c = float(tf.shape(y)[3])
++        kernel_w = float(tf.shape(abs_conv)[0])
++        max_outputs.append(
++            abs_conv_mean * max_outputs[-1] * input_c * kernel_w * kernel_w
++        )
++        y = self._conv19(y)
++        max_outputs.append(
++            tf.reduce_max(
++                tf.abs(y - quantize_info["conv2d_18/bias"]["org_array"])
++            ).numpy()
++        )
++        max_outputs.append(tf.reduce_max(tf.abs(y)).numpy())
++        y = self._multiplier19(y)
++        max_outputs.append(tf.reduce_max(tf.abs(y)).numpy())
++
++        abs_conv = tf.abs(quantize_info["conv2d_19/kernel"]["org_array"])
++        abs_conv_mean = tf.reduce_mean(abs_conv)
++        input_c = float(tf.shape(y)[3])
++        kernel_w = float(tf.shape(abs_conv)[0])
++        max_outputs.append(
++            abs_conv_mean * max_outputs[-1] * input_c * kernel_w * kernel_w
++        )
++        y = self._conv20(y)
++        max_outputs.append(
++            tf.reduce_max(
++                tf.abs(y - quantize_info["conv2d_19/bias"]["org_array"])
++            ).numpy()
++        )
++        max_outputs.append(tf.reduce_max(tf.abs(y)).numpy())
++        y = self._multiplier20(y)
++        max_outputs.append(tf.reduce_max(tf.abs(y)).numpy())
++        y = self._leaky8(y)
++
++        abs_conv = tf.abs(quantize_info["conv2d_20/kernel"]["org_array"])
++        abs_conv_mean = tf.reduce_mean(abs_conv)
++        input_c = float(tf.shape(y)[3])
++        kernel_w = float(tf.shape(abs_conv)[0])
++        max_outputs.append(
++            abs_conv_mean * max_outputs[-1] * input_c * kernel_w * kernel_w
++        )
++        y = self._conv21(y)
++        max_outputs.append(
++            tf.reduce_max(
++                tf.abs(y - quantize_info["conv2d_20/bias"]["org_array"])
++            ).numpy()
++        )
++        max_outputs.append(tf.reduce_max(tf.abs(y)).numpy())
++        y = self._multiplier21(y)
++        max_outputs.append(tf.reduce_max(tf.abs(y)).numpy())
++
++        abs_conv = tf.abs(quantize_info["conv2d_21/kernel"]["org_array"])
++        abs_conv_mean = tf.reduce_mean(abs_conv)
++        input_c = float(tf.shape(y)[3])
++        kernel_w = float(tf.shape(abs_conv)[0])
++        max_outputs.append(
++            abs_conv_mean * max_outputs[-1] * input_c * kernel_w * kernel_w
++        )
++        y = self._conv22(y)
++        max_outputs.append(
++            tf.reduce_max(
++                tf.abs(y - quantize_info["conv2d_21/bias"]["org_array"])
++            ).numpy()
++        )
++        max_outputs.append(tf.reduce_max(tf.abs(y)).numpy())
++        y = self._multiplier22(y)
++        max_outputs.append(tf.reduce_max(tf.abs(y)).numpy())
++
++        abs_conv = tf.abs(quantize_info["conv2d_22/kernel"]["org_array"])
++        abs_conv_mean = tf.reduce_mean(abs_conv)
++        input_c = float(tf.shape(y)[3])
++        kernel_w = float(tf.shape(abs_conv)[0])
++        max_outputs.append(
++            abs_conv_mean * max_outputs[-1] * input_c * kernel_w * kernel_w
++        )
++        y = self._conv23(y)
++        max_outputs.append(
++            tf.reduce_max(
++                tf.abs(y - quantize_info["conv2d_22/bias"]["org_array"])
++            ).numpy()
++        )
++        max_outputs.append(tf.reduce_max(tf.abs(y)).numpy())
++        y = self._multiplier23(y)
++        max_outputs.append(tf.reduce_max(tf.abs(y)).numpy())
++        y = self._leaky9(y)
++
++        abs_conv = tf.abs(quantize_info["conv2d_23/kernel"]["org_array"])
++        abs_conv_mean = tf.reduce_mean(abs_conv)
++        input_c = float(tf.shape(y)[3])
++        kernel_w = float(tf.shape(abs_conv)[0])
++        max_outputs.append(
++            abs_conv_mean * max_outputs[-1] * input_c * kernel_w * kernel_w
++        )
++        y = self._conv24(y)
++        max_outputs.append(
++            tf.reduce_max(
++                tf.abs(y - quantize_info["conv2d_23/bias"]["org_array"])
++            ).numpy()
++        )
++        max_outputs.append(tf.reduce_max(tf.abs(y)).numpy())
++        y = self._multiplier24(y)
++        max_outputs.append(tf.reduce_max(tf.abs(y)).numpy())
++
++        abs_conv = tf.abs(quantize_info["conv2d_24/kernel"]["org_array"])
++        abs_conv_mean = tf.reduce_mean(abs_conv)
++        input_c = float(tf.shape(y)[3])
++        kernel_w = float(tf.shape(abs_conv)[0])
++        max_outputs.append(
++            abs_conv_mean * max_outputs[-1] * input_c * kernel_w * kernel_w
++        )
++        y = self._conv25(y)
++        max_outputs.append(
++            tf.reduce_max(
++                tf.abs(y - quantize_info["conv2d_24/bias"]["org_array"])
++            ).numpy()
++        )
++        max_outputs.append(tf.reduce_max(tf.abs(y)).numpy())
++        y = self._multiplier25(y)
++        max_outputs.append(tf.reduce_max(tf.abs(y)).numpy())
++
++        abs_conv = tf.abs(quantize_info["conv2d_25/kernel"]["org_array"])
++        abs_conv_mean = tf.reduce_mean(abs_conv)
++        input_c = float(tf.shape(y)[3])
++        kernel_w = float(tf.shape(abs_conv)[0])
++        max_outputs.append(
++            abs_conv_mean * max_outputs[-1] * input_c * kernel_w * kernel_w
++        )
++        y = self._conv26(y)
++        max_outputs.append(
++            tf.reduce_max(
++                tf.abs(y - quantize_info["conv2d_25/bias"]["org_array"])
++            ).numpy()
++        )
++        max_outputs.append(tf.reduce_max(tf.abs(y)).numpy())
++        y = self._multiplier26(y)
++        max_outputs.append(tf.reduce_max(tf.abs(y)).numpy())
++        y = self._leaky10(y)
++
++        abs_conv = tf.abs(quantize_info["conv2d_26/kernel"]["org_array"])
++        abs_conv_mean = tf.reduce_mean(abs_conv)
++        input_c = float(tf.shape(y)[3])
++        kernel_w = float(tf.shape(abs_conv)[0])
++        max_outputs.append(
++            abs_conv_mean * max_outputs[-1] * input_c * kernel_w * kernel_w
++        )
++        y = self._conv27(y)
++        max_outputs.append(
++            tf.reduce_max(
++                tf.abs(y - quantize_info["conv2d_26/bias"]["org_array"])
++            ).numpy()
++        )
++        max_outputs.append(tf.reduce_max(tf.abs(y)).numpy())
++        y = self._multiplier27(y)
++        max_outputs.append(tf.reduce_max(tf.abs(y)).numpy())
++
++        abs_conv = tf.abs(quantize_info["conv2d_27/kernel"]["org_array"])
++        abs_conv_mean = tf.reduce_mean(abs_conv)
++        input_c = float(tf.shape(y)[3])
++        kernel_w = float(tf.shape(abs_conv)[0])
++        max_outputs.append(
++            abs_conv_mean * max_outputs[-1] * input_c * kernel_w * kernel_w
++        )
++        y = self._conv28(y)
++        max_outputs.append(
++            tf.reduce_max(
++                tf.abs(y - quantize_info["conv2d_27/bias"]["org_array"])
++            ).numpy()
++        )
++        max_outputs.append(tf.reduce_max(tf.abs(y)).numpy())
++        y = self._multiplier28(y)
++        max_outputs.append(tf.reduce_max(tf.abs(y)).numpy())
++
++        abs_conv = tf.abs(quantize_info["conv2d_28/kernel"]["org_array"])
++        abs_conv_mean = tf.reduce_mean(abs_conv)
++        input_c = float(tf.shape(y)[3])
++        kernel_w = float(tf.shape(abs_conv)[0])
++        max_outputs.append(
++            abs_conv_mean * max_outputs[-1] * input_c * kernel_w * kernel_w
++        )
++        y = self._conv29(y)
++        max_outputs.append(
++            tf.reduce_max(
++                tf.abs(y - quantize_info["conv2d_28/bias"]["org_array"])
++            ).numpy()
++        )
++        max_outputs.append(tf.reduce_max(tf.abs(y)).numpy())
++        y = self._multiplier29(y)
++        max_outputs.append(tf.reduce_max(tf.abs(y)).numpy())
++        y = self._leaky11(y)
++
++        abs_conv = tf.abs(quantize_info["conv2d_29/kernel"]["org_array"])
++        abs_conv_mean = tf.reduce_mean(abs_conv)
++        input_c = float(tf.shape(y)[3])
++        kernel_w = float(tf.shape(abs_conv)[0])
++        max_outputs.append(
++            abs_conv_mean * max_outputs[-1] * input_c * kernel_w * kernel_w
++        )
++        y = self._conv30(y)
++        max_outputs.append(
++            tf.reduce_max(
++                tf.abs(y - quantize_info["conv2d_29/bias"]["org_array"])
++            ).numpy()
++        )
++        max_outputs.append(tf.reduce_max(tf.abs(y)).numpy())
++        y = self._multiplier30(y)
++        max_outputs.append(tf.reduce_max(tf.abs(y)).numpy())
++
++        abs_conv = tf.abs(quantize_info["conv2d_30/kernel"]["org_array"])
++        abs_conv_mean = tf.reduce_mean(abs_conv)
++        input_c = float(tf.shape(y)[3])
++        kernel_w = float(tf.shape(abs_conv)[0])
++        max_outputs.append(
++            abs_conv_mean * max_outputs[-1] * input_c * kernel_w * kernel_w
++        )
++        y = self._conv31(y)
++        max_outputs.append(
++            tf.reduce_max(
++                tf.abs(y - quantize_info["conv2d_30/bias"]["org_array"])
++            ).numpy()
++        )
++        max_outputs.append(tf.reduce_max(tf.abs(y)).numpy())
++        y = self._multiplier31(y)
++        max_outputs.append(tf.reduce_max(tf.abs(y)).numpy())
++
++        abs_conv = tf.abs(quantize_info["conv2d_31/kernel"]["org_array"])
++        abs_conv_mean = tf.reduce_mean(abs_conv)
++        input_c = float(tf.shape(y)[3])
++        kernel_w = float(tf.shape(abs_conv)[0])
++        max_outputs.append(
++            abs_conv_mean * max_outputs[-1] * input_c * kernel_w * kernel_w
++        )
++        y = self._conv32(y)
++        max_outputs.append(
++            tf.reduce_max(
++                tf.abs(y - quantize_info["conv2d_31/bias"]["org_array"])
++            ).numpy()
++        )
++        max_outputs.append(tf.reduce_max(tf.abs(y)).numpy())
++        y = self._multiplier32(y)
++        max_outputs.append(tf.reduce_max(tf.abs(y)).numpy())
++        y = self._leaky12(y)
++
++        abs_conv = tf.abs(quantize_info["conv2d_32/kernel"]["org_array"])
++        abs_conv_mean = tf.reduce_mean(abs_conv)
++        input_c = float(tf.shape(y)[3])
++        kernel_w = float(tf.shape(abs_conv)[0])
++        max_outputs.append(
++            abs_conv_mean * max_outputs[-1] * input_c * kernel_w * kernel_w
++        )
++        y = self._conv33(y)
++        max_outputs.append(
++            tf.reduce_max(
++                tf.abs(y - quantize_info["conv2d_32/bias"]["org_array"])
++            ).numpy()
++        )
++        max_outputs.append(tf.reduce_max(tf.abs(y)).numpy())
++        y = self._multiplier33(y)
++        max_outputs.append(tf.reduce_max(tf.abs(y)).numpy())
++
++        abs_conv = tf.abs(quantize_info["conv2d_33/kernel"]["org_array"])
++        abs_conv_mean = tf.reduce_mean(abs_conv)
++        input_c = float(tf.shape(y)[3])
++        kernel_w = float(tf.shape(abs_conv)[0])
++        max_outputs.append(
++            abs_conv_mean * max_outputs[-1] * input_c * kernel_w * kernel_w
++        )
++        y = self._conv34(y)
++        max_outputs.append(
++            tf.reduce_max(
++                tf.abs(y - quantize_info["conv2d_33/bias"]["org_array"])
++            ).numpy()
++        )
++        max_outputs.append(tf.reduce_max(tf.abs(y)).numpy())
++        y = self._multiplier34(y)
++        max_outputs.append(tf.reduce_max(tf.abs(y)).numpy())
++
++        abs_conv = tf.abs(quantize_info["conv2d_34/kernel"]["org_array"])
++        abs_conv_mean = tf.reduce_mean(abs_conv)
++        input_c = float(tf.shape(y)[3])
++        kernel_w = float(tf.shape(abs_conv)[0])
++        max_outputs.append(
++            abs_conv_mean * max_outputs[-1] * input_c * kernel_w * kernel_w
++        )
++        y = self._conv35(y)
++        max_outputs.append(
++            tf.reduce_max(
++                tf.abs(y - quantize_info["conv2d_34/bias"]["org_array"])
++            ).numpy()
++        )
++        max_outputs.append(tf.reduce_max(tf.abs(y)).numpy())
++        y = self._multiplier35(y)
++        max_outputs.append(tf.reduce_max(tf.abs(y)).numpy())
++
++        return max_outputs
+diff --git a/nnc_core/__init__.py b/nnc_core/__init__.py
+index 63c3348..e6f1fc3 100644
+--- a/nnc_core/__init__.py
++++ b/nnc_core/__init__.py
+@@ -70,21 +70,21 @@ def approx_and_enc(
+     ):
+ 
+     # 5 - approximating
+-    with TimerMemoryICNN(tml, epoch, client, "app", "[APP] {} approximator runtime (s)".format(ap_info.approx_info["approx_method"]), scope="{}_approximator".format(ap_info.approx_info["approx_method"])) as t:
+-
+-        approx_data_enc = approximator.approx(
+-            ap_info.approx_info,
+-            model_info,
+-            approx_data,
+-            n_epochs,
+-            epoch,
+-            sbt_args,
+-            num_workers=num_workers
+-        )
++    # with TimerMemoryICNN(tml, epoch, client, "app", "[APP] {} approximator runtime (s)".format(ap_info.approx_info["approx_method"]), scope="{}_approximator".format(ap_info.approx_info["approx_method"])) as t:
++
++    approx_data_enc = approximator.approx(
++        ap_info.approx_info,
++        model_info,
++        approx_data,
++        n_epochs,
++        epoch,
++        sbt_args,
++        num_workers=num_workers
++    )
+ 
+     # 6 - encode the model
+-    with TimerMemoryICNN(tml, epoch, client, "enc", "[ENC] baseline encoder runtime (s)", scope="baseline_encoder") as t:
+-        bitstream      = coder.encode(enc_info, model_info, approx_data_enc, approx_param_base)
++    # with TimerMemoryICNN(tml, epoch, client, "enc", "[ENC] baseline encoder runtime (s)", scope="baseline_encoder") as t:
++    bitstream      = coder.encode(enc_info, model_info, approx_data_enc, approx_param_base)
+ 
+     # Do reconstruction at encoder side!
+     enc_rec_approx_data = copy.deepcopy(approx_data_enc)
+@@ -117,19 +117,19 @@ def dec_and_rec(
+                       'topology_storage_format' : None }
+ 
+     # 7 - decode the model
+-    with TimerMemoryICNN(tml, epoch, client, "dec", "[DEC] baseline decoder runtime (s)", scope="baseline_decoder") as t:
+-        hls_bytes = {}
+-        with open(bitstream_path, "rb") as _file:
+-            bitstream = bytearray(_file.read())
+-        bs_size = len(bitstream)
+-        dec_approx_data = coder.decode(bitstream, dec_model_info, hls_bytes, dec_approx_param_base, update_base_param)
++    # with TimerMemoryICNN(tml, epoch, client, "dec", "[DEC] baseline decoder runtime (s)", scope="baseline_decoder") as t:
++    hls_bytes = {}
++    with open(bitstream_path, "rb") as _file:
++        bitstream = bytearray(_file.read())
++    bs_size = len(bitstream)
++    dec_approx_data = coder.decode(bitstream, dec_model_info, hls_bytes, dec_approx_param_base, update_base_param)
+ 
+     hls_bytes = hls_bytes["mps_bytes"] + sum(hls_bytes["ndu_bytes"])
+ 
+     rec_approx_data = dec_approx_data
+     # 8 - reconstruction
+-    with TimerMemoryICNN(tml, epoch, client, "rec", "[REC] reconstructor runtime (s)", scope="reconstructor") as t:
+-        approximator.rec(rec_approx_data, dec_model_info )
++    # with TimerMemoryICNN(tml, epoch, client, "rec", "[REC] reconstructor runtime (s)", scope="reconstructor") as t:
++    approximator.rec(rec_approx_data, dec_model_info )
+ 
+     # size of the reconstructed model as number of parameters times 32 bits
+     org_size = 0
+diff --git a/run/convert_and_quantise_base_model.py b/run/convert_and_quantise_base_model.py
+new file mode 100644
+index 0000000..e27efad
+--- /dev/null
++++ b/run/convert_and_quantise_base_model.py
+@@ -0,0 +1,121 @@
++# The copyright in this software is being made available under the BSD
++# License, included below. This software may be subject to other third party
++# and contributor rights, including patent rights, and no such rights are
++# granted under this license.
++#
++# Copyright (c) 2010-2022, ITU/ISO/IEC
++# All rights reserved.
++#
++# Redistribution and use in source and binary forms, with or without
++# modification, are permitted provided that the following conditions are met:
++#  * Redistributions of source code must retain the above copyright notice,
++#    this list of conditions and the following disclaimer.
++#  * Redistributions in binary form must reproduce the above copyright notice,
++#    this list of conditions and the following disclaimer in the documentation
++#    and/or other materials provided with the distribution.
++#  * Neither the name of the ITU/ISO/IEC nor the names of its contributors may
++#    be used to endorse or promote products derived from this software without
++#    specific prior written permission.
++#
++# THIS SOFTWARE IS PROVIDED BY THE COPYRIGHT HOLDERS AND CONTRIBUTORS "AS IS"
++# AND ANY EXPRESS OR IMPLIED WARRANTIES, INCLUDING, BUT NOT LIMITED TO, THE
++# IMPLIED WARRANTIES OF MERCHANTABILITY AND FITNESS FOR A PARTICULAR PURPOSE
++# ARE DISCLAIMED. IN NO EVENT SHALL THE COPYRIGHT HOLDER OR CONTRIBUTORS
++# BE LIABLE FOR ANY DIRECT, INDIRECT, INCIDENTAL, SPECIAL, EXEMPLARY, OR
++# CONSEQUENTIAL DAMAGES (INCLUDING, BUT NOT LIMITED TO, PROCUREMENT OF
++# SUBSTITUTE GOODS OR SERVICES; LOSS OF USE, DATA, OR PROFITS; OR BUSINESS
++# INTERRUPTION) HOWEVER CAUSED AND ON ANY THEORY OF LIABILITY, WHETHER IN
++# CONTRACT, STRICT LIABILITY, OR TORT (INCLUDING NEGLIGENCE OR OTHERWISE)
++# ARISING IN ANY WAY OUT OF THE USE OF THIS SOFTWARE, EVEN IF ADVISED OF
++# THE POSSIBILITY OF SUCH DAMAGE.
++#
++
++
++import sys
++
++sys.path.insert(0, "")
++
++from framework.multiplier_model import TensorFlowModel
++import click
++from pathlib import Path
++import sys
++import tensorflow as tf
++from framework.multiplier_model import quantize_onnx
++from onnx2sadl import convert_to_sadl
++from framework.mpeg_applications.tf_custom.dataset import Dataset
++
++
++@click.command()
++@click.option("--base_model_dir", default=None, type=click.Path(), help="Base model")
++@click.option(
++    "--dataset_dir", default=None, type=click.Path(), help="Dataset directory"
++)
++@click.option(
++    "--properties_file",
++    default=None,
++    type=click.Path(),
++    help="JSON file with sequence properties",
++)
++@click.option("--bit_depth", default=10, type=int, help="Sequence bit depth")
++@click.option(
++    "--block_size", default=64, type=int, help="Block/patch size of the label"
++)
++@click.option(
++    "--pad_size", default=8, type=int, help="Padding size (sum of left and right)"
++)
++@click.option("--batch_size", default=64, type=int, help="Batch size")
++@click.option(
++    "--output_dir", default=None, type=click.Path(), help="Path to the output directory"
++)
++def quantise_and_convert_to_sadl(
++    base_model_dir,
++    dataset_dir,
++    properties_file,
++    bit_depth,
++    block_size,
++    pad_size,
++    batch_size,
++    output_dir,
++):
++    base_model = TensorFlowModel()
++    base_model_params = base_model.load_model(str(base_model_dir))
++    model_onnx = base_model.restore_and_convert_to_onnx(base_model_params)
++
++    output_dir = Path(output_dir)
++    output_dir.mkdir(exist_ok=True)
++    output_file = output_dir / f"{Path(base_model_dir).name}_float.sadl"
++    convert_to_sadl(model_onnx, output_file)
++
++    quant_level = 16
++    dataset = Dataset(
++        dataset_dir,
++        properties_file,
++        list(),
++        bit_depth,
++        block_size,
++        pad_size,
++        False,
++        None,
++        False,
++        0,
++        0,
++        True,
++        10,
++        False,
++        False,
++    )
++    dataset = dataset.create(None, batch_size)
++    base_model.set_dataset(dataset)
++    quantizers = base_model.restore_and_quantize(base_model_params, quant_level)
++    model_onnx = quantize_onnx(model_onnx, quantizers, quant_level)
++    output_file = output_dir / f"{Path(base_model_dir).name}_int16.sadl"
++    convert_to_sadl(model_onnx, output_file)
++
++
++if __name__ == "__main__":
++    gpus = tf.config.list_physical_devices("GPU")
++    for gpu in gpus:
++        tf.config.experimental.set_memory_growth(gpu, True)
++
++    quantise_and_convert_to_sadl()
++    sys.exit()
+diff --git a/run/decode_multipliers.py b/run/decode_multipliers.py
+new file mode 100644
+index 0000000..8e095ff
+--- /dev/null
++++ b/run/decode_multipliers.py
+@@ -0,0 +1,135 @@
++# The copyright in this software is being made available under the BSD
++# License, included below. This software may be subject to other third party
++# and contributor rights, including patent rights, and no such rights are
++# granted under this license.#
++# Copyright (c) 2010-2022, ITU/ISO/IEC
++# All rights reserved.#
++# Redistribution and use in source and binary forms, with or without
++# modification, are permitted provided that the following conditions are met:#
++#  * Redistributions of source code must retain the above copyright notice,
++#    this list of conditions and the following disclaimer.
++#  * Redistributions in binary form must reproduce the above copyright notice,
++#    this list of conditions and the following disclaimer in the documentation
++#    and/or other materials provided with the distribution.
++#  * Neither the name of the ITU/ISO/IEC nor the names of its contributors may
++#    be used to endorse or promote products derived from this software without
++#    specific prior written permission.#
++# THIS SOFTWARE IS PROVIDED BY THE COPYRIGHT HOLDERS AND CONTRIBUTORS "AS IS"
++# AND ANY EXPRESS OR IMPLIED WARRANTIES, INCLUDING, BUT NOT LIMITED TO, THE
++# IMPLIED WARRANTIES OF MERCHANTABILITY AND FITNESS FOR A PARTICULAR PURPOSE
++# ARE DISCLAIMED. IN NO EVENT SHALL THE COPYRIGHT HOLDER OR CONTRIBUTORS
++# BE LIABLE FOR ANY DIRECT, INDIRECT, INCIDENTAL, SPECIAL, EXEMPLARY, OR
++# CONSEQUENTIAL DAMAGES (INCLUDING, BUT NOT LIMITED TO, PROCUREMENT OF
++# SUBSTITUTE GOODS OR SERVICES; LOSS OF USE, DATA, OR PROFITS; OR BUSINESS
++# INTERRUPTION) HOWEVER CAUSED AND ON ANY THEORY OF LIABILITY, WHETHER IN
++# CONTRACT, STRICT LIABILITY, OR TORT (INCLUDING NEGLIGENCE OR OTHERWISE)
++# ARISING IN ANY WAY OUT OF THE USE OF THIS SOFTWARE, EVEN IF ADVISED OF
++# THE POSSIBILITY OF SUCH DAMAGE.
++#
++
++
++import sys
++
++sys.path.insert(0, "")
++
++from framework.mpeg_applications.tf_custom.file_system import check_file
++from framework.mpeg_applications.utils import icnn_tools
++from framework.multiplier_model import TensorFlowModel, quantize_onnx
++from onnx2sadl import convert_to_sadl
++import nnc_core
++
++import click
++import sys
++import tensorflow as tf
++import deepCABAC
++import numpy as np
++import tempfile
++
++
++@click.command()
++@click.option("--base_model_dir", default=None, type=click.Path(), help="Base model")
++@click.option("--nnr_bitstream", default=None, type=click.Path(), help="NNR bitstream")
++@click.option(
++    "--quantise",
++    default=False,
++    type=bool,
++    is_flag=True,
++    help="Quantise the model",
++)
++@click.option(
++    "--output_file", default=None, type=click.Path(), help="Path of Output model"
++)
++def decompress_weight_update(base_model_dir, nnr_bitstream, quantise, output_file):
++    diff_dec_approx_params = {"parameters": {}, "put_node_depth": {}}
++
++    base_model = TensorFlowModel()
++    base_model_params = base_model.load_model(base_model_dir)
++
++    check_file(nnr_bitstream)
++
++    if quantise:
++        # decode quantisation parameters
++        with open(nnr_bitstream, "rb") as file:
++            bs = bytearray(file.read())
++        quantize_info_bs = bs[1 : 1 + bs[0]]
++        decoder = deepCABAC.Decoder()
++        decoder.initCtxModels(10)
++        decoder.setStream(quantize_info_bs)
++        # 176 is the number of quantisation parameters
++        quantizers = np.zeros(176, dtype=np.int32)
++        decoder.decodeLayer(quantizers, 0, 0, 1)
++
++        nnr_bs = bs[1 + bs[0] :]
++        with tempfile.NamedTemporaryFile("wb") as tmp_file:
++            tmp_name = tmp_file.name
++            tmp_file.write(nnr_bs)
++            tmp_file.flush()
++
++            # decode weight updates
++            diff_rec_approx_data, bs_size, dec_model_info, res = nnc_core.dec_and_rec(
++                tmp_name,
++                True,
++                tml=None,
++                epoch=1,
++                client=0,
++                parameter_index=base_model.model_info["parameter_index"],
++                parameter_dimensions=base_model.model_info["parameter_dimensions"],
++                dec_approx_param_base=diff_dec_approx_params,
++                update_base_param=True,
++            )
++
++        restored_params = icnn_tools.add(
++            base_model_params, diff_rec_approx_data["parameters"]
++        )
++        model_onnx = base_model.restore_and_convert_to_onnx(restored_params)
++
++        quant_level = 16
++        model_onnx = quantize_onnx(model_onnx, quantizers, quant_level)
++        convert_to_sadl(model_onnx, output_file)
++    else:
++        # decode weight updates
++        diff_rec_approx_data, bs_size, dec_model_info, res = nnc_core.dec_and_rec(
++            nnr_bitstream,
++            True,
++            tml=None,
++            epoch=1,
++            client=0,
++            parameter_index=base_model.model_info["parameter_index"],
++            parameter_dimensions=base_model.model_info["parameter_dimensions"],
++            dec_approx_param_base=diff_dec_approx_params,
++            update_base_param=True,
++        )
++        restored_params = icnn_tools.add(
++            base_model_params, diff_rec_approx_data["parameters"]
++        )
++        model_onnx = base_model.restore_and_convert_to_onnx(restored_params)
++        convert_to_sadl(model_onnx, output_file)
++
++
++if __name__ == "__main__":
++    gpus = tf.config.list_physical_devices("GPU")
++    for gpu in gpus:
++        tf.config.experimental.set_memory_growth(gpu, True)
++
++    decompress_weight_update()
++    sys.exit()
+diff --git a/run/encode_multipliers.py b/run/encode_multipliers.py
+new file mode 100644
+index 0000000..430e455
+--- /dev/null
++++ b/run/encode_multipliers.py
+@@ -0,0 +1,298 @@
++# The copyright in this software is being made available under the BSD
++# License, included below. This software may be subject to other third party
++# and contributor rights, including patent rights, and no such rights are
++# granted under this license.
++#
++# Copyright (c) 2010-2022, ITU/ISO/IEC
++# All rights reserved.
++#
++# Redistribution and use in source and binary forms, with or without
++# modification, are permitted provided that the following conditions are met:
++#  * Redistributions of source code must retain the above copyright notice,
++#    this list of conditions and the following disclaimer.
++#  * Redistributions in binary form must reproduce the above copyright notice,
++#    this list of conditions and the following disclaimer in the documentation
++#    and/or other materials provided with the distribution.
++#  * Neither the name of the ITU/ISO/IEC nor the names of its contributors may
++#    be used to endorse or promote products derived from this software without
++#    specific prior written permission.
++#
++# THIS SOFTWARE IS PROVIDED BY THE COPYRIGHT HOLDERS AND CONTRIBUTORS "AS IS"
++# AND ANY EXPRESS OR IMPLIED WARRANTIES, INCLUDING, BUT NOT LIMITED TO, THE
++# IMPLIED WARRANTIES OF MERCHANTABILITY AND FITNESS FOR A PARTICULAR PURPOSE
++# ARE DISCLAIMED. IN NO EVENT SHALL THE COPYRIGHT HOLDER OR CONTRIBUTORS
++# BE LIABLE FOR ANY DIRECT, INDIRECT, INCIDENTAL, SPECIAL, EXEMPLARY, OR
++# CONSEQUENTIAL DAMAGES (INCLUDING, BUT NOT LIMITED TO, PROCUREMENT OF
++# SUBSTITUTE GOODS OR SERVICES; LOSS OF USE, DATA, OR PROFITS; OR BUSINESS
++# INTERRUPTION) HOWEVER CAUSED AND ON ANY THEORY OF LIABILITY, WHETHER IN
++# CONTRACT, STRICT LIABILITY, OR TORT (INCLUDING NEGLIGENCE OR OTHERWISE)
++# ARISING IN ANY WAY OUT OF THE USE OF THIS SOFTWARE, EVEN IF ADVISED OF
++# THE POSSIBILITY OF SUCH DAMAGE.
++#
++
++import sys
++from pathlib import Path
++
++sys.path.insert(0, "")
++
++import config
++from framework.mpeg_applications.utils import icnn_tools
++from framework.multiplier_model import TensorFlowModel
++import nnc_core
++
++from framework.mpeg_applications.tf_custom.dataset import Dataset
++from framework.mpeg_applications.tf_custom.quantisation import quantise_overfitted_model
++
++import click
++import numpy as np
++import tensorflow as tf
++from typing import Dict, Tuple
++
++
++def create_enc_info() -> Dict[str, int]:
++    """
++    Creates encoding configuration
++    :return: Dictionary that contains the DeepCABAC config parameters
++    """
++    param_opt = True
++    temporal_context = False
++
++    info = {
++        "cabac_unary_length_minus1": 10,
++        "param_opt_flag": param_opt,
++        "partial_data_counter": 0,
++    }
++
++    if config.PUT_SYNTAX():
++        info["node_id_present_flag"] = 1
++        info["device_id"] = 0
++        info["parent_node_id_present_flag"] = 1
++        info["parent_node_id_type"] = nnc_core.hls.ParentNodeIdType.ICNN_NDU_ID
++        info["parent_device_id"] = 0
++
++    if config.TEMPORAL_CONTEXT():
++        info["temporal_context_modeling_flag"] = 1 if temporal_context else 0
++
++    return info
++
++
++def get_model_data_info(
++    base_model_dir: str, overfitted_model_dir: str
++) -> Tuple[
++    TensorFlowModel,
++    Dict[str, tf.Tensor],
++    TensorFlowModel,
++    Dict[str, tf.Tensor],
++]:
++    """
++    Gets the model and its parameters for both the base model and the over-fitted model
++    :param base_model_dir: Path to the base model
++    :param overfitted_model_dir: Path to the over-fitted model
++    :return: Base model, over-fitted model and their parameters
++    """
++    base_model = TensorFlowModel()
++    base_model_params = base_model.load_model(str(base_model_dir))
++
++    overfitted_model = TensorFlowModel()
++    overfitted_model_params = overfitted_model.load_model(str(overfitted_model_dir))
++
++    return base_model, base_model_params, overfitted_model, overfitted_model_params
++
++
++@click.command()
++@click.option(
++    "--dataset_dir", default=None, type=click.Path(), help="Dataset directory"
++)
++@click.option(
++    "--properties_file",
++    default=None,
++    type=click.Path(),
++    help="JSON file with sequence properties",
++)
++@click.option("--seq_name", default=None, type=str, help="Sequence name")
++@click.option("--seq_qp", default=list(), multiple=True, help="Sequence QP [VTM]")
++@click.option("--bit_depth", default=10, type=int, help="Sequence bit depth")
++@click.option(
++    "--block_size", default=64, type=int, help="Block/patch size of the label"
++)
++@click.option(
++    "--pad_size", default=8, type=int, help="Padding size (sum of left and right)"
++)
++@click.option("--batch_size", default=64, type=int, help="Batch size")
++@click.option("--base_model_dir", default=None, type=click.Path(), help="Base model")
++@click.option(
++    "--overfitted_model_dir", default=None, type=click.Path(), help="Overfitted model"
++)
++@click.option(
++    "--output_dir",
++    default=None,
++    type=click.Path(),
++    help="Output directory",
++)
++@click.option(
++    "--cache_dataset",
++    default=False,
++    type=bool,
++    is_flag=True,
++    help="Cache the dataset in RAM",
++)
++def compress_weight_update(
++    dataset_dir,
++    properties_file,
++    seq_name,
++    seq_qp,
++    bit_depth,
++    block_size,
++    pad_size,
++    batch_size,
++    base_model_dir,
++    overfitted_model_dir,
++    output_dir,
++    cache_dataset,
++):
++    enc_info = create_enc_info()
++
++    qp_density = 2
++
++    approx_method = "uniform"
++    nnr_qp = -40
++    opt_qp = True
++    disable_dq = True
++    lambda_scale = 0.0
++    cb_size_ratio = 5000
++    q_mse = 0.00001
++    inc_bn_folding = False
++
++    qp_step = 1
++    bias = 0.005
++
++    (
++        base_model,
++        base_model_params,
++        overfitted_model,
++        overfitted_model_params,
++    ) = get_model_data_info(base_model_dir, overfitted_model_dir)
++
++    approx_data = overfitted_model.init_approx_data(
++        base_model_params, qp_density, scan_order=0
++    )
++
++    approx_info = nnc_core.nnr_model.ApproxInfo(
++        approx_data,
++        base_model.model_info,
++        approx_method,
++        nnr_qp,
++        opt_qp,
++        disable_dq,
++        lambda_scale,
++        cb_size_ratio,
++        q_mse,
++    )
++
++    nnr_qp = np.int32(nnr_qp)
++    diff_qp = nnr_qp
++
++    model_param_diff = icnn_tools.model_diff(overfitted_model_params, base_model_params)
++
++    diff_dec_approx_params = {"parameters": {}, "put_node_depth": {}}
++
++    # Dataset
++    dataset = Dataset(
++        dataset_dir,
++        properties_file,
++        seq_qp,
++        bit_depth,
++        block_size,
++        pad_size,
++        True,
++        "B",
++        False,
++        0,
++        0,
++        False,
++        0,
++        False,
++        cache_dataset,
++    )
++    dataset = dataset.create(seq_name, batch_size)
++
++    # Iterative QP
++    overfitted_model.set_dataset(dataset)
++    base_model.set_dataset(dataset)
++
++    a, ref_acc, b = overfitted_model.eval_model({})
++
++    diff_qp = icnn_tools.opt_qp(
++        diff_qp,
++        model_param_diff,
++        base_model_params,
++        diff_dec_approx_params,
++        base_model,
++        base_model.model_info,
++        ref_acc,
++        approx_data,
++        approx_info,
++        enc_info,
++        inc_bn_folding,
++        "/tmp/bitstream.nnr",
++        1,
++        save_bitstreams=False,
++        tml=None,
++        sbt_args=None,
++        bias=bias,
++        qp_step=qp_step,
++        crit="acc",
++    )
++
++    approx_data["parameters"] = model_param_diff
++
++    approx_info.apply_qp(approx_data, base_model.model_info, diff_qp)
++
++    output_dir = Path(output_dir)
++    output_dir.mkdir(exist_ok=True)
++    nnr_file = output_dir / f"{seq_name}_{seq_qp[0]}_float.nnr"
++
++    # Approximate and encode
++    nnc_core.approx_and_enc(
++        base_model.model_info,
++        approx_data,
++        diff_dec_approx_params,
++        approx_info,
++        enc_info,
++        num_workers=4,
++        bs_filename=nnr_file,
++        tml=None,
++        n_epochs=1,
++        epoch=1,
++        client=0,
++        sbt_args=None,
++    )
++
++    # Quantize the restored model
++    diff_rec_approx_data, bs_size, dec_model_info, res = nnc_core.dec_and_rec(
++        nnr_file,
++        True,
++        tml=None,
++        epoch=1,
++        client=0,
++        parameter_index=base_model.model_info["parameter_index"],
++        parameter_dimensions=base_model.model_info["parameter_dimensions"],
++        dec_approx_param_base=diff_dec_approx_params,
++        update_base_param=True,
++    )
++
++    restored_params = icnn_tools.add(
++        base_model_params, diff_rec_approx_data["parameters"]
++    )
++
++    nnr_file_i16 = output_dir / f"{seq_name}_{seq_qp[0]}_int16.nnr"
++    quantise_overfitted_model(base_model, restored_params, 16, nnr_file, nnr_file_i16)
++
++
++if __name__ == "__main__":
++    gpus = tf.config.list_physical_devices("GPU")
++    for gpu in gpus:
++        tf.config.experimental.set_memory_growth(gpu, True)
++
++    compress_weight_update()
++    sys.exit()
+diff --git a/run/onnx2sadl.py b/run/onnx2sadl.py
+new file mode 100644
+index 0000000..bc8cbad
+--- /dev/null
++++ b/run/onnx2sadl.py
+@@ -0,0 +1,1283 @@
++"""
++/* The copyright in this software is being made available under the BSD
++* License, included below. This software may be subject to other third party
++* and contributor rights, including patent rights, and no such rights are
++* granted under this license.
++*
++* Copyright (c) 2010-2022, ITU/ISO/IEC
++* All rights reserved.
++*
++* Redistribution and use in source and binary forms, with or without
++* modification, are permitted provided that the following conditions are met:
++*
++*  * Redistributions of source code must retain the above copyright notice,
++*    this list of conditions and the following disclaimer.
++*  * Redistributions in binary form must reproduce the above copyright notice,
++*    this list of conditions and the following disclaimer in the documentation
++*    and/or other materials provided with the distribution.
++*  * Neither the name of the ITU/ISO/IEC nor the names of its contributors may
++*    be used to endorse or promote products derived from this software without
++*    specific prior written permission.
++*
++* THIS SOFTWARE IS PROVIDED BY THE COPYRIGHT HOLDERS AND CONTRIBUTORS "AS IS"
++* AND ANY EXPRESS OR IMPLIED WARRANTIES, INCLUDING, BUT NOT LIMITED TO, THE
++* IMPLIED WARRANTIES OF MERCHANTABILITY AND FITNESS FOR A PARTICULAR PURPOSE
++* ARE DISCLAIMED. IN NO EVENT SHALL THE COPYRIGHT HOLDER OR CONTRIBUTORS
++* BE LIABLE FOR ANY DIRECT, INDIRECT, INCIDENTAL, SPECIAL, EXEMPLARY, OR
++* CONSEQUENTIAL DAMAGES (INCLUDING, BUT NOT LIMITED TO, PROCUREMENT OF
++* SUBSTITUTE GOODS OR SERVICES; LOSS OF USE, DATA, OR PROFITS; OR BUSINESS
++* INTERRUPTION) HOWEVER CAUSED AND ON ANY THEORY OF LIABILITY, WHETHER IN
++* CONTRACT, STRICT LIABILITY, OR TORT (INCLUDING NEGLIGENCE OR OTHERWISE)
++* ARISING IN ANY WAY OUT OF THE USE OF THIS SOFTWARE, EVEN IF ADVISED OF
++* THE POSSIBILITY OF SUCH DAMAGE.
++"""
++
++from __future__ import print_function
++import argparse
++import onnx
++import copy
++import struct
++from collections import OrderedDict
++from enum import IntEnum
++import numpy as np
++
++# file format:
++# MAGIC: SADL0001 [char[8]]
++# type_model [int32_t] 0:int32, 1:float, 2:int16
++# nb_layers [int32_t]
++# nb_inputs [int32_t]
++# inputs_id [int32_t[nb_inputs]]
++# nb_outputs [int32_t]
++# outputs_id [int32_t[nb_outputs]]
++# (for all layers:)
++#  layer_id [int32_t]
++#  op_id    [int32_t]
++#  name_size [int32_t]
++#  name [char[name_size]]
++#  nb_inputs [int32_t]
++#  intput_ids [int32_t[nb_inputs]]
++#
++# (additional information)
++#  Const_layer:
++#   length_dim [int32_t]
++#   dim [int32_t[length_dim]]
++#   type [int32_t] 0:int32, 1:float32 2:int16
++#   [if integer: quantizer [int32])
++#   data [type[prod(dim)]]
++#
++#  Conv2D
++#    nb_dim_strides [int32_t]
++#    strides [int32_t[nb_dim_strides]]
++#    quantizer [int32_t]
++#
++#  MatMul
++#    quantizer [int32_t]
++#
++#  Mul
++#    quantizer [int32_t]
++#
++#  PlaceHolder
++#   length_dim [int32_t]
++#   dim [int32_t[length_dim]]
++#   quantizer [int32_t]
++#
++#  MaxPool
++#    nb_dim_strides [int32_t]
++#    strides [int32_t[nb_dim_strides]]
++#    nb_dim_kernel [int32_t]
++#    kernel_dim [int32_t[nb_dim_kernel]]
++
++### Define model type and array type
++MODEL_TYPE = None
++NUMPY_TYPE = None
++INPUT_QUANTIZER = None
++
++
++class OPTYPE(IntEnum):
++    Const = 1,
++    Placeholder = 2,
++    Identity = 3,
++    BiasAdd = 4,
++    MaxPool = 5,
++    MatMul = 6,
++    Reshape = 7,
++    Relu = 8,
++    Conv2D = 9,
++    Add = 10,
++    ConcatV2 = 11,
++    Mul = 12,
++    Maximum = 13,
++    LeakyReLU = 14,
++    Transpose = 15,
++    Flatten = 16,
++    Shape = 17,
++    Expand = 18,
++    # In "tf2cpp", the same layer performs the matrix multiplication
++    # and the matrix multiplication by batches.
++    BatchMatMul = 6,
++
++    # "BatchMatMulV2" did not exist in Tensorflow 1.9. It exists in
++    # Tensorflow 1.15.
++    BatchMatMulV2 = 6
++
++    def __repr__(self):
++        return self.name
++
++    def __str__(self):
++        return self.name
++
++
++class DTYPE_SADL(IntEnum):
++    FLOAT = 1,  # float
++    INT8 = 3,  # int8_t
++    INT16 = 2,  # int16_t
++    INT32 = 0  # int32_t
++
++    def __repr__(self):
++        return self.name
++
++    def __str__(self):
++        return self.name
++
++
++class DTYPE_ONNX(IntEnum):
++    # https://github.com/onnx/onnx/blob/master/onnx/onnx.in.proto#L483-L485
++    FLOAT = 1,  # float
++    INT8 = 3,  # int8_t
++    INT16 = 5,  # int16_t
++    INT32 = 6,  # int32_t
++    INT64 = 7  # int64_t
++
++    def __repr__(self):
++        return self.name
++
++    def __str__(self):
++        return self.name
++
++
++class Node_Annotation:
++    to_remove = False
++    add_transpose_before = False
++    add_transpose_after = False
++    to_transpose = False
++    layout_onnx = None
++
++    def __repr__(self):
++        return "to_remove={}, to_transpose={}, layout_onnx={}, add_transpose_before={} add_transpose_after={}".format(
++            self.to_remove, self.to_transpose, self.layout_onnx, self.add_transpose_before, self.add_transpose_after)
++
++
++# get attribute name in node
++def getAttribute(node, attr):
++    for a in node.attribute:
++        if a.name == attr: return a
++    return None
++
++
++def transpose_tensor(raw_data, dims):
++    """
++        When convert TF2 to ONNX, ONNX weight's  are not represent in the same way as TF2 weight's
++    """
++    # print(dims)
++    tmp = []
++    tmp.append(dims[2])
++    tmp.append(dims[3])
++    tmp.append(dims[1])
++    tmp.append(dims[0])
++
++    x = np.frombuffer(raw_data, dtype=NUMPY_TYPE)
++    x = x.reshape(tmp[3], tmp[2], tmp[0] * tmp[1]).transpose().flatten()
++    return x.tobytes(), tmp
++
++
++def transpose_matrix(raw_data, dims):
++    x = np.frombuffer(raw_data, dtype=NUMPY_TYPE)
++    tmp = []
++    tmp.append(dims[1])
++    tmp.append(dims[0])
++    x = x.reshape(dims[0], dims[1])
++    x = np.transpose(x)  # moveaxis(x, -2, -1)
++    return x.flatten().tobytes(), tmp
++
++
++def toList(ii):
++    d = []
++    for i in ii: d.append(i)
++    return d
++
++
++def is_constant(name, onnx_initializer):
++    for n in onnx_initializer:
++        if n.name == name: return True
++    return False
++
++
++def is_output(name, onnx_output):
++    for out in onnx_output:
++        if out.name == name:
++            return True
++    return False
++
++
++def parse_graph_input_node(input_node, map_onnx_to_myGraph, to_transpose):
++    map_onnx_to_myGraph[input_node.name] = input_node.name
++    struct = {}
++    struct["inputs"] = []
++    struct["additional"] = {}
++    if to_transpose:  # data_layout == 'nchw' and len(input_node.type.tensor_type.shape.dim)==4:
++        struct["additional"]["dims"] = [input_node.type.tensor_type.shape.dim[0].dim_value,
++                                        input_node.type.tensor_type.shape.dim[2].dim_value,
++                                        input_node.type.tensor_type.shape.dim[3].dim_value,
++                                        input_node.type.tensor_type.shape.dim[1].dim_value]
++    else:
++        struct["additional"]["dims"] = [d.dim_value for d in input_node.type.tensor_type.shape.dim]
++    struct["op_type"] = OPTYPE.Placeholder
++    return struct
++
++
++def extract_additional_data_from_node(data, to_transpose):
++    tmp = {}
++    if data.dims == []:
++        tmp["dims"] = [1]
++    else:
++        tmp["dims"] = [dim for dim in data.dims]
++
++    tmp["raw_data"] = data.raw_data
++
++    if data.data_type == DTYPE_ONNX.FLOAT:
++        tmp["dtype"] = DTYPE_SADL.FLOAT
++    elif data.data_type == DTYPE_ONNX.INT8:
++        tmp["dtype"] = DTYPE_SADL.INT8
++    elif data.data_type == DTYPE_ONNX.INT16:
++        tmp["dtype"] = DTYPE_SADL.INT16
++    elif data.data_type == DTYPE_ONNX.INT32:
++        tmp["dtype"] = DTYPE_SADL.INT32
++    elif data.data_type == DTYPE_ONNX.INT64:
++        def convert_int64_to_int32(binary_data):
++            x = np.frombuffer(binary_data, dtype=np.int64)
++            x = x.astype(np.int32)
++            return x.tobytes()
++
++        tmp["dtype"] = DTYPE_SADL.INT32
++        tmp["raw_data"] = convert_int64_to_int32(tmp["raw_data"])
++    else:
++        raise ValueError("extract_additional_data: Unknown dtype")
++
++    if to_transpose:
++        if len(tmp["dims"]) == 4:
++            tmp["raw_data"], tmp["dims"] = transpose_tensor(tmp["raw_data"], tmp["dims"])
++        elif len(tmp["dims"]) == 2:  # and data_layout == "nchw":
++            tmp["raw_data"], tmp["dims"] = transpose_matrix(tmp["raw_data"], tmp["dims"])
++
++    return tmp["dims"], tmp["raw_data"], tmp["dtype"]
++
++
++def extract_additional_data(name, to_transpose, onnx_graph):
++    for init in onnx_graph.initializer:
++        if name == init.name:      return extract_additional_data_from_node(init, to_transpose)
++    for node in onnx_graph.node:  # not found in initializaer, search in Constant
++        if name == node.output[0]: return extract_additional_data_from_node(node.attribute[0].t, to_transpose)
++    quit("[ERROR] unable to extract data in {}".format(name))
++
++
++def extract_dims(name, onnx_graph):
++    for init in onnx_graph.initializer:
++        if name == init.name:      return init.dims
++    for node in onnx_graph.node:  # not found in initializaer, search in Constant
++        if name == node.output[0]:
++            a = getAttribute(node, "value")
++            if a is not None:
++                return a.t.dims
++            else:
++                return None
++    for node in onnx_graph.input:  # not found in initializaer, search in Constant
++        if name == node.name: return node.type.tensor_type.shape.dim
++    quit("[ERROR] unable to extract dims in {}".format(name))
++
++
++# get the nodes with name as input
++def getNodesWithInput(name, model):
++    L = []
++    for node in model.graph.node:
++        for inp in node.input:
++            if inp == name:
++                L.append(node)
++    return L
++
++
++# get the nodes with name as output
++def getNodesWithOutput(name, model):
++    for node in model.graph.node:
++        for out in node.output:
++            if out == name:
++                return node
++    for node in model.graph.initializer:
++        if node.name == name:
++            return node
++    for node in model.graph.input:
++        if node.name == name:
++            return node
++    quit("[ERROR] not found:".format(name))
++
++
++# get the nodes with name as output
++def getNodesWithOutputNotConst(name, model):
++    for node in model.graph.node:
++        for out in node.output:
++            if out == name:
++                return node
++    for node in model.graph.input:
++        if node.name == name:
++            return node
++    return None
++
++
++# get dims from data
++def getDims(node):
++    if node.data_type != DTYPE_ONNX.INT64:
++        quit("[ERROR] bad node type fpr getDims {}".format(node))
++
++    x = np.frombuffer(node.raw_data, dtype=np.int64)
++    dims = x.tolist()
++    return dims
++
++
++def getInitializer(name, model_onnx):
++    for node in model_onnx.graph.initializer:
++        if node.name == name: return node
++    return None
++
++
++def add_transpose(node, myGraph, map_onnx_to_myGraph):
++    # Transpose inserted
++    # Const
++    reshape_coef_name = node.input[0] + "_COEF_TRANSPOSE_NOT_IN_GRAPH"
++    myGraph[reshape_coef_name] = {}
++    myGraph[reshape_coef_name]["op_type"] = OPTYPE.Const
++    myGraph[reshape_coef_name]["inputs"] = []
++    additional = {}
++    additional["dims"] = [4]
++    additional["raw_data"] = np.array([0, 3, 1, 2], dtype=np.int32).tobytes()  # nhwc -> nchw
++    additional["dtype"] = DTYPE_SADL.INT32
++    additional["data"] = node
++    myGraph[reshape_coef_name]["additional"] = additional
++    map_onnx_to_myGraph[reshape_coef_name] = reshape_coef_name
++
++    nname = node.input[0] + "_TRANSPOSE_NOT_IN_GRAPH"
++    myGraph[nname] = {}
++    myGraph[nname]["op_type"] = OPTYPE.Transpose
++    myGraph[nname]["inputs"] = [map_onnx_to_myGraph[node.input[0]], reshape_coef_name]
++    map_onnx_to_myGraph[nname] = nname
++    return nname
++
++
++def add_transpose_after(node, myGraph, map_onnx_to_myGraph):
++    # Transpose inserted
++    # Const
++    reshape_coef_name = node.output[0] + "_COEF_TRANSPOSE_AFTER_NOT_IN_GRAPH"
++    myGraph[reshape_coef_name] = {}
++    myGraph[reshape_coef_name]["op_type"] = OPTYPE.Const
++    myGraph[reshape_coef_name]["inputs"] = []
++    additional = {}
++    additional["dims"] = [4]
++    additional["raw_data"] = np.array([0, 2, 3, 1], dtype=np.int32).tobytes()  # nchw -> nhwc
++    additional["dtype"] = DTYPE_SADL.INT32
++    additional["data"] = node
++    myGraph[reshape_coef_name]["additional"] = additional
++    map_onnx_to_myGraph[reshape_coef_name] = reshape_coef_name
++
++    nname = node.output[0] + "_TRANSPOSE_AFTER_NOT_IN_GRAPH"
++    myGraph[nname] = {}
++    myGraph[nname]["op_type"] = OPTYPE.Transpose
++    myGraph[nname]["inputs"] = [map_onnx_to_myGraph[node.output[0]], reshape_coef_name]
++    map_onnx_to_myGraph[nname] = nname
++    map_onnx_to_myGraph[node.output[0]] = nname
++    return nname
++
++
++def parse_graph_node(node, model_onnx, myGraph, node_annotation, map_onnx_to_myGraph, verbose):
++    if verbose > 1: print("parse node", node.name)
++
++    if node_annotation[
++        node.name].add_transpose_before:  # layout_onnx == 'nchw' : # need to go back to original layout before reshape
++        n0name = add_transpose(node, myGraph, map_onnx_to_myGraph)
++    else:
++        if len(node.input) >= 1:
++            n0name = node.input[0]
++        else:
++            n0name = None
++
++    if node.op_type == "Conv" or node.op_type == "Gemm":
++        nb_inputs = len(node.input)
++        if (nb_inputs != 3) and (nb_inputs != 2): raise Exception("parse_graph_node: Error on node type")
++        additional = {}
++        # Const: weight
++        additional["data"] = node
++        n2 = getNodesWithOutput(node.input[1], model_onnx)
++        additional["dims"], additional["raw_data"], additional["dtype"] = extract_additional_data(node.input[1],
++                                                                                                  node_annotation[
++                                                                                                      n2.name].to_transpose,
++                                                                                                  model_onnx.graph)
++        map_onnx_to_myGraph[node.input[1]] = node.input[1]
++
++        myGraph[node.input[1]] = {}
++        myGraph[node.input[1]]["inputs"] = []
++        myGraph[node.input[1]]["additional"] = additional
++        myGraph[node.input[1]]["op_type"] = OPTYPE.Const
++
++        # Conv2d
++        inputs, additional = [], {}
++        inputs = [map_onnx_to_myGraph[n0name]] + [map_onnx_to_myGraph[node.input[1]]]
++
++        additional["data"] = node
++        if node.op_type == "Conv":
++            a = getAttribute(node, 'strides')
++            additional["strides"] = a.ints
++            a = getAttribute(node, 'pads')
++            additional["pads"] = a.ints
++
++        if nb_inputs == 2:
++            map_onnx_to_myGraph[node.output[0]] = node.output[0]
++        elif nb_inputs == 3:
++            map_onnx_to_myGraph[node.output[0]] = node.output[0] + "_NOT_IN_GRAPH"
++
++        myGraph[node.output[0]] = {}
++        myGraph[node.output[0]]["inputs"] = inputs
++        myGraph[node.output[0]]["additional"] = additional
++        if node.op_type == "Conv":
++            myGraph[node.output[0]]["op_type"] = OPTYPE.Conv2D
++        elif node.op_type == "Gemm":
++            myGraph[node.output[0]]["op_type"] = OPTYPE.MatMul
++
++        if nb_inputs == 3:
++            additional = {}
++            # Const: bias
++            additional["data"] = node
++            additional["dims"], additional["raw_data"], additional["dtype"] = extract_additional_data(node.input[2],
++                                                                                                      False,
++                                                                                                      model_onnx.graph)
++            map_onnx_to_myGraph[node.input[2]] = node.input[2]
++            myGraph[node.input[2]] = {}
++            myGraph[node.input[2]]["inputs"] = []
++            myGraph[node.input[2]]["additional"] = additional
++            myGraph[node.input[2]]["op_type"] = OPTYPE.Const
++            # BiasAdd
++            inputs, additional = [], {}
++            inputs = [node.output[0]] + [map_onnx_to_myGraph[node.input[2]]]
++            additional["data"] = node
++            map_onnx_to_myGraph[node.output[0] + "_NOT_IN_GRAPH"] = None
++            myGraph[node.output[0] + "_NOT_IN_GRAPH"] = {}
++            myGraph[node.output[0] + "_NOT_IN_GRAPH"]["inputs"] = inputs
++            myGraph[node.output[0] + "_NOT_IN_GRAPH"]["additional"] = additional
++            myGraph[node.output[0] + "_NOT_IN_GRAPH"]["op_type"] = OPTYPE.BiasAdd
++
++    elif node.op_type == "Relu":
++        myGraph[node.output[0]] = {}
++        myGraph[node.output[0]]["op_type"] = OPTYPE.Relu
++        myGraph[node.output[0]]["inputs"] = [map_onnx_to_myGraph[n0name]]
++        myGraph[node.output[0]]["additional"] = {}
++        myGraph[node.output[0]]["additional"]["data"] = node
++        map_onnx_to_myGraph[node.output[0]] = node.output[0]
++
++    elif node.op_type == "Constant":  # ~ like an initializer
++        myGraph[node.output[0]] = {}
++        myGraph[node.output[0]]["op_type"] = OPTYPE.Const
++        myGraph[node.output[0]]["inputs"] = []
++        myGraph[node.output[0]]["additional"] = {}
++        myGraph[node.output[0]]["additional"]["data"] = node
++        map_onnx_to_myGraph[node.output[0]] = node.output[0]
++
++    elif node.op_type == "Add":
++        swap_inputs = False
++        if is_constant(n0name, model_onnx.graph.initializer):
++            additional = {}
++            additional["data"] = node
++            additional["dims"], additional["raw_data"], additional["dtype"] = extract_additional_data(n0name, False,
++                                                                                                      model_onnx.graph)
++            map_onnx_to_myGraph[n0name] = n0name
++            myGraph[n0name] = {}
++            myGraph[n0name]["inputs"] = []
++            myGraph[n0name]["additional"] = additional
++            myGraph[n0name]["op_type"] = OPTYPE.Const
++            swap_inputs = True
++        if is_constant(node.input[1], model_onnx.graph.initializer):
++            additional = {}
++            additional["data"] = node
++            additional["dims"], additional["raw_data"], additional["dtype"] = extract_additional_data(node.input[1],
++                                                                                                      False,
++                                                                                                      model_onnx.graph)
++            map_onnx_to_myGraph[node.input[1]] = node.input[1]
++            myGraph[node.input[1]] = {}
++            myGraph[node.input[1]]["inputs"] = []
++            myGraph[node.input[1]]["additional"] = additional
++            myGraph[node.input[1]]["op_type"] = OPTYPE.Const
++        myGraph[node.output[0]] = {}
++        myGraph[node.output[0]]["op_type"] = OPTYPE.Add
++        if not swap_inputs:
++            D1 = extract_dims(n0name, model_onnx.graph)
++            D2 = extract_dims(node.input[1], model_onnx.graph)
++            if D1 is not None and D2 is not None and len(D1) < len(D2): swap_inputs = True
++
++        if swap_inputs:
++            myGraph[node.output[0]]["inputs"] = [map_onnx_to_myGraph[node.input[1]], map_onnx_to_myGraph[n0name]]
++        else:
++            myGraph[node.output[0]]["inputs"] = [map_onnx_to_myGraph[n0name], map_onnx_to_myGraph[node.input[1]]]
++        myGraph[node.output[0]]["additional"] = {}
++        myGraph[node.output[0]]["additional"]["data"] = node
++        map_onnx_to_myGraph[node.output[0]] = node.output[0]
++
++    elif node.op_type == "MaxPool":
++        myGraph[node.output[0]] = {}
++        myGraph[node.output[0]]["op_type"] = OPTYPE.MaxPool
++        myGraph[node.output[0]]["inputs"] = [map_onnx_to_myGraph[n0name]]
++        myGraph[node.output[0]]["additional"] = {}
++        a = getAttribute(node, 'strides')
++        myGraph[node.output[0]]["additional"]["strides"] = [1, a.ints[0], a.ints[1], 1]
++        a = getAttribute(node, 'pads')
++        if a == None:
++            pp = [0, 0, 0, 0]
++        else:
++            pp = a.ints
++        myGraph[node.output[0]]["additional"]["pads"] = pp
++        a = getAttribute(node, 'kernel_shape')
++        myGraph[node.output[0]]["additional"]["kernel_shape"] = [1, a.ints[0], a.ints[1], 1]
++        myGraph[node.output[0]]["additional"]["data"] = node
++        # todo: check pads?
++        map_onnx_to_myGraph[node.output[0]] = node.output[0]
++
++    elif node.op_type == "Mul":
++        # check the inputs
++        if is_constant(n0name, model_onnx.graph.initializer) and is_constant(node.input[1],
++                                                                             model_onnx.graph.initializer):
++            quit("[ERROR] unsupported double constants Mul", node)
++        swap_inputs = False
++        if is_constant(n0name, model_onnx.graph.initializer):
++            additional = {}
++            additional["data"] = node
++            n2 = getNodesWithOutput(n0name, model_onnx)
++            additional["dims"], additional["raw_data"], additional["dtype"] = extract_additional_data(n0name,
++                                                                                                      node_annotation[
++                                                                                                          n2.name].to_transpose,
++                                                                                                      model_onnx.graph)
++            map_onnx_to_myGraph[n0name] = n0name
++            myGraph[n0name] = {}
++            myGraph[n0name]["inputs"] = []
++            myGraph[n0name]["additional"] = additional
++            myGraph[n0name]["op_type"] = OPTYPE.Const
++            swap_inputs = True
++        if is_constant(node.input[1], model_onnx.graph.initializer):
++            additional = {}
++            additional["data"] = node
++            n2 = getNodesWithOutput(node.input[1], model_onnx)
++            additional["dims"], additional["raw_data"], additional["dtype"] = extract_additional_data(node.input[1],
++                                                                                                      node_annotation[
++                                                                                                          n2.name].to_transpose,
++                                                                                                      model_onnx.graph)
++            map_onnx_to_myGraph[node.input[1]] = node.input[1]
++            myGraph[node.input[1]] = {}
++            myGraph[node.input[1]]["inputs"] = []
++            myGraph[node.input[1]]["additional"] = additional
++            myGraph[node.input[1]]["op_type"] = OPTYPE.Const
++        myGraph[node.output[0]] = {}
++        myGraph[node.output[0]]["op_type"] = OPTYPE.Mul
++        if swap_inputs:
++            myGraph[node.output[0]]["inputs"] = [map_onnx_to_myGraph[node.input[1]], map_onnx_to_myGraph[n0name]]
++        else:
++            myGraph[node.output[0]]["inputs"] = [map_onnx_to_myGraph[n0name], map_onnx_to_myGraph[node.input[1]]]
++        myGraph[node.output[0]]["additional"] = {}
++        myGraph[node.output[0]]["additional"]["data"] = node
++        map_onnx_to_myGraph[node.output[0]] = node.output[0]
++
++    elif node.op_type == "Identity":
++        myGraph[node.output[0]] = {}
++        myGraph[node.output[0]]["op_type"] = OPTYPE.Identity
++        myGraph[node.output[0]]["inputs"] = [map_onnx_to_myGraph[n0name]]
++        myGraph[node.output[0]]["additional"] = {}
++        myGraph[node.output[0]]["additional"]["data"] = node
++        map_onnx_to_myGraph[node.output[0]] = node.output[0]
++
++    elif node.op_type == "LeakyRelu":
++        # leaky coef
++        additional = {}
++        additional["data"] = node
++        additional["dims"] = [1]
++        # TODO: Change quantizer and data type for LeakyRelu layer
++        additional["raw_data"] = np.array(node.attribute[0].f, dtype=NUMPY_TYPE).tobytes()
++        if NUMPY_TYPE == np.int32:
++            additional["dtype"] = DTYPE_SADL.INT32
++        elif NUMPY_TYPE == np.int16:
++            additional["dtype"] = DTYPE_SADL.INT16
++        elif NUMPY_TYPE == np.float32:
++            additional["dtype"] = DTYPE_SADL.FLOAT
++
++        map_onnx_to_myGraph[node.output[0] + "_COEF_NOT_IN_GRAPH"] = None
++        myGraph[node.output[0] + "_NOT_IN_GRAPH"] = {}
++        myGraph[node.output[0] + "_NOT_IN_GRAPH"]["inputs"] = []
++        myGraph[node.output[0] + "_NOT_IN_GRAPH"]["additional"] = additional
++        myGraph[node.output[0] + "_NOT_IN_GRAPH"]["op_type"] = OPTYPE.Const
++
++        myGraph[node.output[0]] = {}
++        myGraph[node.output[0]]["op_type"] = OPTYPE.LeakyReLU
++        myGraph[node.output[0]]["inputs"] = [map_onnx_to_myGraph[n0name], node.output[0] + "_NOT_IN_GRAPH"]
++        myGraph[node.output[0]]["additional"] = {}
++        myGraph[node.output[0]]["additional"]["data"] = node
++        map_onnx_to_myGraph[node.output[0]] = node.output[0]
++
++    elif node.op_type == "PRelu":  # map to leakyrelu because no training
++        # coef
++        additional = {}
++        additional["data"] = node
++        additional["dims"] = [1]
++        dims, data, dtype = extract_additional_data(node.input[1], False, model_onnx.graph)
++        if np.prod(dims) != 1:
++            quit("[ERROR] PRelu slope not scalar:", dims)
++        f = np.frombuffer(data, dtype=np.float32)
++        additional["raw_data"] = np.array(float(f), dtype=np.float32).tobytes()
++        additional["dtype"] = DTYPE_SADL.FLOAT
++        map_onnx_to_myGraph[node.output[0] + "_COEF_NOT_IN_GRAPH"] = None
++
++        myGraph[node.output[0] + "_NOT_IN_GRAPH"] = {}
++        myGraph[node.output[0] + "_NOT_IN_GRAPH"]["inputs"] = []
++        myGraph[node.output[0] + "_NOT_IN_GRAPH"]["additional"] = additional
++        myGraph[node.output[0] + "_NOT_IN_GRAPH"]["op_type"] = OPTYPE.Const
++
++        myGraph[node.output[0]] = {}
++        myGraph[node.output[0]]["op_type"] = OPTYPE.LeakyReLU
++        myGraph[node.output[0]]["inputs"] = [map_onnx_to_myGraph[n0name], node.output[0] + "_NOT_IN_GRAPH"]
++        myGraph[node.output[0]]["additional"] = {}
++        myGraph[node.output[0]]["additional"]["data"] = node
++        map_onnx_to_myGraph[node.output[0]] = node.output[0]
++
++    elif node.op_type == "Flatten":
++        inputs, additional = [], {}
++        inputs = [map_onnx_to_myGraph[n0name]]
++        additional["data"] = node
++        a = getAttribute(node, "axis")
++        additional["axis"] = a.i
++        myGraph[node.output[0]] = {}
++        myGraph[node.output[0]]["inputs"] = inputs
++        myGraph[node.output[0]]["additional"] = additional
++        myGraph[node.output[0]]["op_type"] = OPTYPE.Flatten
++        map_onnx_to_myGraph[node.output[0]] = node.output[0]
++
++    elif node.op_type == "Shape":
++        myGraph[node.output[0]] = {}
++        myGraph[node.output[0]]["op_type"] = OPTYPE.Shape
++        myGraph[node.output[0]]["inputs"] = [map_onnx_to_myGraph[n0name]]
++        myGraph[node.output[0]]["additional"] = {}
++        myGraph[node.output[0]]["additional"]["data"] = node
++        map_onnx_to_myGraph[node.output[0]] = node.output[0]
++
++    elif node.op_type == "Expand":
++        inputs, additional = [], {}
++        inputs = [map_onnx_to_myGraph[n0name], map_onnx_to_myGraph[node.input[1]]]
++        additional["data"] = node
++        myGraph[node.output[0]] = {}
++        myGraph[node.output[0]]["inputs"] = inputs
++        myGraph[node.output[0]]["additional"] = additional
++        myGraph[node.output[0]]["op_type"] = OPTYPE.Expand
++        map_onnx_to_myGraph[node.output[0]] = node.output[0]
++
++    elif node.op_type == "Reshape" or node.op_type == "MatMul":
++        # Const
++        myGraph[node.input[1]] = {}
++        myGraph[node.input[1]]["op_type"] = OPTYPE.Const
++        myGraph[node.input[1]]["inputs"] = []
++        additional = {}
++        additional["dims"], additional["raw_data"], additional["dtype"] = extract_additional_data(node.input[1], False,
++                                                                                                  model_onnx.graph)
++        additional["data"] = node
++        myGraph[node.input[1]]["additional"] = additional
++        map_onnx_to_myGraph[node.input[1]] = node.input[1]
++        n2 = getNodesWithOutput(node.input[0], model_onnx)
++        # Reshape
++        inputs, additional = [], {}
++        inputs = [map_onnx_to_myGraph[n0name], node.input[1]]
++        additional["data"] = node
++        myGraph[node.output[0]] = {}
++        myGraph[node.output[0]]["inputs"] = inputs
++        myGraph[node.output[0]]["additional"] = additional
++
++        if node.op_type == "Reshape":
++            myGraph[node.output[0]]["op_type"] = OPTYPE.Reshape
++        elif node.op_type == "MatMul":
++            myGraph[node.output[0]]["op_type"] = OPTYPE.MatMul
++
++        map_onnx_to_myGraph[node.output[0]] = node.output[0]
++
++    elif node.op_type == "Concat":
++        # Const
++        myGraph[node.output[0]] = {}
++        myGraph[node.output[0]]["op_type"] = OPTYPE.Const
++        myGraph[node.output[0]]["inputs"] = []
++        additional = {}
++        additional["dims"] = [1]
++        additional["raw_data"] = np.array(node.attribute[0].i, dtype=np.int32).tobytes()
++        additional["dtype"] = DTYPE_SADL.INT32
++        additional["data"] = node
++        myGraph[node.output[0]]["additional"] = additional
++        map_onnx_to_myGraph[node.output[0] + "_NOT_IN_GRAPH"] = None
++
++        # Concatenate
++        inputs, additional = [], {}
++        for inp in node.input:
++            inputs.append(map_onnx_to_myGraph[inp])
++        inputs.append(node.output[0])
++        additional["data"] = node
++        myGraph[node.output[0] + "_NOT_IN_GRAPH"] = {}
++        myGraph[node.output[0] + "_NOT_IN_GRAPH"]["inputs"] = inputs
++        myGraph[node.output[0] + "_NOT_IN_GRAPH"]["additional"] = additional
++        myGraph[node.output[0] + "_NOT_IN_GRAPH"]["op_type"] = OPTYPE.ConcatV2
++        map_onnx_to_myGraph[node.output[0]] = node.output[0] + "_NOT_IN_GRAPH"
++
++
++    elif node.op_type == "Max":
++        myGraph[node.output[0]] = {}
++        myGraph[node.output[0]]["op_type"] = OPTYPE.Maximum
++        myGraph[node.output[0]]["inputs"] = [map_onnx_to_myGraph[n0name], map_onnx_to_myGraph[node.input[1]]]
++        myGraph[node.output[0]]["additional"] = {}
++        myGraph[node.output[0]]["additional"]["data"] = node
++        map_onnx_to_myGraph[node.output[0]] = node.output[0]
++
++    elif node.op_type == "Unsqueeze":
++        # No need to parse Unsqueeze as SADL can handle it.
++        map_onnx_to_myGraph[node.output[0]] = node.output[0]
++
++    elif node.op_type == "Transpose":
++        # Const
++        reshape_coef_name = node.output[0] + "_COEF_TRANSPOSE"
++        myGraph[reshape_coef_name] = {}
++        myGraph[reshape_coef_name]["op_type"] = OPTYPE.Const
++        myGraph[reshape_coef_name]["inputs"] = []
++        additional = {}
++        d = toList(getAttribute(node, "perm").ints)
++        additional["dims"] = [len(d)]
++        additional["raw_data"] = np.array(d, dtype=np.int32).tobytes()
++        additional["dtype"] = DTYPE_SADL.INT32
++        additional["data"] = node
++        myGraph[reshape_coef_name]["additional"] = additional
++        map_onnx_to_myGraph[reshape_coef_name] = reshape_coef_name
++
++        myGraph[node.output[0]] = {}
++        myGraph[node.output[0]]["op_type"] = OPTYPE.Transpose
++        myGraph[node.output[0]]["inputs"] = [map_onnx_to_myGraph[n0name], reshape_coef_name]
++        map_onnx_to_myGraph[node.output[0]] = node.output[0]
++
++    else:
++        raise Exception("[ERROR] node not supported:\n{})".format(node))
++
++    if node_annotation[node.name].add_transpose_after:
++        n0name = add_transpose_after(node, myGraph, map_onnx_to_myGraph)
++
++
++def parse_onnx(model_onnx, node_annotation, verbose=False):
++    myGraph, map_onnx_to_myGraph = OrderedDict(), {}
++
++    # Inputs
++    for inp in model_onnx.graph.input:
++        myGraph[inp.name] = parse_graph_input_node(inp, map_onnx_to_myGraph, node_annotation[inp.name].to_transpose)
++
++    # Nodes removal
++    for node in model_onnx.graph.node:
++        if node.name in node_annotation and node_annotation[node.name].to_remove:
++            curr_key = node.input[0]
++            while map_onnx_to_myGraph[curr_key] != None and map_onnx_to_myGraph[curr_key] != curr_key:
++                next_key = map_onnx_to_myGraph[curr_key]
++                curr_key = next_key
++                if curr_key not in map_onnx_to_myGraph:
++                    curr_key = node.input[0]
++                    break
++
++            map_onnx_to_myGraph[node.output[0]] = curr_key
++        else:
++            parse_graph_node(node, model_onnx, myGraph, node_annotation, map_onnx_to_myGraph, verbose)
++
++    myInputs = []
++    for inp in model_onnx.graph.input:
++        myInputs.append(inp.name)
++
++    myOutputs = []
++    for out in model_onnx.graph.output:
++        for key, value in map_onnx_to_myGraph.items():
++            if key == out.name:
++                myOutputs.append(value)
++
++    return myGraph, myInputs, myOutputs
++
++
++def dump_onnx(graph, my_inputs, my_outputs, output_filename, verbose=False):
++    # graph[my_name]={ op_type
++    #                  inputs: []
++    #                  dtype:
++    #                  onnx : model.graph.node[x]
++    #                  }
++
++    # my_input=[my_name, my_name..]
++    # outputs=[my_name, ...]
++    # print(graph)
++    map_name_to_idx = dict()
++    for idx, (key, value) in enumerate(graph.items()):
++        map_name_to_idx[key] = idx
++
++    # dbg print(map_name_to_idx)
++    with open(output_filename, "wb") as f:
++        f.write(str.encode('SADL0002'))
++        # output of the network type 0: int32 | 1: float | 2: int16 | default: float(1)
++        # TODO: change model type
++        f.write(struct.pack('i', int(MODEL_TYPE)))
++
++        if verbose: print(f"# Nb layers: {len(graph.keys())}")
++        f.write(struct.pack('i', int(len(graph.keys()))))
++
++        inputs = []
++        for name in my_inputs:
++            inputs.append(map_name_to_idx[name])
++        if verbose: print(f"# Nb inputs: {len(inputs)}")
++        f.write(struct.pack('i', int(len(inputs))))
++        for i in inputs:
++            if verbose: print(f'#  input', i)
++            f.write(struct.pack('i', int(i)))
++
++        outputs = []
++        for name in my_outputs:
++            outputs.append(map_name_to_idx[name])
++        if verbose: print(f"# Nb outputs: {len(outputs)}")
++        f.write(struct.pack('i', int(len(outputs))))
++        for i in outputs:
++            if verbose: print(f'#  output {i}')
++            f.write(struct.pack('i', int(i)))
++
++        for (name, node) in graph.items():
++            if verbose: print(f"# Layer id {map_name_to_idx[name]}")
++            f.write(struct.pack('i', int(map_name_to_idx[name])))
++
++            if verbose: print("#\t op " + str(node['op_type']))
++            f.write(struct.pack('i', int(node['op_type'].value)))
++
++            # Name size
++            if verbose: print(f"#\t name_size {len(name)}")
++            f.write(struct.pack('i', int(len(name))))
++
++            # Name
++            if verbose: print(f"#\t name {name}")
++            f.write(str.encode(str(name)))
++
++            # Nb inputs
++            if verbose: print(f"#\t nb_inputs {len(node['inputs'])}")
++            f.write(struct.pack('i', int(len(node['inputs']))))
++
++            for name_i in node['inputs']:
++                idx = map_name_to_idx[name_i]
++                if verbose: print(f"#\t\t {idx} ({name_i})")
++                f.write(struct.pack('i', int(idx)))
++
++            # Additional info depending on OPTYPE
++            if node['op_type'] == OPTYPE.Const:
++                if verbose: print(f"#\t nb_dim {len(node['additional']['dims'])}")
++                f.write(struct.pack('i', int(len(node['additional']['dims']))))
++
++                for dim in node['additional']['dims']:
++                    if verbose: print(f"#\t\t {dim}")
++                    f.write(struct.pack('i', int(dim)))
++
++                if verbose: print(f"#\t dtype {node['additional']['dtype']}")
++                f.write(struct.pack('i', int(node['additional']['dtype'])))
++
++                if node['additional']['dtype'] != DTYPE_SADL.FLOAT:  # not float
++                    op_name = name.split('/')[2]
++                    # TODO: Quantizer for weights of Conv, Bias, Mul
++                    q = 0
++                    for attri in node['additional']['data'].attribute:
++                        if attri.name == 'quantizer':
++                            if op_name == 'Mul' or 'LeakyRelu' in op_name:
++                                q = attri.i
++                            elif op_name == 'Conv2D':
++                                q = attri.ints[0]
++                            elif op_name == 'BiasAdd':
++                                q = attri.ints[1]
++                    if verbose: print(f"#\t quantizer {q}")
++                    f.write(struct.pack('i', int(q)))
++
++                f.write(node['additional']['raw_data'])
++            # ???    if "alpha" in layer['additional']:
++            #        f.write(struct.pack('f', float(layer['additional']['alpha'])))
++
++            elif node['op_type'] == OPTYPE.Conv2D:
++                if verbose: print("#\t  nb_dim_strides", len(node['additional']['strides']))
++                f.write(struct.pack('i', int(len(node['additional']['strides']))))
++
++                for stride in node['additional']['strides']:
++                    if verbose: print(f"#\t\t {stride}")
++                    f.write(struct.pack('i', int(stride)))
++
++                if verbose: print("#\t  nb_dim_pads", len(node['additional']['pads']))
++                f.write(struct.pack('i', int(len(node['additional']['pads']))))
++
++                for p in node['additional']['pads']:
++                    if verbose: print(f"#\t\t {p}")
++                    f.write(struct.pack('i', int(p)))
++
++            elif node['op_type'] == OPTYPE.Placeholder:
++                if verbose: print(f"#\t nb input dimension {len(node['additional']['dims'])}")
++                f.write(struct.pack('i', int(len(node['additional']['dims']))))
++
++                for dim in node['additional']['dims']:
++                    if verbose: print(f"#\t\t {dim}")
++                    f.write(struct.pack('i', int(dim)))
++
++                # output the quantizer of the input default: 0
++                # TODO: Change input quantizer
++                if verbose: print(f"#\t quantizer_of_input")
++                f.write(struct.pack('i', int(INPUT_QUANTIZER)))
++
++            elif node['op_type'] == OPTYPE.MaxPool:
++                if verbose: print("#\t  nb_dim_strides", len(node['additional']['strides']))
++                f.write(struct.pack('i', int(len(node['additional']['strides']))))
++
++                for stride in node['additional']['strides']:
++                    if verbose: print(f"#\t\t {stride}")
++                    f.write(struct.pack('i', int(stride)))
++
++                if verbose: print("#\t  nb_dim_kernel", len(node['additional']['kernel_shape']))
++                f.write(struct.pack('i', int(len(node['additional']['kernel_shape']))))
++
++                for ks in node['additional']['kernel_shape']:
++                    if verbose: print(f"#\t\t {ks}")
++                    f.write(struct.pack('i', int(ks)))
++
++                if verbose: print("#\t  nb_dim_pads", len(node['additional']['pads']))
++                f.write(struct.pack('i', int(len(node['additional']['pads']))))
++
++                for p in node['additional']['pads']:
++                    if verbose: print(f"#\t\t {p}")
++                    f.write(struct.pack('i', int(p)))
++
++            elif node['op_type'] == OPTYPE.Flatten:
++                if verbose: print("#\t axis", node['additional']['axis'])
++                f.write(struct.pack('i', int(node['additional']['axis'])))
++
++            if node['op_type'] == OPTYPE.Conv2D or node['op_type'] == OPTYPE.MatMul or node['op_type'] == OPTYPE.Mul:
++                # TODO: Change internal integer
++                internal = 0
++                for attri in node['additional']['data'].attribute:
++                    if attri.name == 'internal':
++                        internal = attri.i
++                        # output the internal quantizer default: 0
++                if verbose: print(f"#\t internal integer {internal}")
++                f.write(struct.pack('i', int(internal)))
++
++            if verbose: print("")
++
++
++# adatp (remove/add) the current node to the data_layout and
++# recurse in the output
++def annotate_node(node, model_onnx, node_annotation, global_data_layout, verbose):  # recusrive
++    if node.name in node_annotation: return
++    if verbose > 1: print("[INFO] annotate {}".format(node.name))
++
++    data_layout = None
++
++    # inherit from input
++    for inp in node.input:
++        n2 = getNodesWithOutputNotConst(inp, model_onnx)
++        if n2 is not None:
++            if n2.name in node_annotation:
++                if data_layout is None:
++                    data_layout = node_annotation[n2.name].layout_onnx
++                elif node_annotation[n2.name].layout_onnx != None and node_annotation[
++                    n2.name].layout_onnx != data_layout:
++                    quit("[ERROR] inputs with diferent layout for\n{}Layouts: {}".format(node, node_annotation))
++            else:  # not ready yet
++                return
++
++    if verbose > 1 and data_layout is None: print(
++        "[WARNING] no data layout constraints for {}\n {}".format(node.name, node))
++
++    if node.name not in node_annotation: node_annotation[node.name] = Node_Annotation()
++    node_annotation[node.name].layout_onnx = data_layout  # default
++
++    if node.op_type == "Transpose":
++        a = getAttribute(node, "perm")
++        if data_layout == 'nhwc':
++            if a.ints[0] == 0 and a.ints[1] == 3 and a.ints[2] == 1 and a.ints[3] == 2:  # nhwc ->nchw
++                node_annotation[node.name].to_remove = True  # will be removed
++                node_annotation[node.name].layout_onnx = 'nchw'  # new layout at output
++            else:
++                if verbose > 1: print("[WARNING] transpose not for NCHW handling in\n", node)
++        elif data_layout == 'nchw':
++            if a.ints[0] == 0 and a.ints[1] == 2 and a.ints[2] == 3 and a.ints[3] == 1:  # nchw ->nhwc
++                node_annotation[node.name].to_remove = True  # will be removed
++                node_annotation[node.name].layout_onnx = 'nhwc'  # new layout at output
++            else:
++                if verbose > 1: print("[WARNING] transpose not for NCHW handling in\n", node)
++
++    elif node.op_type == "Reshape":
++        initializer = getInitializer(node.input[1], model_onnx)
++        # Case: In pytorch, Reshape is not in model_onnx.graph.initializer but in model_onnx.graph.node
++        if initializer == None:
++            attribute = getAttribute(getNodesWithOutput(node.input[1], model_onnx), "value")
++            initializer = attribute.t
++        dims = getDims(initializer)
++
++        # detect if this reshape is actually added by onnx to emulate a transpose
++        # we need to test more if reshpae is for transpose...
++        if len(dims) == 4 and (dims[0] == 1 or dims[0] == -1):
++            if data_layout == 'nhwc':
++                if dims[1] == 1:  # or dims2 * dims3 == 1 # nhwc ->nchw
++                    node_annotation[node.name].to_remove = True  # will be removed
++                    node_annotation[node.name].layout_onnx = 'nchw'  # new layout at output
++                else:
++                    if verbose > 1: print("[WARNING] reshape unknown for", node, " dims", dims)
++                    node_annotation[node.name].layout_onnx = None
++            elif data_layout == 'ncwh':
++                if dims[3] == 1:  # # or dims2 * dims3 == 1 nchw ->nhwc
++                    node_annotation[node.name].to_remove = True  # will be removed
++                    node_annotation[node.name].layout_onnx = 'nhwc'  # new layout at output
++                else:
++                    if verbose > 1: print("[WARNING] reshape unknown for", node, " dims", dims)
++                    node_annotation[node.name].layout_onnx = None
++            elif data_layout == None:
++                node_annotation[node.name].layout_onnx = global_data_layout  # back to org
++                if global_data_layout == 'nchw':
++                    node_annotation[node.name].add_transpose_after = True  # a bit too agressive
++        else:
++            node_annotation[node.name].layout_onnx = None
++
++        n2 = getNodesWithOutputNotConst(node.input[0], model_onnx)
++        if node_annotation[n2.name].layout_onnx == 'nchw':  # need to go back to original layout before reshape
++            node_annotation[node.name].add_transpose_before = True
++
++    elif node.op_type == "Flatten":
++        if node_annotation[node.name].layout_onnx == 'nchw':  # need to go back to original layout before reshape
++            node_annotation[node.name].add_transpose_before = True
++
++    elif node.op_type == 'Concat':
++        if data_layout == 'nchw':  # nhwc -> nhwc
++            a = getAttribute(node, 'axis')
++            if a.i == 1:
++                a.i = 3
++            elif a.i == 2:
++                a.i = 1
++            elif a.i == 3:
++                a.i = 2
++
++    elif node.op_type == 'Unsqueeze':
++        node_annotation[node.name].to_remove = True
++
++    elif node.op_type == 'Conv':
++        n2 = getInitializer(node.input[1], model_onnx)
++        node_annotation[n2.name].to_transpose = True
++        node_annotation[n2.name].layout_onnx = 'nhwc'
++
++    elif node.op_type == 'Gemm':
++        n2 = getInitializer(node.input[1], model_onnx)
++        if global_data_layout == 'nchw':
++            node_annotation[n2.name].to_transpose = True
++        #    node_annotation[n2.name].layout_onnx = 'nhwc'
++
++    nexts = getNodesWithInput(node.output[0], model_onnx)
++    for n in nexts:
++        annotate_node(n, model_onnx, node_annotation, global_data_layout, verbose)  # rec
++
++
++def annotate_graph(model_onnx, node_annotation, data_layout, verbose):
++    # track the data layout in the graph and remove/add layers if necessary
++    for inp in model_onnx.graph.input:
++        node_annotation[inp.name] = Node_Annotation()
++        if len(inp.type.tensor_type.shape.dim) == 4:
++            node_annotation[inp.name].layout_onnx = data_layout
++            if data_layout == 'nchw':
++                node_annotation[inp.name].to_transpose = True
++        else:
++            node_annotation[inp.name].layout_onnx = None
++
++    for inp in model_onnx.graph.initializer:
++        node_annotation[inp.name] = Node_Annotation()
++        node_annotation[inp.name].layout_onnx = None
++
++    for inp in model_onnx.graph.node:
++        if inp.op_type == "Constant":
++            node_annotation[inp.name] = Node_Annotation()
++            node_annotation[inp.name].layout_onnx = None
++
++    for inp in model_onnx.graph.input:
++        nexts = getNodesWithInput(inp.name, model_onnx)
++        for n in nexts:
++            annotate_node(n, model_onnx, node_annotation, data_layout, verbose)  # recusrive
++
++    if verbose > 1:
++        for node in model_onnx.graph.node:
++            if node.op_type == "Transpose" and (
++                    node.name not in node_annotation or not node_annotation[node.name].to_remove):
++                print(
++                    "[ERROR] preprocess_onnxGraph: all transpose node should be removed but this is not the case here: {}\n{}".format(
++                        node.name, node))
++
++
++def detectDataType(model):  # more adaptation to do here if tf is using nchw
++    if model.producer_name == 'tf2onnx':
++        return 'nhwc'
++    elif model.producer_name == 'pytorch':
++        return 'nchw'
++    else:
++        quit('[ERROR] unable to detect data layout')
++
++
++def dumpModel(model_onnx, output_filename, data_layout, verbose, user_annotation):
++    """Writes the neural network model in the \"sadl\" format to binary file.
++
++    Parameters
++    ----------
++    model : onnx model
++    output_filename : either str or None
++        Path to the binary file to which the neural network model
++        is written.
++    data_type: None, 'ncwh' or 'nwhc'
++    verbose : bool
++        Is additional information printed?
++    """
++    model_onnx_copy = copy.deepcopy(model_onnx)
++    if data_layout is None: data_layout = detectDataType(model_onnx_copy)
++
++    if verbose: print("[INFO] assume data type", data_layout)
++
++    if verbose > 1:
++        # remove data
++        gg = copy.deepcopy(model_onnx.graph)
++        for node in gg.initializer:
++            node.raw_data = np.array(0.).tobytes()
++        print("[INFO] original graph:\n", gg)
++        del gg
++
++    if data_layout != 'nhwc' and data_layout != 'nchw':
++        quit('[ERROR] unsupported layout', data_layout)
++
++    node_annotation = {}
++    annotate_graph(model_onnx_copy, node_annotation, data_layout, verbose)
++
++    for k, v in user_annotation.items():
++        if k in node_annotation:
++            if v.add_transpose_before is not None: node_annotation[k].add_transpose_before = v.add_transpose_before
++            if v.add_transpose_after is not None: node_annotation[k].add_transpose_after = v.add_transpose_after
++            if v.to_remove is not None: node_annotation[k].to_remove = v.to_remove
++            if v.to_transpose is not None: node_annotation[k].to_transpose = v.to_transpose
++        else:
++            print("[ERROR] unknown node user custom", k)
++            quit()
++
++    if verbose > 1: print("INFO] annotations:\n{" + "\n".join("{!r}: {!r},".format(k, v) for k, v in
++                                                              node_annotation.items()) + "}")  # print("[INFO] node annotations:", node_annotation)
++    my_graph, my_inputs, my_outputs = parse_onnx(model_onnx_copy, node_annotation, verbose=verbose)
++    dump_onnx(my_graph, my_inputs, my_outputs, output_filename, verbose=verbose)
++    if data_layout == 'nchw': print("[INFO] in SADL, your inputs and outputs has been changed from NCHW to NHWC")
++
++
++def convert_to_sadl(model_onnx, output, nchw=False, nhwc=False, verbose=None, do_not_add_transpose_before=[],
++                    do_not_add_transpose_after=[]):
++    if model_onnx is None:
++        raise ('[ERROR] You should specify an onnx model')
++        quit()
++
++    if output is None:
++        raise ('[ERROR] You should specify an output file')
++        quit()
++
++    print("[INFO] ONNX converter")
++    if verbose is None: verbose = 0
++
++    user_annotation = {}
++    for node in do_not_add_transpose_before:
++        if node not in user_annotation:
++            user_annotation[node] = Node_Annotation()
++            user_annotation[node].to_remove = None
++            user_annotation[node].add_transpose_before = None
++            user_annotation[node].add_transpose_after = None
++            user_annotation[node].to_transpose = None
++        user_annotation[node].add_transpose_before = False
++
++    for node in do_not_add_transpose_after:
++        if node not in user_annotation:
++            user_annotation[node] = Node_Annotation()
++            user_annotation[node].to_remove = None
++            user_annotation[node].add_transpose_before = None
++            user_annotation[node].add_transpose_after = None
++            user_annotation[node].to_transpose = None
++        user_annotation[node].add_transpose_after = False
++
++    data_layout = None
++    if nchw:
++        data_layout = 'nchw'
++    elif nhwc:
++        data_layout = 'nhwc'
++
++    global INPUT_QUANTIZER
++    global NUMPY_TYPE
++    global MODEL_TYPE
++
++    for node in model_onnx.graph.node:
++        if node.input[0] == 'args_0':
++            for attri in node.attribute:
++                if attri.name == 'quantizer':
++                    INPUT_QUANTIZER = attri.i
++                    break
++
++    if INPUT_QUANTIZER is None:
++        INPUT_QUANTIZER = 0
++
++    for graph_input in model_onnx.graph.input:
++        type = graph_input.type.tensor_type.elem_type
++        if type is not None:
++            if type == onnx.TensorProto.INT32:
++                NUMPY_TYPE = np.int32
++                MODEL_TYPE = DTYPE_SADL.INT32
++            elif type == onnx.TensorProto.INT16:
++                NUMPY_TYPE = np.int16
++                MODEL_TYPE = DTYPE_SADL.INT16
++            else:
++                NUMPY_TYPE = np.float32
++                MODEL_TYPE = DTYPE_SADL.FLOAT
++            break
++
++    assert (INPUT_QUANTIZER is not None)
++    assert (NUMPY_TYPE is not None)
++    assert (MODEL_TYPE is not None)
++
++    dumpModel(model_onnx, output, data_layout, verbose, user_annotation)
++
++
++if __name__ == '__main__':
++    parser = argparse.ArgumentParser(prog='onnx2sadl conversion',
++                                     usage='NB: force run on CPU')
++    parser.add_argument('--input_onnx',
++                        action='store',
++                        nargs='?',
++                        type=str,
++                        help='name of the onnx file')
++    parser.add_argument('--output',
++                        action='store',
++                        nargs='?',
++                        type=str,
++                        help='name of model binary file')
++    parser.add_argument('--nchw', action='store_true')
++    parser.add_argument('--nhwc', action='store_true')
++    parser.add_argument('--verbose', action="count")
++    parser.add_argument('--do_not_add_transpose_before', action="store", nargs='+', default=[],
++                        help='specify a node where add transpose before will be disable')
++    parser.add_argument('--do_not_add_transpose_after', action="store", nargs='+', default=[],
++                        help='specify a node where add transpose after will be disable')
++
++    args = parser.parse_args()
++    if args.input_onnx is None:
++        raise ('[ERROR] You should specify an onnx file')
++        quit()
++    if args.output is None:
++        raise ('[ERROR] You should specify an output file')
++        quit()
++
++    print("[INFO] ONNX converter")
++    if args.verbose is None: args.verbose = 0
++
++    model_onnx = onnx.load(args.input_onnx)
++
++    convert_to_sadl(model_onnx, args.output, args.nchw, args.nhwc, args.verbose, args.do_not_add_transpose_before,
++                    args.do_not_add_transpose_after)
+\ No newline at end of file

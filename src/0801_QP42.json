@@ -1,0 +1,15 @@
+{
+ "suffix_rec": "_rec.yuv",
+ "suffix_qp": "_qp.dat",
+ "suffix_sr": "_sr.dat",
+ "data": [
+  {
+    "bsname": "0801_QP42.bin",
+    "qp_base": 37,
+    "basename": "0801_QP42",
+    "width": 2040,
+    "height": 1352,
+    "data_count": 1
+  }
+ ]
+}

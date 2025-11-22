@@ -1,0 +1,31 @@
+{ "model" : { 
+      "path": "../../LOP/model/model.py",
+      "class" : "Net",
+      "input_channels" : [ 
+          [ 
+            "rec_Y",
+            "rec_U",
+            "rec_V"
+          ],
+          [ "qp_base" ],
+          [ "qp_slice" ],
+          [ "scaling_ratio" ]
+        ],
+      "input_kernels" : [ 
+          3,
+          1,
+          1,
+          1
+        ],
+      "D1" : 16,
+      "D4" : 8,
+      "D5": 8,
+      "D6" : 8,      
+      "D7" : 16,
+      "N_Y" : 8,
+      "N_UV" : 4,  
+      "C" : 16,
+      "C1_Y" : 32,
+      "C1_UV" : 16,
+      "C21" : 16
+    } }

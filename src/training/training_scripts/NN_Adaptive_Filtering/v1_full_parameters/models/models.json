@@ -1,0 +1,212 @@
+{
+  "lop2":
+  {
+    "model":
+    {
+      "path": "../common/models/model_lop2.py",
+      "adaptive_path": "models/model_lop2_with_multiplier.py",
+      "class" : "Net",
+      "input_channels" :
+      [
+        [
+          "rec_before_dbf_Y",
+          "rec_before_dbf_U",
+          "rec_before_dbf_V"
+        ],
+        [
+          "pred_Y",
+          "pred_U",
+          "pred_V"
+        ],
+        [
+          "bs_Y",
+          "bs_U",
+          "bs_V"
+        ],
+        [ "qp_base" ],
+        [ "qp_slice" ],
+        [ "ipb_Y" ]
+      ],
+      "input_kernels" :
+      [
+          3,
+          3,
+          1,
+          1,
+          1,
+          1
+      ],
+      "D1" : 12,
+      "D2" : 8,
+      "D3" : 4,
+      "D4" : 2,
+      "D5" : 2,
+      "D6" : 24,
+      "N_Y" : 14,
+      "N_UV" : 4,  
+      "C" : 16,
+      "C1_Y" : 64,
+      "C1_UV" : 32,
+      "C21" : 16,
+      "Conv2_is_separable": 0,
+      "Conv2_hidden_separable_channels": "None"
+    }
+  },
+  "vlop":
+  {
+    "model":
+    {
+      "path": "../common/models/model_lop2.py",
+      "adaptive_path": "models/model_lop2_with_multiplier.py",
+      "class" : "Net",
+      "input_channels" : [ 
+          [ 
+            "rec_before_dbf_Y",
+            "rec_before_dbf_U",
+            "rec_before_dbf_V"
+          ],
+          [ 
+            "pred_Y",
+            "pred_U",
+            "pred_V"
+          ],
+          [ 
+            "bs_Y",
+            "bs_U",
+            "bs_V"
+          ],
+          [ "qp_base" ],
+          [ "qp_slice" ],
+          [ "ipb_Y" ]
+        ],
+      "input_kernels" : [ 
+          3,
+          3,
+          1,
+          1,
+          1,
+          1
+        ],
+      "D1" : 4,
+      "D2" : 2,
+      "D3" : 1,
+      "D4" : 1,
+      "D5" : 1,
+      "D6" : 16,
+      "N_Y" : 8,
+      "N_UV" : 1,  
+      "C" : 16,
+      "C1_Y" : 32,
+      "C1_UV" : 16,
+      "C21" : 16,
+      "Conv2_is_separable": 1,
+      "Conv2_hidden_separable_channels": 16
+    } 
+  },
+  "lop3":
+  {
+    "model" :
+    {
+      "path": "../common/models/model_lop3.py",
+      "adaptive_path": "models/model_lop3_with_multiplier.py",
+      "class" : "Net",
+      "input_channels" :
+      [
+        [
+          "rec_before_dbf_Y",
+          "rec_before_dbf_U",
+          "rec_before_dbf_V"
+        ],
+        [
+          "pred_Y",
+          "pred_U",
+          "pred_V"
+        ],
+        [
+          "bs_Y",
+          "bs_U",
+          "bs_V"
+        ],
+        [ "qp_base" ],
+        [ "qp_slice" ],
+        [ "ipb_Y" ]
+      ],
+      "input_kernels" :
+      [
+        3,
+        3,
+        1,
+        1,
+        1,
+        1
+      ],
+      "D1": 16,
+      "D2": 8,
+      "D3": 4,
+      "D4": 2,
+      "D5": 2,
+      "D6": 64,
+      "N_Y": 14,
+      "N_UV": 4,
+      "C": 32,
+      "C1_Y": 144,
+      "C1_UV": 128,
+      "C21": 32,
+      "dct_ch": 4
+    }
+  },
+  "lop4":
+  {
+    "model" :
+    {
+      "path": "../common/models/model_lop4.py",
+      "adaptive_path": "models/model_lop4_with_multiplier.py",
+      "class": "Net",
+      "input_channels":
+      [
+        [
+          "rec_before_dbf_Y",
+          "rec_before_dbf_U",
+          "rec_before_dbf_V"
+        ],
+        [
+          "pred_Y",
+          "pred_U",
+          "pred_V"
+        ],
+        [
+          "bs_Y",
+          "bs_U",
+          "bs_V"
+        ],
+        [ "qp_base" ],
+        [ "qp_slice" ],
+        [ "ipb_Y" ]
+      ],
+      "input_kernels":
+      [
+        3,
+        3,
+        1,
+        1,
+        1,
+        1
+      ],
+      "D1": 16,
+      "D2": 8,
+      "D3": 4,
+      "D4": 2,
+      "D5": 2,
+      "D6": 64,
+      "N_Y": [ 0, 1, 0, 1, 13 ],
+      "N_UV": [ 0, 1, 0, 1,  2 ],
+      "C_Y": 32,
+      "C_UV": 32,
+      "C1_Y": 176,
+      "C1_UV": 128,
+      "C21_Y": 32,
+      "C21_UV": 32,
+      "dct_ch": 4
+    }
+  }
+}

@@ -1,0 +1,1 @@
+/usr/bin/c++  -ffast-math -Wall -fstrict-aliasing   CMakeFiles/count_mac.dir/count_mac.cpp.o  -o count_mac 

@@ -1,0 +1,11 @@
+/home/SR_test_tmei/src/sadl/sample/CMakeFiles/rebuild_cache.dir
+/home/SR_test_tmei/src/sadl/sample/CMakeFiles/edit_cache.dir
+/home/SR_test_tmei/src/sadl/sample/CMakeFiles/sparsify_with_packing.dir
+/home/SR_test_tmei/src/sadl/sample/CMakeFiles/quantization_test.dir
+/home/SR_test_tmei/src/sadl/sample/CMakeFiles/naive_quantization.dir
+/home/SR_test_tmei/src/sadl/sample/CMakeFiles/count_mac.dir
+/home/SR_test_tmei/src/sadl/sample/CMakeFiles/sample_simd512.dir
+/home/SR_test_tmei/src/sadl/sample/CMakeFiles/debug_model.dir
+/home/SR_test_tmei/src/sadl/sample/CMakeFiles/sample_simd256.dir
+/home/SR_test_tmei/src/sadl/sample/CMakeFiles/update_model_version.dir
+/home/SR_test_tmei/src/sadl/sample/CMakeFiles/sample_generic.dir

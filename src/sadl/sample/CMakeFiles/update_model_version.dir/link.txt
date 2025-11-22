@@ -1,0 +1,1 @@
+/usr/bin/c++  -ffast-math -Wall -fstrict-aliasing   CMakeFiles/update_model_version.dir/update_model_version.cpp.o  -o update_model_version 

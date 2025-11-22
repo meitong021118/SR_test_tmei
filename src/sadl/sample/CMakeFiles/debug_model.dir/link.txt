@@ -1,0 +1,1 @@
+/usr/bin/c++  -ffast-math -Wall -fstrict-aliasing   CMakeFiles/debug_model.dir/debug_model.cpp.o  -o debug_model 
