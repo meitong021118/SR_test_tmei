@@ -1,0 +1,3386 @@
+[INFO] Model loading
+[INFO] == start model loading ==
+[INFO] read magic SADL0004
+[WARNING] SADL04 version model, please upgrade to SADL05
+[INFO] Model type: 1
+[INFO] Num layers: 358
+[INFO] input id: 0 1 2 3 
+[INFO] output id: 357 
+[INFO] id: 0 op  Placeholder
+  - name: input.1
+  - inputs: 
+  - dim: ( 1 144 144 3 )
+  - q: 0
+[INFO] id: 1 op  Placeholder
+  - name: input.3
+  - inputs: 
+  - dim: ( 1 144 144 1 )
+  - q: 0
+[INFO] id: 2 op  Placeholder
+  - name: input.5
+  - inputs: 
+  - dim: ( 1 144 144 1 )
+  - q: 0
+[INFO] id: 3 op  Placeholder
+  - name: input.7
+  - inputs: 
+  - dim: ( 1 144 144 1 )
+  - q: 0
+[INFO] id: 4 op  Const
+  - name: 0.branches.0.0.weight
+  - inputs: 
+  - tensor: ( 3 3 3 16 )
+  - data: 0.00892886 0.00411136 -0.00855623 0.00964177  ...
+  - quantizer: 0
+[INFO] id: 5 op  Conv2D
+  - name: /0/branches.0/branches.0.0/Conv_output_0
+  - inputs: 0 4 
+  - strides: ( 1 2 2 1 )
+  - pads: ( 1 1 1 1 )
+  - groups: 1
+  - q: 0
+[INFO] id: 6 op  Const
+  - name: 0.branches.0.0.bias
+  - inputs: 
+  - tensor: ( 16 )
+  - data: 0.232815 -0.0726776 -0.0947667 0.118648  ...
+  - quantizer: 0
+[INFO] id: 7 op  BiasAdd
+  - name: /0/branches.0/branches.0.0/Conv_output_0_NOT_IN_GRAPH
+  - inputs: 5 6 
+[INFO] id: 8 op  Const
+  - name: 0.branches.1.0.weight
+  - inputs: 
+  - tensor: ( 1 1 1 8 )
+  - data: -0.249153 0.263582 0.260416 0.263739  ...
+  - quantizer: 0
+[INFO] id: 9 op  Conv2D
+  - name: /0/branches.1/branches.1.0/Conv_output_0
+  - inputs: 1 8 
+  - strides: ( 1 2 2 1 )
+  - pads: ( 0 0 0 0 )
+  - groups: 1
+  - q: 0
+[INFO] id: 10 op  Const
+  - name: 0.branches.1.0.bias
+  - inputs: 
+  - tensor: ( 8 )
+  - data: 0.0751573 -0.0794614 -0.0797717 -0.077608  ...
+  - quantizer: 0
+[INFO] id: 11 op  BiasAdd
+  - name: /0/branches.1/branches.1.0/Conv_output_0_NOT_IN_GRAPH
+  - inputs: 9 10 
+[INFO] id: 12 op  Const
+  - name: 0.branches.2.0.weight
+  - inputs: 
+  - tensor: ( 1 1 1 8 )
+  - data: 0.238344 0.282921 0.278881 -0.260188  ...
+  - quantizer: 0
+[INFO] id: 13 op  Conv2D
+  - name: /0/branches.2/branches.2.0/Conv_output_0
+  - inputs: 2 12 
+  - strides: ( 1 2 2 1 )
+  - pads: ( 0 0 0 0 )
+  - groups: 1
+  - q: 0
+[INFO] id: 14 op  Const
+  - name: 0.branches.2.0.bias
+  - inputs: 
+  - tensor: ( 8 )
+  - data: -0.0727389 -0.0847457 -0.0838544 0.0766171  ...
+  - quantizer: 0
+[INFO] id: 15 op  BiasAdd
+  - name: /0/branches.2/branches.2.0/Conv_output_0_NOT_IN_GRAPH
+  - inputs: 13 14 
+[INFO] id: 16 op  Const
+  - name: 0.branches.3.0.weight
+  - inputs: 
+  - tensor: ( 1 1 1 8 )
+  - data: 4.9049e-37 -4.90464e-37 4.90481e-37 4.90475e-37  ...
+  - quantizer: 0
+[INFO] id: 17 op  Conv2D
+  - name: /0/branches.3/branches.3.0/Conv_output_0
+  - inputs: 3 16 
+  - strides: ( 1 2 2 1 )
+  - pads: ( 0 0 0 0 )
+  - groups: 1
+  - q: 0
+[INFO] id: 18 op  Const
+  - name: 0.branches.3.0.bias
+  - inputs: 
+  - tensor: ( 8 )
+  - data: -4.47624e-32 -4.29013e-33 3.95531e-34 7.55235e-33  ...
+  - quantizer: 0
+[INFO] id: 19 op  BiasAdd
+  - name: /0/branches.3/branches.3.0/Conv_output_0_NOT_IN_GRAPH
+  - inputs: 17 18 
+[INFO] id: 20 op  Const
+  - name: /0/Concat_output_0
+  - inputs: 
+  - tensor: ( 1 )
+  - data: -1  ...
+  - quantizer: 0
+[INFO] id: 21 op  Concat
+  - name: /0/Concat_output_0_NOT_IN_GRAPH
+  - inputs: 7 11 15 19 20 
+[INFO] id: 22 op  Const
+  - name: 1.0.weight
+  - inputs: 
+  - tensor: ( 1 1 40 16 )
+  - data: -4.90507e-37 0.388021 0.229483 -4.90468e-37  ...
+  - quantizer: 0
+[INFO] id: 23 op  Conv2D
+  - name: /1/1.0/Conv_output_0
+  - inputs: 21 22 
+  - strides: ( 1 1 1 1 )
+  - pads: ( 0 0 0 0 )
+  - groups: 1
+  - q: 0
+[INFO] id: 24 op  Const
+  - name: 1.0.bias
+  - inputs: 
+  - tensor: ( 16 )
+  - data: 4.905e-37 0.276956 0.291177 -4.90471e-37  ...
+  - quantizer: 0
+[INFO] id: 25 op  BiasAdd
+  - name: /1/1.0/Conv_output_0_NOT_IN_GRAPH
+  - inputs: 23 24 
+[INFO] id: 26 op  Const
+  - name: onnx::PRelu_332
+  - inputs: 
+  - tensor: ( 1 1 1 )
+  - data: -0.10257  ...
+  - quantizer: 0
+[INFO] id: 27 op  PReLU
+  - name: /1/1.1/PRelu_output_0
+  - inputs: 25 26 
+[INFO] id: 28 op  Const
+  - name: 2.0.weight
+  - inputs: 
+  - tensor: ( 3 1 1 16 )
+  - data: 4.90496e-37 -0.015311 -1.37359 -4.90475e-37  ...
+  - quantizer: 0
+[INFO] id: 29 op  Conv2D
+  - name: /2/2.0/Conv_output_0
+  - inputs: 27 28 
+  - strides: ( 1 1 1 1 )
+  - pads: ( 1 0 1 0 )
+  - groups: 16
+  - q: 0
+[INFO] id: 30 op  Const
+  - name: 2.0.bias
+  - inputs: 
+  - tensor: ( 16 )
+  - data: 4.90488e-37 -0.038941 0.193651 4.905e-37  ...
+  - quantizer: 0
+[INFO] id: 31 op  BiasAdd
+  - name: /2/2.0/Conv_output_0_NOT_IN_GRAPH
+  - inputs: 29 30 
+[INFO] id: 32 op  Const
+  - name: 2.1.weight
+  - inputs: 
+  - tensor: ( 1 3 1 32 )
+  - data: -4.90465e-37 4.90479e-37 0.150189 0.272986  ...
+  - quantizer: 0
+[INFO] id: 33 op  Conv2D
+  - name: /2/2.1/Conv_output_0
+  - inputs: 31 32 
+  - strides: ( 1 1 1 1 )
+  - pads: ( 0 1 0 1 )
+  - groups: 16
+  - q: 0
+[INFO] id: 34 op  Const
+  - name: 2.1.bias
+  - inputs: 
+  - tensor: ( 32 )
+  - data: -5.18241e-28 -5.18179e-28 -0.0394753 0.00136986  ...
+  - quantizer: 0
+[INFO] id: 35 op  BiasAdd
+  - name: /2/2.1/Conv_output_0_NOT_IN_GRAPH
+  - inputs: 33 34 
+[INFO] id: 36 op  Const
+  - name: 2.2.weight
+  - inputs: 
+  - tensor: ( 1 1 32 32 )
+  - data: -1.00829e-29 -3.51505e-37 -4.03783e-37 -1.24911e-37  ...
+  - quantizer: 0
+[INFO] id: 37 op  Conv2D
+  - name: /2/2.2/Conv_output_0
+  - inputs: 35 36 
+  - strides: ( 1 1 1 1 )
+  - pads: ( 0 0 0 0 )
+  - groups: 1
+  - q: 0
+[INFO] id: 38 op  Const
+  - name: 2.2.bias
+  - inputs: 
+  - tensor: ( 32 )
+  - data: 0.017986 -1.37578e-31 1.35857e-32 1.45e-29  ...
+  - quantizer: 0
+[INFO] id: 39 op  BiasAdd
+  - name: /2/2.2/Conv_output_0_NOT_IN_GRAPH
+  - inputs: 37 38 
+[INFO] id: 40 op  Const
+  - name: onnx::PRelu_333
+  - inputs: 
+  - tensor: ( 1 1 1 )
+  - data: 0.0789829  ...
+  - quantizer: 0
+[INFO] id: 41 op  PReLU
+  - name: /2/2.3/PRelu_output_0
+  - inputs: 39 40 
+[INFO] id: 42 op  Slice
+  - name: /3/Slice_output_0
+  - inputs: 41 
+  - start_h: 0
+  - end_h: 2147483647
+  - start_w: 0
+  - end_w: 2147483647
+  - start_c: 0
+  - end_c: 16
+[INFO] id: 43 op  Slice
+  - name: /3/Slice_1_output_0
+  - inputs: 41 
+  - start_h: 0
+  - end_h: 2147483647
+  - start_w: 0
+  - end_w: 2147483647
+  - start_c: 16
+  - end_c: 32
+[INFO] id: 44 op  Const
+  - name: 3.split_y_path.0.0.0.weight
+  - inputs: 
+  - tensor: ( 1 1 16 32 )
+  - data: 4.9049e-37 -4.90475e-37 4.90472e-37 4.90488e-37  ...
+  - quantizer: 0
+[INFO] id: 45 op  Conv2D
+  - name: /3/split_y_path.0/split_y_path.0.0/split_y_path.0.0.0/Conv_output_0
+  - inputs: 42 44 
+  - strides: ( 1 1 1 1 )
+  - pads: ( 0 0 0 0 )
+  - groups: 1
+  - q: 0
+[INFO] id: 46 op  Const
+  - name: 3.split_y_path.0.0.0.bias
+  - inputs: 
+  - tensor: ( 32 )
+  - data: 4.90458e-37 4.90504e-37 4.90481e-37 -4.90464e-37  ...
+  - quantizer: 0
+[INFO] id: 47 op  BiasAdd
+  - name: /3/split_y_path.0/split_y_path.0.0/split_y_path.0.0.0/Conv_output_0_NOT_IN_GRAPH
+  - inputs: 45 46 
+[INFO] id: 48 op  Const
+  - name: onnx::PRelu_342
+  - inputs: 
+  - tensor: ( 1 1 1 )
+  - data: -4.90466e-37  ...
+  - quantizer: 0
+[INFO] id: 49 op  PReLU
+  - name: /3/split_y_path.0/split_y_path.0.0/split_y_path.0.0.1/PRelu_output_0
+  - inputs: 47 48 
+[INFO] id: 50 op  Const
+  - name: 3.split_y_path.0.1.0.weight
+  - inputs: 
+  - tensor: ( 1 1 32 16 )
+  - data: -4.90465e-37 4.90462e-37 -4.9049e-37 4.90469e-37  ...
+  - quantizer: 0
+[INFO] id: 51 op  Conv2D
+  - name: /3/split_y_path.0/split_y_path.0.1/split_y_path.0.1.0/Conv_output_0
+  - inputs: 49 50 
+  - strides: ( 1 1 1 1 )
+  - pads: ( 0 0 0 0 )
+  - groups: 1
+  - q: 0
+[INFO] id: 52 op  Const
+  - name: 3.split_y_path.0.1.0.bias
+  - inputs: 
+  - tensor: ( 16 )
+  - data: -4.90475e-37 -4.90475e-37 4.90479e-37 4.90481e-37  ...
+  - quantizer: 0
+[INFO] id: 53 op  BiasAdd
+  - name: /3/split_y_path.0/split_y_path.0.1/split_y_path.0.1.0/Conv_output_0_NOT_IN_GRAPH
+  - inputs: 51 52 
+[INFO] id: 54 op  Const
+  - name: 3.split_y_path.0.2.0.weight
+  - inputs: 
+  - tensor: ( 3 1 1 16 )
+  - data: 4.90458e-37 -4.90466e-37 4.90503e-37 4.90496e-37  ...
+  - quantizer: 0
+[INFO] id: 55 op  Conv2D
+  - name: /3/split_y_path.0/split_y_path.0.2/split_y_path.0.2.0/Conv_output_0
+  - inputs: 53 54 
+  - strides: ( 1 1 1 1 )
+  - pads: ( 1 0 1 0 )
+  - groups: 16
+  - q: 0
+[INFO] id: 56 op  Const
+  - name: 3.split_y_path.0.2.0.bias
+  - inputs: 
+  - tensor: ( 16 )
+  - data: -4.90507e-37 4.90488e-37 4.90464e-37 4.90457e-37  ...
+  - quantizer: 0
+[INFO] id: 57 op  BiasAdd
+  - name: /3/split_y_path.0/split_y_path.0.2/split_y_path.0.2.0/Conv_output_0_NOT_IN_GRAPH
+  - inputs: 55 56 
+[INFO] id: 58 op  Const
+  - name: 3.split_y_path.0.2.1.weight
+  - inputs: 
+  - tensor: ( 1 3 1 16 )
+  - data: -4.90455e-37 4.9049e-37 -4.90488e-37 -4.90469e-37  ...
+  - quantizer: 0
+[INFO] id: 59 op  Conv2D
+  - name: /3/split_y_path.0/split_y_path.0.2/split_y_path.0.2.1/Conv_output_0
+  - inputs: 57 58 
+  - strides: ( 1 1 1 1 )
+  - pads: ( 0 1 0 1 )
+  - groups: 16
+  - q: 0
+[INFO] id: 60 op  Const
+  - name: 3.split_y_path.0.2.1.bias
+  - inputs: 
+  - tensor: ( 16 )
+  - data: -2.41175e-35 -3.10823e-35 2.79904e-35 2.50793e-35  ...
+  - quantizer: 0
+[INFO] id: 61 op  BiasAdd
+  - name: /3/split_y_path.0/split_y_path.0.2/split_y_path.0.2.1/Conv_output_0_NOT_IN_GRAPH
+  - inputs: 59 60 
+[INFO] id: 62 op  Const
+  - name: 3.split_y_path.0.2.2.weight
+  - inputs: 
+  - tensor: ( 1 1 16 16 )
+  - data: -6.1924e-35 4.90466e-37 9.58343e-38 -4.905e-37  ...
+  - quantizer: 0
+[INFO] id: 63 op  Conv2D
+  - name: /3/split_y_path.0/split_y_path.0.2/split_y_path.0.2.2/Conv_output_0
+  - inputs: 61 62 
+  - strides: ( 1 1 1 1 )
+  - pads: ( 0 0 0 0 )
+  - groups: 1
+  - q: 0
+[INFO] id: 64 op  Const
+  - name: 3.split_y_path.0.2.2.bias
+  - inputs: 
+  - tensor: ( 16 )
+  - data: -0.0173245 -5.00453e-31 4.98155e-33 3.91871e-29  ...
+  - quantizer: 0
+[INFO] id: 65 op  BiasAdd
+  - name: /3/split_y_path.0/split_y_path.0.2/split_y_path.0.2.2/Conv_output_0_NOT_IN_GRAPH
+  - inputs: 63 64 
+[INFO] id: 66 op  Add
+  - name: /3/split_y_path.0/Add_output_0
+  - inputs: 42 65 
+[INFO] id: 67 op  Const
+  - name: 3.split_y_path.1.0.0.weight
+  - inputs: 
+  - tensor: ( 1 1 16 32 )
+  - data: 4.90495e-37 4.90477e-37 -4.9049e-37 -4.90462e-37  ...
+  - quantizer: 0
+[INFO] id: 68 op  Conv2D
+  - name: /3/split_y_path.1/split_y_path.1.0/split_y_path.1.0.0/Conv_output_0
+  - inputs: 66 67 
+  - strides: ( 1 1 1 1 )
+  - pads: ( 0 0 0 0 )
+  - groups: 1
+  - q: 0
+[INFO] id: 69 op  Const
+  - name: 3.split_y_path.1.0.0.bias
+  - inputs: 
+  - tensor: ( 32 )
+  - data: 4.90469e-37 -4.90472e-37 -4.90492e-37 -4.90466e-37  ...
+  - quantizer: 0
+[INFO] id: 70 op  BiasAdd
+  - name: /3/split_y_path.1/split_y_path.1.0/split_y_path.1.0.0/Conv_output_0_NOT_IN_GRAPH
+  - inputs: 68 69 
+[INFO] id: 71 op  Const
+  - name: onnx::PRelu_343
+  - inputs: 
+  - tensor: ( 1 1 1 )
+  - data: -4.90469e-37  ...
+  - quantizer: 0
+[INFO] id: 72 op  PReLU
+  - name: /3/split_y_path.1/split_y_path.1.0/split_y_path.1.0.1/PRelu_output_0
+  - inputs: 70 71 
+[INFO] id: 73 op  Const
+  - name: 3.split_y_path.1.1.0.weight
+  - inputs: 
+  - tensor: ( 1 1 32 16 )
+  - data: -4.90476e-37 -4.90502e-37 4.90457e-37 4.90472e-37  ...
+  - quantizer: 0
+[INFO] id: 74 op  Conv2D
+  - name: /3/split_y_path.1/split_y_path.1.1/split_y_path.1.1.0/Conv_output_0
+  - inputs: 72 73 
+  - strides: ( 1 1 1 1 )
+  - pads: ( 0 0 0 0 )
+  - groups: 1
+  - q: 0
+[INFO] id: 75 op  Const
+  - name: 3.split_y_path.1.1.0.bias
+  - inputs: 
+  - tensor: ( 16 )
+  - data: -4.90463e-37 4.90488e-37 -4.90462e-37 -4.90481e-37  ...
+  - quantizer: 0
+[INFO] id: 76 op  BiasAdd
+  - name: /3/split_y_path.1/split_y_path.1.1/split_y_path.1.1.0/Conv_output_0_NOT_IN_GRAPH
+  - inputs: 74 75 
+[INFO] id: 77 op  Const
+  - name: 3.split_y_path.1.2.0.weight
+  - inputs: 
+  - tensor: ( 3 1 1 16 )
+  - data: 4.90492e-37 4.90504e-37 -4.9049e-37 4.90504e-37  ...
+  - quantizer: 0
+[INFO] id: 78 op  Conv2D
+  - name: /3/split_y_path.1/split_y_path.1.2/split_y_path.1.2.0/Conv_output_0
+  - inputs: 76 77 
+  - strides: ( 1 1 1 1 )
+  - pads: ( 1 0 1 0 )
+  - groups: 16
+  - q: 0
+[INFO] id: 79 op  Const
+  - name: 3.split_y_path.1.2.0.bias
+  - inputs: 
+  - tensor: ( 16 )
+  - data: 4.90457e-37 -4.90469e-37 4.90458e-37 4.90496e-37  ...
+  - quantizer: 0
+[INFO] id: 80 op  BiasAdd
+  - name: /3/split_y_path.1/split_y_path.1.2/split_y_path.1.2.0/Conv_output_0_NOT_IN_GRAPH
+  - inputs: 78 79 
+[INFO] id: 81 op  Const
+  - name: 3.split_y_path.1.2.1.weight
+  - inputs: 
+  - tensor: ( 1 3 1 16 )
+  - data: -4.9049e-37 4.90462e-37 -4.90466e-37 4.90477e-37  ...
+  - quantizer: 0
+[INFO] id: 82 op  Conv2D
+  - name: /3/split_y_path.1/split_y_path.1.2/split_y_path.1.2.1/Conv_output_0
+  - inputs: 80 81 
+  - strides: ( 1 1 1 1 )
+  - pads: ( 0 1 0 1 )
+  - groups: 16
+  - q: 0
+[INFO] id: 83 op  Const
+  - name: 3.split_y_path.1.2.1.bias
+  - inputs: 
+  - tensor: ( 16 )
+  - data: -1.92266e-35 -1.51903e-35 2.53484e-35 1.62432e-35  ...
+  - quantizer: 0
+[INFO] id: 84 op  BiasAdd
+  - name: /3/split_y_path.1/split_y_path.1.2/split_y_path.1.2.1/Conv_output_0_NOT_IN_GRAPH
+  - inputs: 82 83 
+[INFO] id: 85 op  Const
+  - name: 3.split_y_path.1.2.2.weight
+  - inputs: 
+  - tensor: ( 1 1 16 16 )
+  - data: -6.39302e-35 4.90468e-37 -4.90464e-37 4.90457e-37  ...
+  - quantizer: 0
+[INFO] id: 86 op  Conv2D
+  - name: /3/split_y_path.1/split_y_path.1.2/split_y_path.1.2.2/Conv_output_0
+  - inputs: 84 85 
+  - strides: ( 1 1 1 1 )
+  - pads: ( 0 0 0 0 )
+  - groups: 1
+  - q: 0
+[INFO] id: 87 op  Const
+  - name: 3.split_y_path.1.2.2.bias
+  - inputs: 
+  - tensor: ( 16 )
+  - data: -0.0173245 2.66041e-31 -2.84355e-32 -1.70749e-29  ...
+  - quantizer: 0
+[INFO] id: 88 op  BiasAdd
+  - name: /3/split_y_path.1/split_y_path.1.2/split_y_path.1.2.2/Conv_output_0_NOT_IN_GRAPH
+  - inputs: 86 87 
+[INFO] id: 89 op  Add
+  - name: /3/split_y_path.1/Add_output_0
+  - inputs: 66 88 
+[INFO] id: 90 op  Const
+  - name: 3.split_y_path.2.0.0.weight
+  - inputs: 
+  - tensor: ( 1 1 16 32 )
+  - data: 4.90482e-37 4.9049e-37 -4.90468e-37 -4.90494e-37  ...
+  - quantizer: 0
+[INFO] id: 91 op  Conv2D
+  - name: /3/split_y_path.2/split_y_path.2.0/split_y_path.2.0.0/Conv_output_0
+  - inputs: 89 90 
+  - strides: ( 1 1 1 1 )
+  - pads: ( 0 0 0 0 )
+  - groups: 1
+  - q: 0
+[INFO] id: 92 op  Const
+  - name: 3.split_y_path.2.0.0.bias
+  - inputs: 
+  - tensor: ( 32 )
+  - data: 4.90466e-37 -4.90455e-37 -4.90502e-37 4.90462e-37  ...
+  - quantizer: 0
+[INFO] id: 93 op  BiasAdd
+  - name: /3/split_y_path.2/split_y_path.2.0/split_y_path.2.0.0/Conv_output_0_NOT_IN_GRAPH
+  - inputs: 91 92 
+[INFO] id: 94 op  Const
+  - name: onnx::PRelu_344
+  - inputs: 
+  - tensor: ( 1 1 1 )
+  - data: -4.90472e-37  ...
+  - quantizer: 0
+[INFO] id: 95 op  PReLU
+  - name: /3/split_y_path.2/split_y_path.2.0/split_y_path.2.0.1/PRelu_output_0
+  - inputs: 93 94 
+[INFO] id: 96 op  Const
+  - name: 3.split_y_path.2.1.0.weight
+  - inputs: 
+  - tensor: ( 1 1 32 16 )
+  - data: -4.90468e-37 -4.90493e-37 4.90472e-37 -4.90472e-37  ...
+  - quantizer: 0
+[INFO] id: 97 op  Conv2D
+  - name: /3/split_y_path.2/split_y_path.2.1/split_y_path.2.1.0/Conv_output_0
+  - inputs: 95 96 
+  - strides: ( 1 1 1 1 )
+  - pads: ( 0 0 0 0 )
+  - groups: 1
+  - q: 0
+[INFO] id: 98 op  Const
+  - name: 3.split_y_path.2.1.0.bias
+  - inputs: 
+  - tensor: ( 16 )
+  - data: -4.90472e-37 -4.90455e-37 -4.90465e-37 4.90469e-37  ...
+  - quantizer: 0
+[INFO] id: 99 op  BiasAdd
+  - name: /3/split_y_path.2/split_y_path.2.1/split_y_path.2.1.0/Conv_output_0_NOT_IN_GRAPH
+  - inputs: 97 98 
+[INFO] id: 100 op  Const
+  - name: 3.split_y_path.2.2.0.weight
+  - inputs: 
+  - tensor: ( 3 1 1 16 )
+  - data: 4.90479e-37 4.90481e-37 4.90457e-37 -4.90457e-37  ...
+  - quantizer: 0
+[INFO] id: 101 op  Conv2D
+  - name: /3/split_y_path.2/split_y_path.2.2/split_y_path.2.2.0/Conv_output_0
+  - inputs: 99 100 
+  - strides: ( 1 1 1 1 )
+  - pads: ( 1 0 1 0 )
+  - groups: 16
+  - q: 0
+[INFO] id: 102 op  Const
+  - name: 3.split_y_path.2.2.0.bias
+  - inputs: 
+  - tensor: ( 16 )
+  - data: -4.90466e-37 -7.95024e-37 -4.9049e-37 -4.90468e-37  ...
+  - quantizer: 0
+[INFO] id: 103 op  BiasAdd
+  - name: /3/split_y_path.2/split_y_path.2.2/split_y_path.2.2.0/Conv_output_0_NOT_IN_GRAPH
+  - inputs: 101 102 
+[INFO] id: 104 op  Const
+  - name: 3.split_y_path.2.2.1.weight
+  - inputs: 
+  - tensor: ( 1 3 1 16 )
+  - data: 4.9049e-37 1.66686e-37 -4.90488e-37 -4.90499e-37  ...
+  - quantizer: 0
+[INFO] id: 105 op  Conv2D
+  - name: /3/split_y_path.2/split_y_path.2.2/split_y_path.2.2.1/Conv_output_0
+  - inputs: 103 104 
+  - strides: ( 1 1 1 1 )
+  - pads: ( 0 1 0 1 )
+  - groups: 16
+  - q: 0
+[INFO] id: 106 op  Const
+  - name: 3.split_y_path.2.2.1.bias
+  - inputs: 
+  - tensor: ( 16 )
+  - data: 2.62812e-35 -2.15555e-35 -1.43026e-35 2.3642e-35  ...
+  - quantizer: 0
+[INFO] id: 107 op  BiasAdd
+  - name: /3/split_y_path.2/split_y_path.2.2/split_y_path.2.2.1/Conv_output_0_NOT_IN_GRAPH
+  - inputs: 105 106 
+[INFO] id: 108 op  Const
+  - name: 3.split_y_path.2.2.2.weight
+  - inputs: 
+  - tensor: ( 1 1 16 16 )
+  - data: 6.07773e-35 4.9049e-37 -4.90469e-37 4.90492e-37  ...
+  - quantizer: 0
+[INFO] id: 109 op  Conv2D
+  - name: /3/split_y_path.2/split_y_path.2.2/split_y_path.2.2.2/Conv_output_0
+  - inputs: 107 108 
+  - strides: ( 1 1 1 1 )
+  - pads: ( 0 0 0 0 )
+  - groups: 1
+  - q: 0
+[INFO] id: 110 op  Const
+  - name: 3.split_y_path.2.2.2.bias
+  - inputs: 
+  - tensor: ( 16 )
+  - data: -0.0173245 -3.35103e-31 1.92783e-32 7.63023e-30  ...
+  - quantizer: 0
+[INFO] id: 111 op  BiasAdd
+  - name: /3/split_y_path.2/split_y_path.2.2/split_y_path.2.2.2/Conv_output_0_NOT_IN_GRAPH
+  - inputs: 109 110 
+[INFO] id: 112 op  Add
+  - name: /3/split_y_path.2/Add_output_0
+  - inputs: 89 111 
+[INFO] id: 113 op  Const
+  - name: 3.split_y_path.3.0.0.weight
+  - inputs: 
+  - tensor: ( 1 1 16 32 )
+  - data: -4.90493e-37 4.90493e-37 -4.90458e-37 4.9049e-37  ...
+  - quantizer: 0
+[INFO] id: 114 op  Conv2D
+  - name: /3/split_y_path.3/split_y_path.3.0/split_y_path.3.0.0/Conv_output_0
+  - inputs: 112 113 
+  - strides: ( 1 1 1 1 )
+  - pads: ( 0 0 0 0 )
+  - groups: 1
+  - q: 0
+[INFO] id: 115 op  Const
+  - name: 3.split_y_path.3.0.0.bias
+  - inputs: 
+  - tensor: ( 32 )
+  - data: -4.90465e-37 -4.90475e-37 -4.90469e-37 4.90469e-37  ...
+  - quantizer: 0
+[INFO] id: 116 op  BiasAdd
+  - name: /3/split_y_path.3/split_y_path.3.0/split_y_path.3.0.0/Conv_output_0_NOT_IN_GRAPH
+  - inputs: 114 115 
+[INFO] id: 117 op  Const
+  - name: onnx::PRelu_345
+  - inputs: 
+  - tensor: ( 1 1 1 )
+  - data: -4.90481e-37  ...
+  - quantizer: 0
+[INFO] id: 118 op  PReLU
+  - name: /3/split_y_path.3/split_y_path.3.0/split_y_path.3.0.1/PRelu_output_0
+  - inputs: 116 117 
+[INFO] id: 119 op  Const
+  - name: 3.split_y_path.3.1.0.weight
+  - inputs: 
+  - tensor: ( 1 1 32 16 )
+  - data: -4.90491e-37 4.90477e-37 -4.90472e-37 -4.90487e-37  ...
+  - quantizer: 0
+[INFO] id: 120 op  Conv2D
+  - name: /3/split_y_path.3/split_y_path.3.1/split_y_path.3.1.0/Conv_output_0
+  - inputs: 118 119 
+  - strides: ( 1 1 1 1 )
+  - pads: ( 0 0 0 0 )
+  - groups: 1
+  - q: 0
+[INFO] id: 121 op  Const
+  - name: 3.split_y_path.3.1.0.bias
+  - inputs: 
+  - tensor: ( 16 )
+  - data: 4.905e-37 4.90463e-37 -4.90465e-37 4.90459e-37  ...
+  - quantizer: 0
+[INFO] id: 122 op  BiasAdd
+  - name: /3/split_y_path.3/split_y_path.3.1/split_y_path.3.1.0/Conv_output_0_NOT_IN_GRAPH
+  - inputs: 120 121 
+[INFO] id: 123 op  Const
+  - name: 3.split_y_path.3.2.0.weight
+  - inputs: 
+  - tensor: ( 3 1 1 16 )
+  - data: -4.90471e-37 4.90459e-37 -4.90473e-37 4.90462e-37  ...
+  - quantizer: 0
+[INFO] id: 124 op  Conv2D
+  - name: /3/split_y_path.3/split_y_path.3.2/split_y_path.3.2.0/Conv_output_0
+  - inputs: 122 123 
+  - strides: ( 1 1 1 1 )
+  - pads: ( 1 0 1 0 )
+  - groups: 16
+  - q: 0
+[INFO] id: 125 op  Const
+  - name: 3.split_y_path.3.2.0.bias
+  - inputs: 
+  - tensor: ( 16 )
+  - data: -4.9049e-37 -4.905e-37 -4.90477e-37 4.905e-37  ...
+  - quantizer: 0
+[INFO] id: 126 op  BiasAdd
+  - name: /3/split_y_path.3/split_y_path.3.2/split_y_path.3.2.0/Conv_output_0_NOT_IN_GRAPH
+  - inputs: 124 125 
+[INFO] id: 127 op  Const
+  - name: 3.split_y_path.3.2.1.weight
+  - inputs: 
+  - tensor: ( 1 3 1 16 )
+  - data: -4.9049e-37 4.90477e-37 4.90466e-37 -4.90462e-37  ...
+  - quantizer: 0
+[INFO] id: 128 op  Conv2D
+  - name: /3/split_y_path.3/split_y_path.3.2/split_y_path.3.2.1/Conv_output_0
+  - inputs: 126 127 
+  - strides: ( 1 1 1 1 )
+  - pads: ( 0 1 0 1 )
+  - groups: 16
+  - q: 0
+[INFO] id: 129 op  Const
+  - name: 3.split_y_path.3.2.1.bias
+  - inputs: 
+  - tensor: ( 16 )
+  - data: 1.66501e-35 3.26394e-35 2.30362e-35 2.67311e-35  ...
+  - quantizer: 0
+[INFO] id: 130 op  BiasAdd
+  - name: /3/split_y_path.3/split_y_path.3.2/split_y_path.3.2.1/Conv_output_0_NOT_IN_GRAPH
+  - inputs: 128 129 
+[INFO] id: 131 op  Const
+  - name: 3.split_y_path.3.2.2.weight
+  - inputs: 
+  - tensor: ( 1 1 16 16 )
+  - data: 6.2058e-35 4.90472e-37 4.90472e-37 -4.90464e-37  ...
+  - quantizer: 0
+[INFO] id: 132 op  Conv2D
+  - name: /3/split_y_path.3/split_y_path.3.2/split_y_path.3.2.2/Conv_output_0
+  - inputs: 130 131 
+  - strides: ( 1 1 1 1 )
+  - pads: ( 0 0 0 0 )
+  - groups: 1
+  - q: 0
+[INFO] id: 133 op  Const
+  - name: 3.split_y_path.3.2.2.bias
+  - inputs: 
+  - tensor: ( 16 )
+  - data: -0.0173245 -5.18167e-31 1.98853e-32 4.85523e-29  ...
+  - quantizer: 0
+[INFO] id: 134 op  BiasAdd
+  - name: /3/split_y_path.3/split_y_path.3.2/split_y_path.3.2.2/Conv_output_0_NOT_IN_GRAPH
+  - inputs: 132 133 
+[INFO] id: 135 op  Add
+  - name: /3/split_y_path.3/Add_output_0
+  - inputs: 112 134 
+[INFO] id: 136 op  Const
+  - name: 3.split_y_path.4.0.0.weight
+  - inputs: 
+  - tensor: ( 1 1 16 32 )
+  - data: -4.90455e-37 4.90466e-37 -4.90466e-37 4.90465e-37  ...
+  - quantizer: 0
+[INFO] id: 137 op  Conv2D
+  - name: /3/split_y_path.4/split_y_path.4.0/split_y_path.4.0.0/Conv_output_0
+  - inputs: 135 136 
+  - strides: ( 1 1 1 1 )
+  - pads: ( 0 0 0 0 )
+  - groups: 1
+  - q: 0
+[INFO] id: 138 op  Const
+  - name: 3.split_y_path.4.0.0.bias
+  - inputs: 
+  - tensor: ( 32 )
+  - data: -4.90472e-37 -4.90466e-37 4.90464e-37 4.90491e-37  ...
+  - quantizer: 0
+[INFO] id: 139 op  BiasAdd
+  - name: /3/split_y_path.4/split_y_path.4.0/split_y_path.4.0.0/Conv_output_0_NOT_IN_GRAPH
+  - inputs: 137 138 
+[INFO] id: 140 op  Const
+  - name: onnx::PRelu_346
+  - inputs: 
+  - tensor: ( 1 1 1 )
+  - data: -4.90475e-37  ...
+  - quantizer: 0
+[INFO] id: 141 op  PReLU
+  - name: /3/split_y_path.4/split_y_path.4.0/split_y_path.4.0.1/PRelu_output_0
+  - inputs: 139 140 
+[INFO] id: 142 op  Const
+  - name: 3.split_y_path.4.1.0.weight
+  - inputs: 
+  - tensor: ( 1 1 32 16 )
+  - data: -4.90459e-37 -4.905e-37 -4.90464e-37 4.90455e-37  ...
+  - quantizer: 0
+[INFO] id: 143 op  Conv2D
+  - name: /3/split_y_path.4/split_y_path.4.1/split_y_path.4.1.0/Conv_output_0
+  - inputs: 141 142 
+  - strides: ( 1 1 1 1 )
+  - pads: ( 0 0 0 0 )
+  - groups: 1
+  - q: 0
+[INFO] id: 144 op  Const
+  - name: 3.split_y_path.4.1.0.bias
+  - inputs: 
+  - tensor: ( 16 )
+  - data: -4.90458e-37 4.90472e-37 -4.90472e-37 4.90469e-37  ...
+  - quantizer: 0
+[INFO] id: 145 op  BiasAdd
+  - name: /3/split_y_path.4/split_y_path.4.1/split_y_path.4.1.0/Conv_output_0_NOT_IN_GRAPH
+  - inputs: 143 144 
+[INFO] id: 146 op  Const
+  - name: 3.split_y_path.4.2.0.weight
+  - inputs: 
+  - tensor: ( 3 1 1 16 )
+  - data: -4.90458e-37 -4.90493e-37 4.90457e-37 -4.90496e-37  ...
+  - quantizer: 0
+[INFO] id: 147 op  Conv2D
+  - name: /3/split_y_path.4/split_y_path.4.2/split_y_path.4.2.0/Conv_output_0
+  - inputs: 145 146 
+  - strides: ( 1 1 1 1 )
+  - pads: ( 1 0 1 0 )
+  - groups: 16
+  - q: 0
+[INFO] id: 148 op  Const
+  - name: 3.split_y_path.4.2.0.bias
+  - inputs: 
+  - tensor: ( 16 )
+  - data: 4.90475e-37 4.90488e-37 4.90466e-37 -4.90487e-37  ...
+  - quantizer: 0
+[INFO] id: 149 op  BiasAdd
+  - name: /3/split_y_path.4/split_y_path.4.2/split_y_path.4.2.0/Conv_output_0_NOT_IN_GRAPH
+  - inputs: 147 148 
+[INFO] id: 150 op  Const
+  - name: 3.split_y_path.4.2.1.weight
+  - inputs: 
+  - tensor: ( 1 3 1 16 )
+  - data: -4.90479e-37 -4.90492e-37 4.90469e-37 -4.90479e-37  ...
+  - quantizer: 0
+[INFO] id: 151 op  Conv2D
+  - name: /3/split_y_path.4/split_y_path.4.2/split_y_path.4.2.1/Conv_output_0
+  - inputs: 149 150 
+  - strides: ( 1 1 1 1 )
+  - pads: ( 0 1 0 1 )
+  - groups: 16
+  - q: 0
+[INFO] id: 152 op  Const
+  - name: 3.split_y_path.4.2.1.bias
+  - inputs: 
+  - tensor: ( 16 )
+  - data: -2.17045e-35 -2.21247e-35 2.54644e-35 -1.67374e-35  ...
+  - quantizer: 0
+[INFO] id: 153 op  BiasAdd
+  - name: /3/split_y_path.4/split_y_path.4.2/split_y_path.4.2.1/Conv_output_0_NOT_IN_GRAPH
+  - inputs: 151 152 
+[INFO] id: 154 op  Const
+  - name: 3.split_y_path.4.2.2.weight
+  - inputs: 
+  - tensor: ( 1 1 16 16 )
+  - data: -6.25646e-35 -4.90469e-37 -1.41848e-36 4.90457e-37  ...
+  - quantizer: 0
+[INFO] id: 155 op  Conv2D
+  - name: /3/split_y_path.4/split_y_path.4.2/split_y_path.4.2.2/Conv_output_0
+  - inputs: 153 154 
+  - strides: ( 1 1 1 1 )
+  - pads: ( 0 0 0 0 )
+  - groups: 1
+  - q: 0
+[INFO] id: 156 op  Const
+  - name: 3.split_y_path.4.2.2.bias
+  - inputs: 
+  - tensor: ( 16 )
+  - data: -0.0173245 -2.23039e-31 6.5678e-33 -6.66259e-30  ...
+  - quantizer: 0
+[INFO] id: 157 op  BiasAdd
+  - name: /3/split_y_path.4/split_y_path.4.2/split_y_path.4.2.2/Conv_output_0_NOT_IN_GRAPH
+  - inputs: 155 156 
+[INFO] id: 158 op  Add
+  - name: /3/split_y_path.4/Add_output_0
+  - inputs: 135 157 
+[INFO] id: 159 op  Const
+  - name: 3.split_y_path.5.0.0.weight
+  - inputs: 
+  - tensor: ( 1 1 16 32 )
+  - data: 4.90472e-37 4.90479e-37 -4.90482e-37 -4.90457e-37  ...
+  - quantizer: 0
+[INFO] id: 160 op  Conv2D
+  - name: /3/split_y_path.5/split_y_path.5.0/split_y_path.5.0.0/Conv_output_0
+  - inputs: 158 159 
+  - strides: ( 1 1 1 1 )
+  - pads: ( 0 0 0 0 )
+  - groups: 1
+  - q: 0
+[INFO] id: 161 op  Const
+  - name: 3.split_y_path.5.0.0.bias
+  - inputs: 
+  - tensor: ( 32 )
+  - data: -4.90492e-37 4.90474e-37 4.90455e-37 4.90479e-37  ...
+  - quantizer: 0
+[INFO] id: 162 op  BiasAdd
+  - name: /3/split_y_path.5/split_y_path.5.0/split_y_path.5.0.0/Conv_output_0_NOT_IN_GRAPH
+  - inputs: 160 161 
+[INFO] id: 163 op  Const
+  - name: onnx::PRelu_347
+  - inputs: 
+  - tensor: ( 1 1 1 )
+  - data: -4.90496e-37  ...
+  - quantizer: 0
+[INFO] id: 164 op  PReLU
+  - name: /3/split_y_path.5/split_y_path.5.0/split_y_path.5.0.1/PRelu_output_0
+  - inputs: 162 163 
+[INFO] id: 165 op  Const
+  - name: 3.split_y_path.5.1.0.weight
+  - inputs: 
+  - tensor: ( 1 1 32 16 )
+  - data: 4.90504e-37 -4.90507e-37 -4.90458e-37 -4.90457e-37  ...
+  - quantizer: 0
+[INFO] id: 166 op  Conv2D
+  - name: /3/split_y_path.5/split_y_path.5.1/split_y_path.5.1.0/Conv_output_0
+  - inputs: 164 165 
+  - strides: ( 1 1 1 1 )
+  - pads: ( 0 0 0 0 )
+  - groups: 1
+  - q: 0
+[INFO] id: 167 op  Const
+  - name: 3.split_y_path.5.1.0.bias
+  - inputs: 
+  - tensor: ( 16 )
+  - data: 4.90473e-37 4.90496e-37 -4.90477e-37 4.90488e-37  ...
+  - quantizer: 0
+[INFO] id: 168 op  BiasAdd
+  - name: /3/split_y_path.5/split_y_path.5.1/split_y_path.5.1.0/Conv_output_0_NOT_IN_GRAPH
+  - inputs: 166 167 
+[INFO] id: 169 op  Const
+  - name: 3.split_y_path.5.2.0.weight
+  - inputs: 
+  - tensor: ( 3 1 1 16 )
+  - data: 4.90466e-37 -4.90462e-37 -4.90496e-37 4.90464e-37  ...
+  - quantizer: 0
+[INFO] id: 170 op  Conv2D
+  - name: /3/split_y_path.5/split_y_path.5.2/split_y_path.5.2.0/Conv_output_0
+  - inputs: 168 169 
+  - strides: ( 1 1 1 1 )
+  - pads: ( 1 0 1 0 )
+  - groups: 16
+  - q: 0
+[INFO] id: 171 op  Const
+  - name: 3.split_y_path.5.2.0.bias
+  - inputs: 
+  - tensor: ( 16 )
+  - data: 4.90488e-37 4.90476e-37 -4.90504e-37 -4.90475e-37  ...
+  - quantizer: 0
+[INFO] id: 172 op  BiasAdd
+  - name: /3/split_y_path.5/split_y_path.5.2/split_y_path.5.2.0/Conv_output_0_NOT_IN_GRAPH
+  - inputs: 170 171 
+[INFO] id: 173 op  Const
+  - name: 3.split_y_path.5.2.1.weight
+  - inputs: 
+  - tensor: ( 1 3 1 16 )
+  - data: 4.90481e-37 4.90494e-37 4.90504e-37 -4.905e-37  ...
+  - quantizer: 0
+[INFO] id: 174 op  Conv2D
+  - name: /3/split_y_path.5/split_y_path.5.2/split_y_path.5.2.1/Conv_output_0
+  - inputs: 172 173 
+  - strides: ( 1 1 1 1 )
+  - pads: ( 0 1 0 1 )
+  - groups: 16
+  - q: 0
+[INFO] id: 175 op  Const
+  - name: 3.split_y_path.5.2.1.bias
+  - inputs: 
+  - tensor: ( 16 )
+  - data: 1.60374e-35 1.739e-35 -2.18543e-35 -2.36375e-35  ...
+  - quantizer: 0
+[INFO] id: 176 op  BiasAdd
+  - name: /3/split_y_path.5/split_y_path.5.2/split_y_path.5.2.1/Conv_output_0_NOT_IN_GRAPH
+  - inputs: 174 175 
+[INFO] id: 177 op  Const
+  - name: 3.split_y_path.5.2.2.weight
+  - inputs: 
+  - tensor: ( 1 1 16 16 )
+  - data: 6.1587e-35 4.90455e-37 1.62406e-36 -3.1453e-37  ...
+  - quantizer: 0
+[INFO] id: 178 op  Conv2D
+  - name: /3/split_y_path.5/split_y_path.5.2/split_y_path.5.2.2/Conv_output_0
+  - inputs: 176 177 
+  - strides: ( 1 1 1 1 )
+  - pads: ( 0 0 0 0 )
+  - groups: 1
+  - q: 0
+[INFO] id: 179 op  Const
+  - name: 3.split_y_path.5.2.2.bias
+  - inputs: 
+  - tensor: ( 16 )
+  - data: -0.0173245 2.29164e-33 -1.19996e-32 -1.99522e-29  ...
+  - quantizer: 0
+[INFO] id: 180 op  BiasAdd
+  - name: /3/split_y_path.5/split_y_path.5.2/split_y_path.5.2.2/Conv_output_0_NOT_IN_GRAPH
+  - inputs: 178 179 
+[INFO] id: 181 op  Add
+  - name: /3/split_y_path.5/Add_output_0
+  - inputs: 158 180 
+[INFO] id: 182 op  Const
+  - name: 3.split_y_path.6.0.0.weight
+  - inputs: 
+  - tensor: ( 1 1 16 32 )
+  - data: -4.90469e-37 4.90475e-37 -4.90472e-37 4.90472e-37  ...
+  - quantizer: 0
+[INFO] id: 183 op  Conv2D
+  - name: /3/split_y_path.6/split_y_path.6.0/split_y_path.6.0.0/Conv_output_0
+  - inputs: 181 182 
+  - strides: ( 1 1 1 1 )
+  - pads: ( 0 0 0 0 )
+  - groups: 1
+  - q: 0
+[INFO] id: 184 op  Const
+  - name: 3.split_y_path.6.0.0.bias
+  - inputs: 
+  - tensor: ( 32 )
+  - data: 4.90475e-37 4.90473e-37 -4.90469e-37 -4.90469e-37  ...
+  - quantizer: 0
+[INFO] id: 185 op  BiasAdd
+  - name: /3/split_y_path.6/split_y_path.6.0/split_y_path.6.0.0/Conv_output_0_NOT_IN_GRAPH
+  - inputs: 183 184 
+[INFO] id: 186 op  Const
+  - name: onnx::PRelu_348
+  - inputs: 
+  - tensor: ( 1 1 1 )
+  - data: -4.90455e-37  ...
+  - quantizer: 0
+[INFO] id: 187 op  PReLU
+  - name: /3/split_y_path.6/split_y_path.6.0/split_y_path.6.0.1/PRelu_output_0
+  - inputs: 185 186 
+[INFO] id: 188 op  Const
+  - name: 3.split_y_path.6.1.0.weight
+  - inputs: 
+  - tensor: ( 1 1 32 16 )
+  - data: 4.90459e-37 -4.90472e-37 -4.905e-37 4.90465e-37  ...
+  - quantizer: 0
+[INFO] id: 189 op  Conv2D
+  - name: /3/split_y_path.6/split_y_path.6.1/split_y_path.6.1.0/Conv_output_0
+  - inputs: 187 188 
+  - strides: ( 1 1 1 1 )
+  - pads: ( 0 0 0 0 )
+  - groups: 1
+  - q: 0
+[INFO] id: 190 op  Const
+  - name: 3.split_y_path.6.1.0.bias
+  - inputs: 
+  - tensor: ( 16 )
+  - data: -4.90469e-37 4.90479e-37 4.905e-37 -4.90455e-37  ...
+  - quantizer: 0
+[INFO] id: 191 op  BiasAdd
+  - name: /3/split_y_path.6/split_y_path.6.1/split_y_path.6.1.0/Conv_output_0_NOT_IN_GRAPH
+  - inputs: 189 190 
+[INFO] id: 192 op  Const
+  - name: 3.split_y_path.6.2.0.weight
+  - inputs: 
+  - tensor: ( 3 1 1 16 )
+  - data: -4.90481e-37 4.90475e-37 -4.90455e-37 -4.90477e-37  ...
+  - quantizer: 0
+[INFO] id: 193 op  Conv2D
+  - name: /3/split_y_path.6/split_y_path.6.2/split_y_path.6.2.0/Conv_output_0
+  - inputs: 191 192 
+  - strides: ( 1 1 1 1 )
+  - pads: ( 1 0 1 0 )
+  - groups: 16
+  - q: 0
+[INFO] id: 194 op  Const
+  - name: 3.split_y_path.6.2.0.bias
+  - inputs: 
+  - tensor: ( 16 )
+  - data: -4.905e-37 -4.905e-37 4.90469e-37 -4.90472e-37  ...
+  - quantizer: 0
+[INFO] id: 195 op  BiasAdd
+  - name: /3/split_y_path.6/split_y_path.6.2/split_y_path.6.2.0/Conv_output_0_NOT_IN_GRAPH
+  - inputs: 193 194 
+[INFO] id: 196 op  Const
+  - name: 3.split_y_path.6.2.1.weight
+  - inputs: 
+  - tensor: ( 1 3 1 16 )
+  - data: -4.90463e-37 4.90469e-37 -4.90468e-37 -4.905e-37  ...
+  - quantizer: 0
+[INFO] id: 197 op  Conv2D
+  - name: /3/split_y_path.6/split_y_path.6.2/split_y_path.6.2.1/Conv_output_0
+  - inputs: 195 196 
+  - strides: ( 1 1 1 1 )
+  - pads: ( 0 1 0 1 )
+  - groups: 16
+  - q: 0
+[INFO] id: 198 op  Const
+  - name: 3.split_y_path.6.2.1.bias
+  - inputs: 
+  - tensor: ( 16 )
+  - data: 2.63069e-35 2.83427e-35 2.46674e-35 2.10827e-35  ...
+  - quantizer: 0
+[INFO] id: 199 op  BiasAdd
+  - name: /3/split_y_path.6/split_y_path.6.2/split_y_path.6.2.1/Conv_output_0_NOT_IN_GRAPH
+  - inputs: 197 198 
+[INFO] id: 200 op  Const
+  - name: 3.split_y_path.6.2.2.weight
+  - inputs: 
+  - tensor: ( 1 1 16 16 )
+  - data: 6.06732e-35 -4.90493e-37 4.63865e-37 -4.90472e-37  ...
+  - quantizer: 0
+[INFO] id: 201 op  Conv2D
+  - name: /3/split_y_path.6/split_y_path.6.2/split_y_path.6.2.2/Conv_output_0
+  - inputs: 199 200 
+  - strides: ( 1 1 1 1 )
+  - pads: ( 0 0 0 0 )
+  - groups: 1
+  - q: 0
+[INFO] id: 202 op  Const
+  - name: 3.split_y_path.6.2.2.bias
+  - inputs: 
+  - tensor: ( 16 )
+  - data: -0.0173245 1.79904e-31 7.63422e-33 5.01553e-30  ...
+  - quantizer: 0
+[INFO] id: 203 op  BiasAdd
+  - name: /3/split_y_path.6/split_y_path.6.2/split_y_path.6.2.2/Conv_output_0_NOT_IN_GRAPH
+  - inputs: 201 202 
+[INFO] id: 204 op  Add
+  - name: /3/split_y_path.6/Add_output_0
+  - inputs: 181 203 
+[INFO] id: 205 op  Const
+  - name: 3.split_y_path.7.0.0.weight
+  - inputs: 
+  - tensor: ( 1 1 16 32 )
+  - data: 4.90496e-37 -4.90504e-37 -4.90504e-37 -4.90482e-37  ...
+  - quantizer: 0
+[INFO] id: 206 op  Conv2D
+  - name: /3/split_y_path.7/split_y_path.7.0/split_y_path.7.0.0/Conv_output_0
+  - inputs: 204 205 
+  - strides: ( 1 1 1 1 )
+  - pads: ( 0 0 0 0 )
+  - groups: 1
+  - q: 0
+[INFO] id: 207 op  Const
+  - name: 3.split_y_path.7.0.0.bias
+  - inputs: 
+  - tensor: ( 32 )
+  - data: -4.90472e-37 4.90466e-37 -4.90488e-37 4.90463e-37  ...
+  - quantizer: 0
+[INFO] id: 208 op  BiasAdd
+  - name: /3/split_y_path.7/split_y_path.7.0/split_y_path.7.0.0/Conv_output_0_NOT_IN_GRAPH
+  - inputs: 206 207 
+[INFO] id: 209 op  Const
+  - name: onnx::PRelu_349
+  - inputs: 
+  - tensor: ( 1 1 1 )
+  - data: -4.90472e-37  ...
+  - quantizer: 0
+[INFO] id: 210 op  PReLU
+  - name: /3/split_y_path.7/split_y_path.7.0/split_y_path.7.0.1/PRelu_output_0
+  - inputs: 208 209 
+[INFO] id: 211 op  Const
+  - name: 3.split_y_path.7.1.0.weight
+  - inputs: 
+  - tensor: ( 1 1 32 16 )
+  - data: 4.90499e-37 4.90477e-37 -4.90471e-37 4.90509e-37  ...
+  - quantizer: 0
+[INFO] id: 212 op  Conv2D
+  - name: /3/split_y_path.7/split_y_path.7.1/split_y_path.7.1.0/Conv_output_0
+  - inputs: 210 211 
+  - strides: ( 1 1 1 1 )
+  - pads: ( 0 0 0 0 )
+  - groups: 1
+  - q: 0
+[INFO] id: 213 op  Const
+  - name: 3.split_y_path.7.1.0.bias
+  - inputs: 
+  - tensor: ( 16 )
+  - data: -4.90504e-37 -4.90466e-37 -4.90472e-37 4.90462e-37  ...
+  - quantizer: 0
+[INFO] id: 214 op  BiasAdd
+  - name: /3/split_y_path.7/split_y_path.7.1/split_y_path.7.1.0/Conv_output_0_NOT_IN_GRAPH
+  - inputs: 212 213 
+[INFO] id: 215 op  Const
+  - name: 3.split_y_path.7.2.0.weight
+  - inputs: 
+  - tensor: ( 3 1 1 16 )
+  - data: -4.90508e-37 -4.905e-37 4.90481e-37 4.90472e-37  ...
+  - quantizer: 0
+[INFO] id: 216 op  Conv2D
+  - name: /3/split_y_path.7/split_y_path.7.2/split_y_path.7.2.0/Conv_output_0
+  - inputs: 214 215 
+  - strides: ( 1 1 1 1 )
+  - pads: ( 1 0 1 0 )
+  - groups: 16
+  - q: 0
+[INFO] id: 217 op  Const
+  - name: 3.split_y_path.7.2.0.bias
+  - inputs: 
+  - tensor: ( 16 )
+  - data: 4.90465e-37 4.90462e-37 4.90469e-37 -4.90458e-37  ...
+  - quantizer: 0
+[INFO] id: 218 op  BiasAdd
+  - name: /3/split_y_path.7/split_y_path.7.2/split_y_path.7.2.0/Conv_output_0_NOT_IN_GRAPH
+  - inputs: 216 217 
+[INFO] id: 219 op  Const
+  - name: 3.split_y_path.7.2.1.weight
+  - inputs: 
+  - tensor: ( 1 3 1 16 )
+  - data: -4.90457e-37 -4.90492e-37 -4.90469e-37 4.90472e-37  ...
+  - quantizer: 0
+[INFO] id: 220 op  Conv2D
+  - name: /3/split_y_path.7/split_y_path.7.2/split_y_path.7.2.1/Conv_output_0
+  - inputs: 218 219 
+  - strides: ( 1 1 1 1 )
+  - pads: ( 0 1 0 1 )
+  - groups: 16
+  - q: 0
+[INFO] id: 221 op  Const
+  - name: 3.split_y_path.7.2.1.bias
+  - inputs: 
+  - tensor: ( 16 )
+  - data: 1.81246e-35 -2.16806e-35 -2.44129e-35 3.25792e-35  ...
+  - quantizer: 0
+[INFO] id: 222 op  BiasAdd
+  - name: /3/split_y_path.7/split_y_path.7.2/split_y_path.7.2.1/Conv_output_0_NOT_IN_GRAPH
+  - inputs: 220 221 
+[INFO] id: 223 op  Const
+  - name: 3.split_y_path.7.2.2.weight
+  - inputs: 
+  - tensor: ( 1 1 16 16 )
+  - data: 6.37686e-35 -4.58982e-37 1.22941e-38 -3.6631e-37  ...
+  - quantizer: 0
+[INFO] id: 224 op  Conv2D
+  - name: /3/split_y_path.7/split_y_path.7.2/split_y_path.7.2.2/Conv_output_0
+  - inputs: 222 223 
+  - strides: ( 1 1 1 1 )
+  - pads: ( 0 0 0 0 )
+  - groups: 1
+  - q: 0
+[INFO] id: 225 op  Const
+  - name: 3.split_y_path.7.2.2.bias
+  - inputs: 
+  - tensor: ( 16 )
+  - data: -0.0173245 -2.4538e-31 -1.75296e-32 -3.35252e-29  ...
+  - quantizer: 0
+[INFO] id: 226 op  BiasAdd
+  - name: /3/split_y_path.7/split_y_path.7.2/split_y_path.7.2.2/Conv_output_0_NOT_IN_GRAPH
+  - inputs: 224 225 
+[INFO] id: 227 op  Add
+  - name: /3/split_y_path.7/Add_output_0
+  - inputs: 204 226 
+[INFO] id: 228 op  Const
+  - name: 3.split_y_path.8.0.weight
+  - inputs: 
+  - tensor: ( 3 1 1 16 )
+  - data: -0.0491075 8.88144e-31 -1.34275e-32 -1.52661e-29  ...
+  - quantizer: 0
+[INFO] id: 229 op  Conv2D
+  - name: /3/split_y_path.8/split_y_path.8.0/Conv_output_0
+  - inputs: 227 228 
+  - strides: ( 1 1 1 1 )
+  - pads: ( 1 0 1 0 )
+  - groups: 16
+  - q: 0
+[INFO] id: 230 op  Const
+  - name: 3.split_y_path.8.0.bias
+  - inputs: 
+  - tensor: ( 16 )
+  - data: 0.0171564 -4.94907e-26 1.26884e-27 1.02247e-29  ...
+  - quantizer: 0
+[INFO] id: 231 op  BiasAdd
+  - name: /3/split_y_path.8/split_y_path.8.0/Conv_output_0_NOT_IN_GRAPH
+  - inputs: 229 230 
+[INFO] id: 232 op  Const
+  - name: 3.split_y_path.8.1.weight
+  - inputs: 
+  - tensor: ( 1 3 1 16 )
+  - data: 0.205207 -1.2562e-25 7.33296e-28 -4.91244e-23  ...
+  - quantizer: 0
+[INFO] id: 233 op  Conv2D
+  - name: /3/split_y_path.8/split_y_path.8.1/Conv_output_0
+  - inputs: 231 232 
+  - strides: ( 1 1 1 1 )
+  - pads: ( 0 1 0 1 )
+  - groups: 16
+  - q: 0
+[INFO] id: 234 op  Const
+  - name: 3.split_y_path.8.1.bias
+  - inputs: 
+  - tensor: ( 16 )
+  - data: -0.0879426 -6.5877e-32 6.01441e-10 -0.0876101  ...
+  - quantizer: 0
+[INFO] id: 235 op  BiasAdd
+  - name: /3/split_y_path.8/split_y_path.8.1/Conv_output_0_NOT_IN_GRAPH
+  - inputs: 233 234 
+[INFO] id: 236 op  Const
+  - name: 3.split_y_path.8.2.weight
+  - inputs: 
+  - tensor: ( 1 1 16 16 )
+  - data: -0.0277589 -0.0175496 -0.000325282 0.0144465  ...
+  - quantizer: 0
+[INFO] id: 237 op  Conv2D
+  - name: /3/split_y_path.8/split_y_path.8.2/Conv_output_0
+  - inputs: 235 236 
+  - strides: ( 1 1 1 1 )
+  - pads: ( 0 0 0 0 )
+  - groups: 1
+  - q: 0
+[INFO] id: 238 op  Const
+  - name: 3.split_y_path.8.2.bias
+  - inputs: 
+  - tensor: ( 16 )
+  - data: 0.00587183 -0.021605 0.0320978 0.0322547  ...
+  - quantizer: 0
+[INFO] id: 239 op  BiasAdd
+  - name: /3/split_y_path.8/split_y_path.8.2/Conv_output_0_NOT_IN_GRAPH
+  - inputs: 237 238 
+[INFO] id: 240 op  Const
+  - name: onnx::PRelu_350
+  - inputs: 
+  - tensor: ( 1 1 1 )
+  - data: -0.280192  ...
+  - quantizer: 0
+[INFO] id: 241 op  PReLU
+  - name: /3/split_y_path.8/split_y_path.8.3/PRelu_output_0
+  - inputs: 239 240 
+[INFO] id: 242 op  Const
+  - name: 3.split_y_path.9.0.weight
+  - inputs: 
+  - tensor: ( 3 3 16 4 )
+  - data: -0.00149438 -0.00485179 -0.00276863 0.00908858  ...
+  - quantizer: 0
+[INFO] id: 243 op  Conv2D
+  - name: /3/split_y_path.9/split_y_path.9.0/Conv_output_0
+  - inputs: 241 242 
+  - strides: ( 1 1 1 1 )
+  - pads: ( 1 1 1 1 )
+  - groups: 1
+  - q: 0
+[INFO] id: 244 op  Const
+  - name: 3.split_y_path.9.0.bias
+  - inputs: 
+  - tensor: ( 4 )
+  - data: 0.00450544 -0.0103006 0.00963431 0.00502185  ...
+  - quantizer: 0
+[INFO] id: 245 op  BiasAdd
+  - name: /3/split_y_path.9/split_y_path.9.0/Conv_output_0_NOT_IN_GRAPH
+  - inputs: 243 244 
+[INFO] id: 246 op  Const
+  - name: 3.split_uv_path.0.0.0.weight
+  - inputs: 
+  - tensor: ( 1 1 16 16 )
+  - data: -4.90504e-37 -4.905e-37 -4.90495e-37 -4.90464e-37  ...
+  - quantizer: 0
+[INFO] id: 247 op  Conv2D
+  - name: /3/split_uv_path.0/split_uv_path.0.0/split_uv_path.0.0.0/Conv_output_0
+  - inputs: 43 246 
+  - strides: ( 1 1 1 1 )
+  - pads: ( 0 0 0 0 )
+  - groups: 1
+  - q: 0
+[INFO] id: 248 op  Const
+  - name: 3.split_uv_path.0.0.0.bias
+  - inputs: 
+  - tensor: ( 16 )
+  - data: -4.90455e-37 -4.905e-37 4.90468e-37 4.905e-37  ...
+  - quantizer: 0
+[INFO] id: 249 op  BiasAdd
+  - name: /3/split_uv_path.0/split_uv_path.0.0/split_uv_path.0.0.0/Conv_output_0_NOT_IN_GRAPH
+  - inputs: 247 248 
+[INFO] id: 250 op  Const
+  - name: onnx::PRelu_351
+  - inputs: 
+  - tensor: ( 1 1 1 )
+  - data: -4.90459e-37  ...
+  - quantizer: 0
+[INFO] id: 251 op  PReLU
+  - name: /3/split_uv_path.0/split_uv_path.0.0/split_uv_path.0.0.1/PRelu_output_0
+  - inputs: 249 250 
+[INFO] id: 252 op  Const
+  - name: 3.split_uv_path.0.1.0.weight
+  - inputs: 
+  - tensor: ( 1 1 16 16 )
+  - data: -4.90466e-37 -4.90472e-37 4.90504e-37 -4.90469e-37  ...
+  - quantizer: 0
+[INFO] id: 253 op  Conv2D
+  - name: /3/split_uv_path.0/split_uv_path.0.1/split_uv_path.0.1.0/Conv_output_0
+  - inputs: 251 252 
+  - strides: ( 1 1 1 1 )
+  - pads: ( 0 0 0 0 )
+  - groups: 1
+  - q: 0
+[INFO] id: 254 op  Const
+  - name: 3.split_uv_path.0.1.0.bias
+  - inputs: 
+  - tensor: ( 16 )
+  - data: 4.90469e-37 -4.90474e-37 4.90458e-37 -4.90468e-37  ...
+  - quantizer: 0
+[INFO] id: 255 op  BiasAdd
+  - name: /3/split_uv_path.0/split_uv_path.0.1/split_uv_path.0.1.0/Conv_output_0_NOT_IN_GRAPH
+  - inputs: 253 254 
+[INFO] id: 256 op  Const
+  - name: 3.split_uv_path.0.2.0.weight
+  - inputs: 
+  - tensor: ( 3 1 1 16 )
+  - data: -4.9049e-37 4.90507e-37 4.90498e-37 4.90462e-37  ...
+  - quantizer: 0
+[INFO] id: 257 op  Conv2D
+  - name: /3/split_uv_path.0/split_uv_path.0.2/split_uv_path.0.2.0/Conv_output_0
+  - inputs: 255 256 
+  - strides: ( 1 1 1 1 )
+  - pads: ( 1 0 1 0 )
+  - groups: 16
+  - q: 0
+[INFO] id: 258 op  Const
+  - name: 3.split_uv_path.0.2.0.bias
+  - inputs: 
+  - tensor: ( 16 )
+  - data: 4.90472e-37 -4.90472e-37 -4.90504e-37 4.90459e-37  ...
+  - quantizer: 0
+[INFO] id: 259 op  BiasAdd
+  - name: /3/split_uv_path.0/split_uv_path.0.2/split_uv_path.0.2.0/Conv_output_0_NOT_IN_GRAPH
+  - inputs: 257 258 
+[INFO] id: 260 op  Const
+  - name: 3.split_uv_path.0.2.1.weight
+  - inputs: 
+  - tensor: ( 1 3 1 16 )
+  - data: 4.90456e-37 -4.90504e-37 4.905e-37 -4.90465e-37  ...
+  - quantizer: 0
+[INFO] id: 261 op  Conv2D
+  - name: /3/split_uv_path.0/split_uv_path.0.2/split_uv_path.0.2.1/Conv_output_0
+  - inputs: 259 260 
+  - strides: ( 1 1 1 1 )
+  - pads: ( 0 1 0 1 )
+  - groups: 16
+  - q: 0
+[INFO] id: 262 op  Const
+  - name: 3.split_uv_path.0.2.1.bias
+  - inputs: 
+  - tensor: ( 16 )
+  - data: 2.55174e-34 2.55224e-34 -2.54688e-34 2.55333e-34  ...
+  - quantizer: 0
+[INFO] id: 263 op  BiasAdd
+  - name: /3/split_uv_path.0/split_uv_path.0.2/split_uv_path.0.2.1/Conv_output_0_NOT_IN_GRAPH
+  - inputs: 261 262 
+[INFO] id: 264 op  Const
+  - name: 3.split_uv_path.0.2.2.weight
+  - inputs: 
+  - tensor: ( 1 1 16 16 )
+  - data: -4.90488e-37 -4.90466e-37 -4.90473e-37 -2.51657e-35  ...
+  - quantizer: 0
+[INFO] id: 265 op  Conv2D
+  - name: /3/split_uv_path.0/split_uv_path.0.2/split_uv_path.0.2.2/Conv_output_0
+  - inputs: 263 264 
+  - strides: ( 1 1 1 1 )
+  - pads: ( 0 0 0 0 )
+  - groups: 1
+  - q: 0
+[INFO] id: 266 op  Const
+  - name: 3.split_uv_path.0.2.2.bias
+  - inputs: 
+  - tensor: ( 16 )
+  - data: -1.03433e-33 1.74961e-36 -4.90488e-37 -0.0113544  ...
+  - quantizer: 0
+[INFO] id: 267 op  BiasAdd
+  - name: /3/split_uv_path.0/split_uv_path.0.2/split_uv_path.0.2.2/Conv_output_0_NOT_IN_GRAPH
+  - inputs: 265 266 
+[INFO] id: 268 op  Add
+  - name: /3/split_uv_path.0/Add_output_0
+  - inputs: 43 267 
+[INFO] id: 269 op  Const
+  - name: 3.split_uv_path.1.0.0.weight
+  - inputs: 
+  - tensor: ( 1 1 16 16 )
+  - data: 4.905e-37 4.90472e-37 -4.90499e-37 -4.90472e-37  ...
+  - quantizer: 0
+[INFO] id: 270 op  Conv2D
+  - name: /3/split_uv_path.1/split_uv_path.1.0/split_uv_path.1.0.0/Conv_output_0
+  - inputs: 268 269 
+  - strides: ( 1 1 1 1 )
+  - pads: ( 0 0 0 0 )
+  - groups: 1
+  - q: 0
+[INFO] id: 271 op  Const
+  - name: 3.split_uv_path.1.0.0.bias
+  - inputs: 
+  - tensor: ( 16 )
+  - data: 4.90466e-37 4.90455e-37 -4.90496e-37 -4.90466e-37  ...
+  - quantizer: 0
+[INFO] id: 272 op  BiasAdd
+  - name: /3/split_uv_path.1/split_uv_path.1.0/split_uv_path.1.0.0/Conv_output_0_NOT_IN_GRAPH
+  - inputs: 270 271 
+[INFO] id: 273 op  Const
+  - name: onnx::PRelu_352
+  - inputs: 
+  - tensor: ( 1 1 1 )
+  - data: -4.90472e-37  ...
+  - quantizer: 0
+[INFO] id: 274 op  PReLU
+  - name: /3/split_uv_path.1/split_uv_path.1.0/split_uv_path.1.0.1/PRelu_output_0
+  - inputs: 272 273 
+[INFO] id: 275 op  Const
+  - name: 3.split_uv_path.1.1.0.weight
+  - inputs: 
+  - tensor: ( 1 1 16 16 )
+  - data: 4.90494e-37 4.90462e-37 4.90475e-37 -4.90507e-37  ...
+  - quantizer: 0
+[INFO] id: 276 op  Conv2D
+  - name: /3/split_uv_path.1/split_uv_path.1.1/split_uv_path.1.1.0/Conv_output_0
+  - inputs: 274 275 
+  - strides: ( 1 1 1 1 )
+  - pads: ( 0 0 0 0 )
+  - groups: 1
+  - q: 0
+[INFO] id: 277 op  Const
+  - name: 3.split_uv_path.1.1.0.bias
+  - inputs: 
+  - tensor: ( 16 )
+  - data: -4.90488e-37 -4.90499e-37 -4.90469e-37 -4.90482e-37  ...
+  - quantizer: 0
+[INFO] id: 278 op  BiasAdd
+  - name: /3/split_uv_path.1/split_uv_path.1.1/split_uv_path.1.1.0/Conv_output_0_NOT_IN_GRAPH
+  - inputs: 276 277 
+[INFO] id: 279 op  Const
+  - name: 3.split_uv_path.1.2.0.weight
+  - inputs: 
+  - tensor: ( 3 1 1 16 )
+  - data: -4.90458e-37 -4.90466e-37 4.90464e-37 4.90476e-37  ...
+  - quantizer: 0
+[INFO] id: 280 op  Conv2D
+  - name: /3/split_uv_path.1/split_uv_path.1.2/split_uv_path.1.2.0/Conv_output_0
+  - inputs: 278 279 
+  - strides: ( 1 1 1 1 )
+  - pads: ( 1 0 1 0 )
+  - groups: 16
+  - q: 0
+[INFO] id: 281 op  Const
+  - name: 3.split_uv_path.1.2.0.bias
+  - inputs: 
+  - tensor: ( 16 )
+  - data: 4.90457e-37 -4.90466e-37 4.90457e-37 -4.90477e-37  ...
+  - quantizer: 0
+[INFO] id: 282 op  BiasAdd
+  - name: /3/split_uv_path.1/split_uv_path.1.2/split_uv_path.1.2.0/Conv_output_0_NOT_IN_GRAPH
+  - inputs: 280 281 
+[INFO] id: 283 op  Const
+  - name: 3.split_uv_path.1.2.1.weight
+  - inputs: 
+  - tensor: ( 1 3 1 16 )
+  - data: -4.90494e-37 4.90455e-37 -4.90475e-37 4.90479e-37  ...
+  - quantizer: 0
+[INFO] id: 284 op  Conv2D
+  - name: /3/split_uv_path.1/split_uv_path.1.2/split_uv_path.1.2.1/Conv_output_0
+  - inputs: 282 283 
+  - strides: ( 1 1 1 1 )
+  - pads: ( 0 1 0 1 )
+  - groups: 16
+  - q: 0
+[INFO] id: 285 op  Const
+  - name: 3.split_uv_path.1.2.1.bias
+  - inputs: 
+  - tensor: ( 16 )
+  - data: -1.72531e-34 -1.72714e-34 1.72811e-34 -1.72969e-34  ...
+  - quantizer: 0
+[INFO] id: 286 op  BiasAdd
+  - name: /3/split_uv_path.1/split_uv_path.1.2/split_uv_path.1.2.1/Conv_output_0_NOT_IN_GRAPH
+  - inputs: 284 285 
+[INFO] id: 287 op  Const
+  - name: 3.split_uv_path.1.2.2.weight
+  - inputs: 
+  - tensor: ( 1 1 16 16 )
+  - data: 4.90477e-37 -4.905e-37 4.90457e-37 9.1867e-36  ...
+  - quantizer: 0
+[INFO] id: 288 op  Conv2D
+  - name: /3/split_uv_path.1/split_uv_path.1.2/split_uv_path.1.2.2/Conv_output_0
+  - inputs: 286 287 
+  - strides: ( 1 1 1 1 )
+  - pads: ( 0 0 0 0 )
+  - groups: 1
+  - q: 0
+[INFO] id: 289 op  Const
+  - name: 3.split_uv_path.1.2.2.bias
+  - inputs: 
+  - tensor: ( 16 )
+  - data: 1.06472e-33 -1.13983e-37 -4.90479e-37 -0.0135938  ...
+  - quantizer: 0
+[INFO] id: 290 op  BiasAdd
+  - name: /3/split_uv_path.1/split_uv_path.1.2/split_uv_path.1.2.2/Conv_output_0_NOT_IN_GRAPH
+  - inputs: 288 289 
+[INFO] id: 291 op  Add
+  - name: /3/split_uv_path.1/Add_output_0
+  - inputs: 268 290 
+[INFO] id: 292 op  Const
+  - name: 3.split_uv_path.2.0.0.weight
+  - inputs: 
+  - tensor: ( 1 1 16 16 )
+  - data: -4.90472e-37 4.90466e-37 4.90464e-37 -4.90457e-37  ...
+  - quantizer: 0
+[INFO] id: 293 op  Conv2D
+  - name: /3/split_uv_path.2/split_uv_path.2.0/split_uv_path.2.0.0/Conv_output_0
+  - inputs: 291 292 
+  - strides: ( 1 1 1 1 )
+  - pads: ( 0 0 0 0 )
+  - groups: 1
+  - q: 0
+[INFO] id: 294 op  Const
+  - name: 3.split_uv_path.2.0.0.bias
+  - inputs: 
+  - tensor: ( 16 )
+  - data: 4.90455e-37 4.90471e-37 4.90465e-37 4.90487e-37  ...
+  - quantizer: 0
+[INFO] id: 295 op  BiasAdd
+  - name: /3/split_uv_path.2/split_uv_path.2.0/split_uv_path.2.0.0/Conv_output_0_NOT_IN_GRAPH
+  - inputs: 293 294 
+[INFO] id: 296 op  Const
+  - name: onnx::PRelu_353
+  - inputs: 
+  - tensor: ( 1 1 1 )
+  - data: -4.905e-37  ...
+  - quantizer: 0
+[INFO] id: 297 op  PReLU
+  - name: /3/split_uv_path.2/split_uv_path.2.0/split_uv_path.2.0.1/PRelu_output_0
+  - inputs: 295 296 
+[INFO] id: 298 op  Const
+  - name: 3.split_uv_path.2.1.0.weight
+  - inputs: 
+  - tensor: ( 1 1 16 16 )
+  - data: -4.90477e-37 4.90459e-37 4.90476e-37 -4.9049e-37  ...
+  - quantizer: 0
+[INFO] id: 299 op  Conv2D
+  - name: /3/split_uv_path.2/split_uv_path.2.1/split_uv_path.2.1.0/Conv_output_0
+  - inputs: 297 298 
+  - strides: ( 1 1 1 1 )
+  - pads: ( 0 0 0 0 )
+  - groups: 1
+  - q: 0
+[INFO] id: 300 op  Const
+  - name: 3.split_uv_path.2.1.0.bias
+  - inputs: 
+  - tensor: ( 16 )
+  - data: -4.90479e-37 4.90462e-37 4.90455e-37 4.90455e-37  ...
+  - quantizer: 0
+[INFO] id: 301 op  BiasAdd
+  - name: /3/split_uv_path.2/split_uv_path.2.1/split_uv_path.2.1.0/Conv_output_0_NOT_IN_GRAPH
+  - inputs: 299 300 
+[INFO] id: 302 op  Const
+  - name: 3.split_uv_path.2.2.0.weight
+  - inputs: 
+  - tensor: ( 3 1 1 16 )
+  - data: -4.9049e-37 4.90504e-37 -4.90462e-37 -4.9049e-37  ...
+  - quantizer: 0
+[INFO] id: 303 op  Conv2D
+  - name: /3/split_uv_path.2/split_uv_path.2.2/split_uv_path.2.2.0/Conv_output_0
+  - inputs: 301 302 
+  - strides: ( 1 1 1 1 )
+  - pads: ( 1 0 1 0 )
+  - groups: 16
+  - q: 0
+[INFO] id: 304 op  Const
+  - name: 3.split_uv_path.2.2.0.bias
+  - inputs: 
+  - tensor: ( 16 )
+  - data: -4.90469e-37 4.90462e-37 -4.905e-37 4.90488e-37  ...
+  - quantizer: 0
+[INFO] id: 305 op  BiasAdd
+  - name: /3/split_uv_path.2/split_uv_path.2.2/split_uv_path.2.2.0/Conv_output_0_NOT_IN_GRAPH
+  - inputs: 303 304 
+[INFO] id: 306 op  Const
+  - name: 3.split_uv_path.2.2.1.weight
+  - inputs: 
+  - tensor: ( 1 3 1 16 )
+  - data: -4.90466e-37 -4.9049e-37 -4.90458e-37 4.90472e-37  ...
+  - quantizer: 0
+[INFO] id: 307 op  Conv2D
+  - name: /3/split_uv_path.2/split_uv_path.2.2/split_uv_path.2.2.1/Conv_output_0
+  - inputs: 305 306 
+  - strides: ( 1 1 1 1 )
+  - pads: ( 0 1 0 1 )
+  - groups: 16
+  - q: 0
+[INFO] id: 308 op  Const
+  - name: 3.split_uv_path.2.2.1.bias
+  - inputs: 
+  - tensor: ( 16 )
+  - data: 1.72845e-34 -1.71183e-34 -1.72359e-34 -1.72864e-34  ...
+  - quantizer: 0
+[INFO] id: 309 op  BiasAdd
+  - name: /3/split_uv_path.2/split_uv_path.2.2/split_uv_path.2.2.1/Conv_output_0_NOT_IN_GRAPH
+  - inputs: 307 308 
+[INFO] id: 310 op  Const
+  - name: 3.split_uv_path.2.2.2.weight
+  - inputs: 
+  - tensor: ( 1 1 16 16 )
+  - data: -4.90488e-37 -4.90466e-37 -4.90462e-37 -9.25037e-36  ...
+  - quantizer: 0
+[INFO] id: 311 op  Conv2D
+  - name: /3/split_uv_path.2/split_uv_path.2.2/split_uv_path.2.2.2/Conv_output_0
+  - inputs: 309 310 
+  - strides: ( 1 1 1 1 )
+  - pads: ( 0 0 0 0 )
+  - groups: 1
+  - q: 0
+[INFO] id: 312 op  Const
+  - name: 3.split_uv_path.2.2.2.bias
+  - inputs: 
+  - tensor: ( 16 )
+  - data: -5.22907e-35 7.88099e-37 4.90476e-37 -0.00310534  ...
+  - quantizer: 0
+[INFO] id: 313 op  BiasAdd
+  - name: /3/split_uv_path.2/split_uv_path.2.2/split_uv_path.2.2.2/Conv_output_0_NOT_IN_GRAPH
+  - inputs: 311 312 
+[INFO] id: 314 op  Add
+  - name: /3/split_uv_path.2/Add_output_0
+  - inputs: 291 313 
+[INFO] id: 315 op  Const
+  - name: 3.split_uv_path.3.0.0.weight
+  - inputs: 
+  - tensor: ( 1 1 16 16 )
+  - data: 4.90507e-37 -4.90475e-37 -4.90481e-37 4.90455e-37  ...
+  - quantizer: 0
+[INFO] id: 316 op  Conv2D
+  - name: /3/split_uv_path.3/split_uv_path.3.0/split_uv_path.3.0.0/Conv_output_0
+  - inputs: 314 315 
+  - strides: ( 1 1 1 1 )
+  - pads: ( 0 0 0 0 )
+  - groups: 1
+  - q: 0
+[INFO] id: 317 op  Const
+  - name: 3.split_uv_path.3.0.0.bias
+  - inputs: 
+  - tensor: ( 16 )
+  - data: -4.90459e-37 4.90466e-37 4.90457e-37 -4.90479e-37  ...
+  - quantizer: 0
+[INFO] id: 318 op  BiasAdd
+  - name: /3/split_uv_path.3/split_uv_path.3.0/split_uv_path.3.0.0/Conv_output_0_NOT_IN_GRAPH
+  - inputs: 316 317 
+[INFO] id: 319 op  Const
+  - name: onnx::PRelu_354
+  - inputs: 
+  - tensor: ( 1 1 1 )
+  - data: -4.90455e-37  ...
+  - quantizer: 0
+[INFO] id: 320 op  PReLU
+  - name: /3/split_uv_path.3/split_uv_path.3.0/split_uv_path.3.0.1/PRelu_output_0
+  - inputs: 318 319 
+[INFO] id: 321 op  Const
+  - name: 3.split_uv_path.3.1.0.weight
+  - inputs: 
+  - tensor: ( 1 1 16 16 )
+  - data: -4.90459e-37 4.90465e-37 4.90472e-37 -4.90468e-37  ...
+  - quantizer: 0
+[INFO] id: 322 op  Conv2D
+  - name: /3/split_uv_path.3/split_uv_path.3.1/split_uv_path.3.1.0/Conv_output_0
+  - inputs: 320 321 
+  - strides: ( 1 1 1 1 )
+  - pads: ( 0 0 0 0 )
+  - groups: 1
+  - q: 0
+[INFO] id: 323 op  Const
+  - name: 3.split_uv_path.3.1.0.bias
+  - inputs: 
+  - tensor: ( 16 )
+  - data: 4.90483e-37 4.90469e-37 -4.90458e-37 -4.90462e-37  ...
+  - quantizer: 0
+[INFO] id: 324 op  BiasAdd
+  - name: /3/split_uv_path.3/split_uv_path.3.1/split_uv_path.3.1.0/Conv_output_0_NOT_IN_GRAPH
+  - inputs: 322 323 
+[INFO] id: 325 op  Const
+  - name: 3.split_uv_path.3.2.0.weight
+  - inputs: 
+  - tensor: ( 3 1 1 16 )
+  - data: -4.905e-37 -4.90458e-37 4.90455e-37 4.90458e-37  ...
+  - quantizer: 0
+[INFO] id: 326 op  Conv2D
+  - name: /3/split_uv_path.3/split_uv_path.3.2/split_uv_path.3.2.0/Conv_output_0
+  - inputs: 324 325 
+  - strides: ( 1 1 1 1 )
+  - pads: ( 1 0 1 0 )
+  - groups: 16
+  - q: 0
+[INFO] id: 327 op  Const
+  - name: 3.split_uv_path.3.2.0.bias
+  - inputs: 
+  - tensor: ( 16 )
+  - data: 4.90459e-37 4.90461e-37 4.90463e-37 -4.90503e-37  ...
+  - quantizer: 0
+[INFO] id: 328 op  BiasAdd
+  - name: /3/split_uv_path.3/split_uv_path.3.2/split_uv_path.3.2.0/Conv_output_0_NOT_IN_GRAPH
+  - inputs: 326 327 
+[INFO] id: 329 op  Const
+  - name: 3.split_uv_path.3.2.1.weight
+  - inputs: 
+  - tensor: ( 1 3 1 16 )
+  - data: -4.90464e-37 4.90473e-37 -4.90462e-37 4.90466e-37  ...
+  - quantizer: 0
+[INFO] id: 330 op  Conv2D
+  - name: /3/split_uv_path.3/split_uv_path.3.2/split_uv_path.3.2.1/Conv_output_0
+  - inputs: 328 329 
+  - strides: ( 1 1 1 1 )
+  - pads: ( 0 1 0 1 )
+  - groups: 16
+  - q: 0
+[INFO] id: 331 op  Const
+  - name: 3.split_uv_path.3.2.1.bias
+  - inputs: 
+  - tensor: ( 16 )
+  - data: -1.72979e-34 -1.72925e-34 -1.72917e-34 -1.72788e-34  ...
+  - quantizer: 0
+[INFO] id: 332 op  BiasAdd
+  - name: /3/split_uv_path.3/split_uv_path.3.2/split_uv_path.3.2.1/Conv_output_0_NOT_IN_GRAPH
+  - inputs: 330 331 
+[INFO] id: 333 op  Const
+  - name: 3.split_uv_path.3.2.2.weight
+  - inputs: 
+  - tensor: ( 1 1 16 16 )
+  - data: -4.30794e-37 -4.90483e-37 -4.90469e-37 9.15337e-36  ...
+  - quantizer: 0
+[INFO] id: 334 op  Conv2D
+  - name: /3/split_uv_path.3/split_uv_path.3.2/split_uv_path.3.2.2/Conv_output_0
+  - inputs: 332 333 
+  - strides: ( 1 1 1 1 )
+  - pads: ( 0 0 0 0 )
+  - groups: 1
+  - q: 0
+[INFO] id: 335 op  Const
+  - name: 3.split_uv_path.3.2.2.bias
+  - inputs: 
+  - tensor: ( 16 )
+  - data: -8.45055e-34 1.08078e-36 -4.90488e-37 -0.0137454  ...
+  - quantizer: 0
+[INFO] id: 336 op  BiasAdd
+  - name: /3/split_uv_path.3/split_uv_path.3.2/split_uv_path.3.2.2/Conv_output_0_NOT_IN_GRAPH
+  - inputs: 334 335 
+[INFO] id: 337 op  Add
+  - name: /3/split_uv_path.3/Add_output_0
+  - inputs: 314 336 
+[INFO] id: 338 op  Const
+  - name: 3.split_uv_path.4.0.weight
+  - inputs: 
+  - tensor: ( 3 1 1 16 )
+  - data: -6.52136e-33 2.89846e-35 -4.90496e-37 0.599255  ...
+  - quantizer: 0
+[INFO] id: 339 op  Conv2D
+  - name: /3/split_uv_path.4/split_uv_path.4.0/Conv_output_0
+  - inputs: 337 338 
+  - strides: ( 1 1 1 1 )
+  - pads: ( 1 0 1 0 )
+  - groups: 16
+  - q: 0
+[INFO] id: 340 op  Const
+  - name: 3.split_uv_path.4.0.bias
+  - inputs: 
+  - tensor: ( 16 )
+  - data: 1.61244e-32 3.10857e-33 -7.18179e-37 0.190695  ...
+  - quantizer: 0
+[INFO] id: 341 op  BiasAdd
+  - name: /3/split_uv_path.4/split_uv_path.4.0/Conv_output_0_NOT_IN_GRAPH
+  - inputs: 339 340 
+[INFO] id: 342 op  Const
+  - name: 3.split_uv_path.4.1.weight
+  - inputs: 
+  - tensor: ( 1 3 1 16 )
+  - data: -5.73711e-28 9.10659e-34 -3.50695e-37 0.273493  ...
+  - quantizer: 0
+[INFO] id: 343 op  Conv2D
+  - name: /3/split_uv_path.4/split_uv_path.4.1/Conv_output_0
+  - inputs: 341 342 
+  - strides: ( 1 1 1 1 )
+  - pads: ( 0 1 0 1 )
+  - groups: 16
+  - q: 0
+[INFO] id: 344 op  Const
+  - name: 3.split_uv_path.4.1.bias
+  - inputs: 
+  - tensor: ( 16 )
+  - data: -2.28296e-16 2.61217e-30 5.79364e-28 -0.0622543  ...
+  - quantizer: 0
+[INFO] id: 345 op  BiasAdd
+  - name: /3/split_uv_path.4/split_uv_path.4.1/Conv_output_0_NOT_IN_GRAPH
+  - inputs: 343 344 
+[INFO] id: 346 op  Const
+  - name: 3.split_uv_path.4.2.weight
+  - inputs: 
+  - tensor: ( 1 1 16 16 )
+  - data: -2.43662e-14 8.93362e-15 -1.44791e-14 -2.15125e-14  ...
+  - quantizer: 0
+[INFO] id: 347 op  Conv2D
+  - name: /3/split_uv_path.4/split_uv_path.4.2/Conv_output_0
+  - inputs: 345 346 
+  - strides: ( 1 1 1 1 )
+  - pads: ( 0 0 0 0 )
+  - groups: 1
+  - q: 0
+[INFO] id: 348 op  Const
+  - name: 3.split_uv_path.4.2.bias
+  - inputs: 
+  - tensor: ( 16 )
+  - data: -1.91734e-05 0.035064 0.0353023 0.0408523  ...
+  - quantizer: 0
+[INFO] id: 349 op  BiasAdd
+  - name: /3/split_uv_path.4/split_uv_path.4.2/Conv_output_0_NOT_IN_GRAPH
+  - inputs: 347 348 
+[INFO] id: 350 op  Const
+  - name: onnx::PRelu_355
+  - inputs: 
+  - tensor: ( 1 1 1 )
+  - data: -0.430481  ...
+  - quantizer: 0
+[INFO] id: 351 op  PReLU
+  - name: /3/split_uv_path.4/split_uv_path.4.3/PRelu_output_0
+  - inputs: 349 350 
+[INFO] id: 352 op  Const
+  - name: 3.split_uv_path.5.0.weight
+  - inputs: 
+  - tensor: ( 3 3 16 2 )
+  - data: 3.38512e-05 -1.30505e-05 0.0386033 -0.0226599  ...
+  - quantizer: 0
+[INFO] id: 353 op  Conv2D
+  - name: /3/split_uv_path.5/split_uv_path.5.0/Conv_output_0
+  - inputs: 351 352 
+  - strides: ( 1 1 1 1 )
+  - pads: ( 1 1 1 1 )
+  - groups: 1
+  - q: 0
+[INFO] id: 354 op  Const
+  - name: 3.split_uv_path.5.0.bias
+  - inputs: 
+  - tensor: ( 2 )
+  - data: 0.000340904 -0.000983984  ...
+  - quantizer: 0
+[INFO] id: 355 op  BiasAdd
+  - name: /3/split_uv_path.5/split_uv_path.5.0/Conv_output_0_NOT_IN_GRAPH
+  - inputs: 353 354 
+[INFO] id: 356 op  Const
+  - name: 331
+  - inputs: 
+  - tensor: ( 1 )
+  - data: 3  ...
+  - quantizer: 0
+[INFO] id: 357 op  Concat
+  - name: 331_NOT_IN_GRAPH
+  - inputs: 245 355 356 
+[INFO] == end model loading ==
+
+[INFO] Model initilization
+[INFO] == start model init ==
+[INFO] float mode
+[INFO] use SIMD code
+[INFO] use swapped tensor
+[INFO] insert copy id=-1 of id=42
+[INFO] replace id=42 by id=-1 in layer 66
+[INFO] insert copy id=-2 of id=43
+[INFO] replace id=43 by id=-2 in layer 268
+[INFO] insert copy id=-3 of id=66
+[INFO] replace id=66 by id=-3 in layer 89
+[INFO] insert copy id=-4 of id=89
+[INFO] replace id=89 by id=-4 in layer 112
+[INFO] insert copy id=-5 of id=112
+[INFO] replace id=112 by id=-5 in layer 135
+[INFO] insert copy id=-6 of id=135
+[INFO] replace id=135 by id=-6 in layer 158
+[INFO] insert copy id=-7 of id=158
+[INFO] replace id=158 by id=-7 in layer 181
+[INFO] insert copy id=-8 of id=181
+[INFO] replace id=181 by id=-8 in layer 204
+[INFO] insert copy id=-9 of id=204
+[INFO] replace id=204 by id=-9 in layer 227
+[INFO] insert copy id=-10 of id=268
+[INFO] replace id=268 by id=-10 in layer 291
+[INFO] insert copy id=-11 of id=291
+[INFO] replace id=291 by id=-11 in layer 314
+[INFO] insert copy id=-12 of id=314
+[INFO] replace id=314 by id=-12 in layer 337
+[INFO] inserted 12 copy layers
+[INFO] reshape 4 0.branches.0.0.weight ( 3 3 3 16 ) => ( 3 3 16 3 )
+[INFO] reshape 8 0.branches.1.0.weight ( 1 1 1 8 ) => ( 1 1 8 1 )
+[INFO] reshape 12 0.branches.2.0.weight ( 1 1 1 8 ) => ( 1 1 8 1 )
+[INFO] reshape 16 0.branches.3.0.weight ( 1 1 1 8 ) => ( 1 1 8 1 )
+[INFO] reshape 22 1.0.weight ( 1 1 40 16 ) => ( 1 1 16 40 )
+[INFO] reshape 28 2.0.weight ( 3 1 1 16 ) => ( 3 1 16 1 )
+[INFO] reshape 32 2.1.weight ( 1 3 1 32 ) => ( 1 3 32 1 )
+[INFO] reshape 36 2.2.weight ( 1 1 32 32 ) => ( 1 1 32 32 )
+[INFO] reshape 44 3.split_y_path.0.0.0.weight ( 1 1 16 32 ) => ( 1 1 32 16 )
+[INFO] reshape 50 3.split_y_path.0.1.0.weight ( 1 1 32 16 ) => ( 1 1 16 32 )
+[INFO] reshape 54 3.split_y_path.0.2.0.weight ( 3 1 1 16 ) => ( 3 1 16 1 )
+[INFO] reshape 58 3.split_y_path.0.2.1.weight ( 1 3 1 16 ) => ( 1 3 16 1 )
+[INFO] reshape 62 3.split_y_path.0.2.2.weight ( 1 1 16 16 ) => ( 1 1 16 16 )
+[INFO] reshape 67 3.split_y_path.1.0.0.weight ( 1 1 16 32 ) => ( 1 1 32 16 )
+[INFO] reshape 73 3.split_y_path.1.1.0.weight ( 1 1 32 16 ) => ( 1 1 16 32 )
+[INFO] reshape 77 3.split_y_path.1.2.0.weight ( 3 1 1 16 ) => ( 3 1 16 1 )
+[INFO] reshape 81 3.split_y_path.1.2.1.weight ( 1 3 1 16 ) => ( 1 3 16 1 )
+[INFO] reshape 85 3.split_y_path.1.2.2.weight ( 1 1 16 16 ) => ( 1 1 16 16 )
+[INFO] reshape 90 3.split_y_path.2.0.0.weight ( 1 1 16 32 ) => ( 1 1 32 16 )
+[INFO] reshape 96 3.split_y_path.2.1.0.weight ( 1 1 32 16 ) => ( 1 1 16 32 )
+[INFO] reshape 100 3.split_y_path.2.2.0.weight ( 3 1 1 16 ) => ( 3 1 16 1 )
+[INFO] reshape 104 3.split_y_path.2.2.1.weight ( 1 3 1 16 ) => ( 1 3 16 1 )
+[INFO] reshape 108 3.split_y_path.2.2.2.weight ( 1 1 16 16 ) => ( 1 1 16 16 )
+[INFO] reshape 113 3.split_y_path.3.0.0.weight ( 1 1 16 32 ) => ( 1 1 32 16 )
+[INFO] reshape 119 3.split_y_path.3.1.0.weight ( 1 1 32 16 ) => ( 1 1 16 32 )
+[INFO] reshape 123 3.split_y_path.3.2.0.weight ( 3 1 1 16 ) => ( 3 1 16 1 )
+[INFO] reshape 127 3.split_y_path.3.2.1.weight ( 1 3 1 16 ) => ( 1 3 16 1 )
+[INFO] reshape 131 3.split_y_path.3.2.2.weight ( 1 1 16 16 ) => ( 1 1 16 16 )
+[INFO] reshape 136 3.split_y_path.4.0.0.weight ( 1 1 16 32 ) => ( 1 1 32 16 )
+[INFO] reshape 142 3.split_y_path.4.1.0.weight ( 1 1 32 16 ) => ( 1 1 16 32 )
+[INFO] reshape 146 3.split_y_path.4.2.0.weight ( 3 1 1 16 ) => ( 3 1 16 1 )
+[INFO] reshape 150 3.split_y_path.4.2.1.weight ( 1 3 1 16 ) => ( 1 3 16 1 )
+[INFO] reshape 154 3.split_y_path.4.2.2.weight ( 1 1 16 16 ) => ( 1 1 16 16 )
+[INFO] reshape 159 3.split_y_path.5.0.0.weight ( 1 1 16 32 ) => ( 1 1 32 16 )
+[INFO] reshape 165 3.split_y_path.5.1.0.weight ( 1 1 32 16 ) => ( 1 1 16 32 )
+[INFO] reshape 169 3.split_y_path.5.2.0.weight ( 3 1 1 16 ) => ( 3 1 16 1 )
+[INFO] reshape 173 3.split_y_path.5.2.1.weight ( 1 3 1 16 ) => ( 1 3 16 1 )
+[INFO] reshape 177 3.split_y_path.5.2.2.weight ( 1 1 16 16 ) => ( 1 1 16 16 )
+[INFO] reshape 182 3.split_y_path.6.0.0.weight ( 1 1 16 32 ) => ( 1 1 32 16 )
+[INFO] reshape 188 3.split_y_path.6.1.0.weight ( 1 1 32 16 ) => ( 1 1 16 32 )
+[INFO] reshape 192 3.split_y_path.6.2.0.weight ( 3 1 1 16 ) => ( 3 1 16 1 )
+[INFO] reshape 196 3.split_y_path.6.2.1.weight ( 1 3 1 16 ) => ( 1 3 16 1 )
+[INFO] reshape 200 3.split_y_path.6.2.2.weight ( 1 1 16 16 ) => ( 1 1 16 16 )
+[INFO] reshape 205 3.split_y_path.7.0.0.weight ( 1 1 16 32 ) => ( 1 1 32 16 )
+[INFO] reshape 211 3.split_y_path.7.1.0.weight ( 1 1 32 16 ) => ( 1 1 16 32 )
+[INFO] reshape 215 3.split_y_path.7.2.0.weight ( 3 1 1 16 ) => ( 3 1 16 1 )
+[INFO] reshape 219 3.split_y_path.7.2.1.weight ( 1 3 1 16 ) => ( 1 3 16 1 )
+[INFO] reshape 223 3.split_y_path.7.2.2.weight ( 1 1 16 16 ) => ( 1 1 16 16 )
+[INFO] reshape 228 3.split_y_path.8.0.weight ( 3 1 1 16 ) => ( 3 1 16 1 )
+[INFO] reshape 232 3.split_y_path.8.1.weight ( 1 3 1 16 ) => ( 1 3 16 1 )
+[INFO] reshape 236 3.split_y_path.8.2.weight ( 1 1 16 16 ) => ( 1 1 16 16 )
+[INFO] reshape 242 3.split_y_path.9.0.weight ( 3 3 16 4 ) => ( 3 3 4 16 )
+[INFO] reshape 246 3.split_uv_path.0.0.0.weight ( 1 1 16 16 ) => ( 1 1 16 16 )
+[INFO] reshape 252 3.split_uv_path.0.1.0.weight ( 1 1 16 16 ) => ( 1 1 16 16 )
+[INFO] reshape 256 3.split_uv_path.0.2.0.weight ( 3 1 1 16 ) => ( 3 1 16 1 )
+[INFO] reshape 260 3.split_uv_path.0.2.1.weight ( 1 3 1 16 ) => ( 1 3 16 1 )
+[INFO] reshape 264 3.split_uv_path.0.2.2.weight ( 1 1 16 16 ) => ( 1 1 16 16 )
+[INFO] reshape 269 3.split_uv_path.1.0.0.weight ( 1 1 16 16 ) => ( 1 1 16 16 )
+[INFO] reshape 275 3.split_uv_path.1.1.0.weight ( 1 1 16 16 ) => ( 1 1 16 16 )
+[INFO] reshape 279 3.split_uv_path.1.2.0.weight ( 3 1 1 16 ) => ( 3 1 16 1 )
+[INFO] reshape 283 3.split_uv_path.1.2.1.weight ( 1 3 1 16 ) => ( 1 3 16 1 )
+[INFO] reshape 287 3.split_uv_path.1.2.2.weight ( 1 1 16 16 ) => ( 1 1 16 16 )
+[INFO] reshape 292 3.split_uv_path.2.0.0.weight ( 1 1 16 16 ) => ( 1 1 16 16 )
+[INFO] reshape 298 3.split_uv_path.2.1.0.weight ( 1 1 16 16 ) => ( 1 1 16 16 )
+[INFO] reshape 302 3.split_uv_path.2.2.0.weight ( 3 1 1 16 ) => ( 3 1 16 1 )
+[INFO] reshape 306 3.split_uv_path.2.2.1.weight ( 1 3 1 16 ) => ( 1 3 16 1 )
+[INFO] reshape 310 3.split_uv_path.2.2.2.weight ( 1 1 16 16 ) => ( 1 1 16 16 )
+[INFO] reshape 315 3.split_uv_path.3.0.0.weight ( 1 1 16 16 ) => ( 1 1 16 16 )
+[INFO] reshape 321 3.split_uv_path.3.1.0.weight ( 1 1 16 16 ) => ( 1 1 16 16 )
+[INFO] reshape 325 3.split_uv_path.3.2.0.weight ( 3 1 1 16 ) => ( 3 1 16 1 )
+[INFO] reshape 329 3.split_uv_path.3.2.1.weight ( 1 3 1 16 ) => ( 1 3 16 1 )
+[INFO] reshape 333 3.split_uv_path.3.2.2.weight ( 1 1 16 16 ) => ( 1 1 16 16 )
+[INFO] reshape 338 3.split_uv_path.4.0.weight ( 3 1 1 16 ) => ( 3 1 16 1 )
+[INFO] reshape 342 3.split_uv_path.4.1.weight ( 1 3 1 16 ) => ( 1 3 16 1 )
+[INFO] reshape 346 3.split_uv_path.4.2.weight ( 1 1 16 16 ) => ( 1 1 16 16 )
+[INFO] reshape 352 3.split_uv_path.5.0.weight ( 3 3 16 2 ) => ( 3 3 2 16 )
+[INFO] init layer 0 Placeholder input.1 out=( 1 144 144 3 )
+[INFO] init layer 1 Placeholder input.3 out=( 1 144 144 1 )
+[INFO] init layer 2 Placeholder input.5 out=( 1 144 144 1 )
+[INFO] init layer 3 Placeholder input.7 out=( 1 144 144 1 )
+[INFO] init layer 4 Const 0.branches.0.0.weight in=[] out=( 3 3 16 3 )
+  - input conv2d: ( 1 144 144 3 ) ( 3 3 16 3 )
+  - output Conv2D: ( 1 72 72 16 )
+[INFO] init layer 5 Conv2D /0/branches.0/branches.0.0/Conv_output_0 in=[0 4 ] out=( 1 72 72 16 )
+[INFO] init layer 6 Const 0.branches.0.0.bias in=[] out=( 16 )
+[INFO] init layer 7 BiasAdd /0/branches.0/branches.0.0/Conv_output_0_NOT_IN_GRAPH in=[5 6 ] out=( 1 72 72 16 )
+[INFO] init layer 8 Const 0.branches.1.0.weight in=[] out=( 1 1 8 1 )
+  - input conv2d: ( 1 144 144 1 ) ( 1 1 8 1 )
+  - output Conv2D: ( 1 72 72 8 )
+[INFO] init layer 9 Conv2D /0/branches.1/branches.1.0/Conv_output_0 in=[1 8 ] out=( 1 72 72 8 )
+[INFO] init layer 10 Const 0.branches.1.0.bias in=[] out=( 8 )
+[INFO] init layer 11 BiasAdd /0/branches.1/branches.1.0/Conv_output_0_NOT_IN_GRAPH in=[9 10 ] out=( 1 72 72 8 )
+[INFO] init layer 12 Const 0.branches.2.0.weight in=[] out=( 1 1 8 1 )
+  - input conv2d: ( 1 144 144 1 ) ( 1 1 8 1 )
+  - output Conv2D: ( 1 72 72 8 )
+[INFO] init layer 13 Conv2D /0/branches.2/branches.2.0/Conv_output_0 in=[2 12 ] out=( 1 72 72 8 )
+[INFO] init layer 14 Const 0.branches.2.0.bias in=[] out=( 8 )
+[INFO] init layer 15 BiasAdd /0/branches.2/branches.2.0/Conv_output_0_NOT_IN_GRAPH in=[13 14 ] out=( 1 72 72 8 )
+[INFO] init layer 16 Const 0.branches.3.0.weight in=[] out=( 1 1 8 1 )
+  - input conv2d: ( 1 144 144 1 ) ( 1 1 8 1 )
+  - output Conv2D: ( 1 72 72 8 )
+[INFO] init layer 17 Conv2D /0/branches.3/branches.3.0/Conv_output_0 in=[3 16 ] out=( 1 72 72 8 )
+[INFO] init layer 18 Const 0.branches.3.0.bias in=[] out=( 8 )
+[INFO] init layer 19 BiasAdd /0/branches.3/branches.3.0/Conv_output_0_NOT_IN_GRAPH in=[17 18 ] out=( 1 72 72 8 )
+[INFO] init layer 20 Const /0/Concat_output_0 in=[] out=( 1 )
+[INFO] init layer 21 Concat /0/Concat_output_0_NOT_IN_GRAPH in=[7 11 15 19 20 ] out=( 1 72 72 40 )
+[INFO] init layer 22 Const 1.0.weight in=[] out=( 1 1 16 40 )
+  - input conv2d: ( 1 72 72 40 ) ( 1 1 16 40 )
+  - output Conv2D: ( 1 72 72 16 )
+[INFO] init layer 23 Conv2D /1/1.0/Conv_output_0 in=[21 22 ] out=( 1 72 72 16 )
+[INFO] init layer 24 Const 1.0.bias in=[] out=( 16 )
+[INFO] init layer 25 BiasAdd /1/1.0/Conv_output_0_NOT_IN_GRAPH in=[23 24 ] out=( 1 72 72 16 )
+[INFO] init layer 26 Const onnx::PRelu_332 in=[] out=( 1 1 1 )
+[INFO] init layer 27 PReLU /1/1.1/PRelu_output_0 in=[25 26 ] out=( 1 72 72 16 )
+[INFO] init layer 28 Const 2.0.weight in=[] out=( 3 1 16 1 )
+  - input conv2d: ( 1 72 72 16 ) ( 3 1 16 1 )
+[WARNING] generic support for groups !=1 not always optimized
+  - output Conv2D: ( 1 72 72 16 )
+[INFO] init layer 29 Conv2D /2/2.0/Conv_output_0 in=[27 28 ] out=( 1 72 72 16 )
+[INFO] init layer 30 Const 2.0.bias in=[] out=( 16 )
+[INFO] init layer 31 BiasAdd /2/2.0/Conv_output_0_NOT_IN_GRAPH in=[29 30 ] out=( 1 72 72 16 )
+[INFO] init layer 32 Const 2.1.weight in=[] out=( 1 3 32 1 )
+  - input conv2d: ( 1 72 72 16 ) ( 1 3 32 1 )
+  - output Conv2D: ( 1 72 72 32 )
+[INFO] init layer 33 Conv2D /2/2.1/Conv_output_0 in=[31 32 ] out=( 1 72 72 32 )
+[INFO] init layer 34 Const 2.1.bias in=[] out=( 32 )
+[INFO] init layer 35 BiasAdd /2/2.1/Conv_output_0_NOT_IN_GRAPH in=[33 34 ] out=( 1 72 72 32 )
+[INFO] init layer 36 Const 2.2.weight in=[] out=( 1 1 32 32 )
+  - input conv2d: ( 1 72 72 32 ) ( 1 1 32 32 )
+  - output Conv2D: ( 1 72 72 32 )
+[INFO] init layer 37 Conv2D /2/2.2/Conv_output_0 in=[35 36 ] out=( 1 72 72 32 )
+[INFO] init layer 38 Const 2.2.bias in=[] out=( 32 )
+[INFO] init layer 39 BiasAdd /2/2.2/Conv_output_0_NOT_IN_GRAPH in=[37 38 ] out=( 1 72 72 32 )
+[INFO] init layer 40 Const onnx::PRelu_333 in=[] out=( 1 1 1 )
+[INFO] init layer 41 PReLU /2/2.3/PRelu_output_0 in=[39 40 ] out=( 1 72 72 32 )
+ - input Slice ( 1 72 72 32 )
+  - output Slice: ( 1 72 72 16 )
+[INFO] init layer 42 Slice /3/Slice_output_0 in=[41 ] out=( 1 72 72 16 )
+[INFO] init layer -1 Copy copy in=[42 ] out=( 1 72 72 16 )
+ - input Slice ( 1 72 72 32 )
+  - output Slice: ( 1 72 72 16 )
+[INFO] init layer 43 Slice /3/Slice_1_output_0 in=[41 ] out=( 1 72 72 16 )
+[INFO] init layer -2 Copy copy in=[43 ] out=( 1 72 72 16 )
+[INFO] init layer 44 Const 3.split_y_path.0.0.0.weight in=[] out=( 1 1 32 16 )
+  - input conv2d: ( 1 72 72 16 ) ( 1 1 32 16 )
+  - output Conv2D: ( 1 72 72 32 )
+[INFO] init layer 45 Conv2D /3/split_y_path.0/split_y_path.0.0/split_y_path.0.0.0/Conv_output_0 in=[42 44 ] out=( 1 72 72 32 )
+[INFO] init layer 46 Const 3.split_y_path.0.0.0.bias in=[] out=( 32 )
+[INFO] init layer 47 BiasAdd /3/split_y_path.0/split_y_path.0.0/split_y_path.0.0.0/Conv_output_0_NOT_IN_GRAPH in=[45 46 ] out=( 1 72 72 32 )
+[INFO] init layer 48 Const onnx::PRelu_342 in=[] out=( 1 1 1 )
+[INFO] init layer 49 PReLU /3/split_y_path.0/split_y_path.0.0/split_y_path.0.0.1/PRelu_output_0 in=[47 48 ] out=( 1 72 72 32 )
+[INFO] init layer 50 Const 3.split_y_path.0.1.0.weight in=[] out=( 1 1 16 32 )
+  - input conv2d: ( 1 72 72 32 ) ( 1 1 16 32 )
+  - output Conv2D: ( 1 72 72 16 )
+[INFO] init layer 51 Conv2D /3/split_y_path.0/split_y_path.0.1/split_y_path.0.1.0/Conv_output_0 in=[49 50 ] out=( 1 72 72 16 )
+[INFO] init layer 52 Const 3.split_y_path.0.1.0.bias in=[] out=( 16 )
+[INFO] init layer 53 BiasAdd /3/split_y_path.0/split_y_path.0.1/split_y_path.0.1.0/Conv_output_0_NOT_IN_GRAPH in=[51 52 ] out=( 1 72 72 16 )
+[INFO] init layer 54 Const 3.split_y_path.0.2.0.weight in=[] out=( 3 1 16 1 )
+  - input conv2d: ( 1 72 72 16 ) ( 3 1 16 1 )
+  - output Conv2D: ( 1 72 72 16 )
+[INFO] init layer 55 Conv2D /3/split_y_path.0/split_y_path.0.2/split_y_path.0.2.0/Conv_output_0 in=[53 54 ] out=( 1 72 72 16 )
+[INFO] init layer 56 Const 3.split_y_path.0.2.0.bias in=[] out=( 16 )
+[INFO] init layer 57 BiasAdd /3/split_y_path.0/split_y_path.0.2/split_y_path.0.2.0/Conv_output_0_NOT_IN_GRAPH in=[55 56 ] out=( 1 72 72 16 )
+[INFO] init layer 58 Const 3.split_y_path.0.2.1.weight in=[] out=( 1 3 16 1 )
+  - input conv2d: ( 1 72 72 16 ) ( 1 3 16 1 )
+  - output Conv2D: ( 1 72 72 16 )
+[INFO] init layer 59 Conv2D /3/split_y_path.0/split_y_path.0.2/split_y_path.0.2.1/Conv_output_0 in=[57 58 ] out=( 1 72 72 16 )
+[INFO] init layer 60 Const 3.split_y_path.0.2.1.bias in=[] out=( 16 )
+[INFO] init layer 61 BiasAdd /3/split_y_path.0/split_y_path.0.2/split_y_path.0.2.1/Conv_output_0_NOT_IN_GRAPH in=[59 60 ] out=( 1 72 72 16 )
+[INFO] init layer 62 Const 3.split_y_path.0.2.2.weight in=[] out=( 1 1 16 16 )
+  - input conv2d: ( 1 72 72 16 ) ( 1 1 16 16 )
+  - output Conv2D: ( 1 72 72 16 )
+[INFO] init layer 63 Conv2D /3/split_y_path.0/split_y_path.0.2/split_y_path.0.2.2/Conv_output_0 in=[61 62 ] out=( 1 72 72 16 )
+[INFO] init layer 64 Const 3.split_y_path.0.2.2.bias in=[] out=( 16 )
+[INFO] init layer 65 BiasAdd /3/split_y_path.0/split_y_path.0.2/split_y_path.0.2.2/Conv_output_0_NOT_IN_GRAPH in=[63 64 ] out=( 1 72 72 16 )
+  - ( 1 72 72 16 ) ( 1 72 72 16 )
+[INFO] init layer 66 Add /3/split_y_path.0/Add_output_0 in=[-1 65 ] out=( 1 72 72 16 )
+[INFO] init layer -3 Copy copy in=[66 ] out=( 1 72 72 16 )
+[INFO] init layer 67 Const 3.split_y_path.1.0.0.weight in=[] out=( 1 1 32 16 )
+  - input conv2d: ( 1 72 72 16 ) ( 1 1 32 16 )
+  - output Conv2D: ( 1 72 72 32 )
+[INFO] init layer 68 Conv2D /3/split_y_path.1/split_y_path.1.0/split_y_path.1.0.0/Conv_output_0 in=[66 67 ] out=( 1 72 72 32 )
+[INFO] init layer 69 Const 3.split_y_path.1.0.0.bias in=[] out=( 32 )
+[INFO] init layer 70 BiasAdd /3/split_y_path.1/split_y_path.1.0/split_y_path.1.0.0/Conv_output_0_NOT_IN_GRAPH in=[68 69 ] out=( 1 72 72 32 )
+[INFO] init layer 71 Const onnx::PRelu_343 in=[] out=( 1 1 1 )
+[INFO] init layer 72 PReLU /3/split_y_path.1/split_y_path.1.0/split_y_path.1.0.1/PRelu_output_0 in=[70 71 ] out=( 1 72 72 32 )
+[INFO] init layer 73 Const 3.split_y_path.1.1.0.weight in=[] out=( 1 1 16 32 )
+  - input conv2d: ( 1 72 72 32 ) ( 1 1 16 32 )
+  - output Conv2D: ( 1 72 72 16 )
+[INFO] init layer 74 Conv2D /3/split_y_path.1/split_y_path.1.1/split_y_path.1.1.0/Conv_output_0 in=[72 73 ] out=( 1 72 72 16 )
+[INFO] init layer 75 Const 3.split_y_path.1.1.0.bias in=[] out=( 16 )
+[INFO] init layer 76 BiasAdd /3/split_y_path.1/split_y_path.1.1/split_y_path.1.1.0/Conv_output_0_NOT_IN_GRAPH in=[74 75 ] out=( 1 72 72 16 )
+[INFO] init layer 77 Const 3.split_y_path.1.2.0.weight in=[] out=( 3 1 16 1 )
+  - input conv2d: ( 1 72 72 16 ) ( 3 1 16 1 )
+  - output Conv2D: ( 1 72 72 16 )
+[INFO] init layer 78 Conv2D /3/split_y_path.1/split_y_path.1.2/split_y_path.1.2.0/Conv_output_0 in=[76 77 ] out=( 1 72 72 16 )
+[INFO] init layer 79 Const 3.split_y_path.1.2.0.bias in=[] out=( 16 )
+[INFO] init layer 80 BiasAdd /3/split_y_path.1/split_y_path.1.2/split_y_path.1.2.0/Conv_output_0_NOT_IN_GRAPH in=[78 79 ] out=( 1 72 72 16 )
+[INFO] init layer 81 Const 3.split_y_path.1.2.1.weight in=[] out=( 1 3 16 1 )
+  - input conv2d: ( 1 72 72 16 ) ( 1 3 16 1 )
+  - output Conv2D: ( 1 72 72 16 )
+[INFO] init layer 82 Conv2D /3/split_y_path.1/split_y_path.1.2/split_y_path.1.2.1/Conv_output_0 in=[80 81 ] out=( 1 72 72 16 )
+[INFO] init layer 83 Const 3.split_y_path.1.2.1.bias in=[] out=( 16 )
+[INFO] init layer 84 BiasAdd /3/split_y_path.1/split_y_path.1.2/split_y_path.1.2.1/Conv_output_0_NOT_IN_GRAPH in=[82 83 ] out=( 1 72 72 16 )
+[INFO] init layer 85 Const 3.split_y_path.1.2.2.weight in=[] out=( 1 1 16 16 )
+  - input conv2d: ( 1 72 72 16 ) ( 1 1 16 16 )
+  - output Conv2D: ( 1 72 72 16 )
+[INFO] init layer 86 Conv2D /3/split_y_path.1/split_y_path.1.2/split_y_path.1.2.2/Conv_output_0 in=[84 85 ] out=( 1 72 72 16 )
+[INFO] init layer 87 Const 3.split_y_path.1.2.2.bias in=[] out=( 16 )
+[INFO] init layer 88 BiasAdd /3/split_y_path.1/split_y_path.1.2/split_y_path.1.2.2/Conv_output_0_NOT_IN_GRAPH in=[86 87 ] out=( 1 72 72 16 )
+  - ( 1 72 72 16 ) ( 1 72 72 16 )
+[INFO] init layer 89 Add /3/split_y_path.1/Add_output_0 in=[-3 88 ] out=( 1 72 72 16 )
+[INFO] init layer -4 Copy copy in=[89 ] out=( 1 72 72 16 )
+[INFO] init layer 90 Const 3.split_y_path.2.0.0.weight in=[] out=( 1 1 32 16 )
+  - input conv2d: ( 1 72 72 16 ) ( 1 1 32 16 )
+  - output Conv2D: ( 1 72 72 32 )
+[INFO] init layer 91 Conv2D /3/split_y_path.2/split_y_path.2.0/split_y_path.2.0.0/Conv_output_0 in=[89 90 ] out=( 1 72 72 32 )
+[INFO] init layer 92 Const 3.split_y_path.2.0.0.bias in=[] out=( 32 )
+[INFO] init layer 93 BiasAdd /3/split_y_path.2/split_y_path.2.0/split_y_path.2.0.0/Conv_output_0_NOT_IN_GRAPH in=[91 92 ] out=( 1 72 72 32 )
+[INFO] init layer 94 Const onnx::PRelu_344 in=[] out=( 1 1 1 )
+[INFO] init layer 95 PReLU /3/split_y_path.2/split_y_path.2.0/split_y_path.2.0.1/PRelu_output_0 in=[93 94 ] out=( 1 72 72 32 )
+[INFO] init layer 96 Const 3.split_y_path.2.1.0.weight in=[] out=( 1 1 16 32 )
+  - input conv2d: ( 1 72 72 32 ) ( 1 1 16 32 )
+  - output Conv2D: ( 1 72 72 16 )
+[INFO] init layer 97 Conv2D /3/split_y_path.2/split_y_path.2.1/split_y_path.2.1.0/Conv_output_0 in=[95 96 ] out=( 1 72 72 16 )
+[INFO] init layer 98 Const 3.split_y_path.2.1.0.bias in=[] out=( 16 )
+[INFO] init layer 99 BiasAdd /3/split_y_path.2/split_y_path.2.1/split_y_path.2.1.0/Conv_output_0_NOT_IN_GRAPH in=[97 98 ] out=( 1 72 72 16 )
+[INFO] init layer 100 Const 3.split_y_path.2.2.0.weight in=[] out=( 3 1 16 1 )
+  - input conv2d: ( 1 72 72 16 ) ( 3 1 16 1 )
+  - output Conv2D: ( 1 72 72 16 )
+[INFO] init layer 101 Conv2D /3/split_y_path.2/split_y_path.2.2/split_y_path.2.2.0/Conv_output_0 in=[99 100 ] out=( 1 72 72 16 )
+[INFO] init layer 102 Const 3.split_y_path.2.2.0.bias in=[] out=( 16 )
+[INFO] init layer 103 BiasAdd /3/split_y_path.2/split_y_path.2.2/split_y_path.2.2.0/Conv_output_0_NOT_IN_GRAPH in=[101 102 ] out=( 1 72 72 16 )
+[INFO] init layer 104 Const 3.split_y_path.2.2.1.weight in=[] out=( 1 3 16 1 )
+  - input conv2d: ( 1 72 72 16 ) ( 1 3 16 1 )
+  - output Conv2D: ( 1 72 72 16 )
+[INFO] init layer 105 Conv2D /3/split_y_path.2/split_y_path.2.2/split_y_path.2.2.1/Conv_output_0 in=[103 104 ] out=( 1 72 72 16 )
+[INFO] init layer 106 Const 3.split_y_path.2.2.1.bias in=[] out=( 16 )
+[INFO] init layer 107 BiasAdd /3/split_y_path.2/split_y_path.2.2/split_y_path.2.2.1/Conv_output_0_NOT_IN_GRAPH in=[105 106 ] out=( 1 72 72 16 )
+[INFO] init layer 108 Const 3.split_y_path.2.2.2.weight in=[] out=( 1 1 16 16 )
+  - input conv2d: ( 1 72 72 16 ) ( 1 1 16 16 )
+  - output Conv2D: ( 1 72 72 16 )
+[INFO] init layer 109 Conv2D /3/split_y_path.2/split_y_path.2.2/split_y_path.2.2.2/Conv_output_0 in=[107 108 ] out=( 1 72 72 16 )
+[INFO] init layer 110 Const 3.split_y_path.2.2.2.bias in=[] out=( 16 )
+[INFO] init layer 111 BiasAdd /3/split_y_path.2/split_y_path.2.2/split_y_path.2.2.2/Conv_output_0_NOT_IN_GRAPH in=[109 110 ] out=( 1 72 72 16 )
+  - ( 1 72 72 16 ) ( 1 72 72 16 )
+[INFO] init layer 112 Add /3/split_y_path.2/Add_output_0 in=[-4 111 ] out=( 1 72 72 16 )
+[INFO] init layer -5 Copy copy in=[112 ] out=( 1 72 72 16 )
+[INFO] init layer 113 Const 3.split_y_path.3.0.0.weight in=[] out=( 1 1 32 16 )
+  - input conv2d: ( 1 72 72 16 ) ( 1 1 32 16 )
+  - output Conv2D: ( 1 72 72 32 )
+[INFO] init layer 114 Conv2D /3/split_y_path.3/split_y_path.3.0/split_y_path.3.0.0/Conv_output_0 in=[112 113 ] out=( 1 72 72 32 )
+[INFO] init layer 115 Const 3.split_y_path.3.0.0.bias in=[] out=( 32 )
+[INFO] init layer 116 BiasAdd /3/split_y_path.3/split_y_path.3.0/split_y_path.3.0.0/Conv_output_0_NOT_IN_GRAPH in=[114 115 ] out=( 1 72 72 32 )
+[INFO] init layer 117 Const onnx::PRelu_345 in=[] out=( 1 1 1 )
+[INFO] init layer 118 PReLU /3/split_y_path.3/split_y_path.3.0/split_y_path.3.0.1/PRelu_output_0 in=[116 117 ] out=( 1 72 72 32 )
+[INFO] init layer 119 Const 3.split_y_path.3.1.0.weight in=[] out=( 1 1 16 32 )
+  - input conv2d: ( 1 72 72 32 ) ( 1 1 16 32 )
+  - output Conv2D: ( 1 72 72 16 )
+[INFO] init layer 120 Conv2D /3/split_y_path.3/split_y_path.3.1/split_y_path.3.1.0/Conv_output_0 in=[118 119 ] out=( 1 72 72 16 )
+[INFO] init layer 121 Const 3.split_y_path.3.1.0.bias in=[] out=( 16 )
+[INFO] init layer 122 BiasAdd /3/split_y_path.3/split_y_path.3.1/split_y_path.3.1.0/Conv_output_0_NOT_IN_GRAPH in=[120 121 ] out=( 1 72 72 16 )
+[INFO] init layer 123 Const 3.split_y_path.3.2.0.weight in=[] out=( 3 1 16 1 )
+  - input conv2d: ( 1 72 72 16 ) ( 3 1 16 1 )
+  - output Conv2D: ( 1 72 72 16 )
+[INFO] init layer 124 Conv2D /3/split_y_path.3/split_y_path.3.2/split_y_path.3.2.0/Conv_output_0 in=[122 123 ] out=( 1 72 72 16 )
+[INFO] init layer 125 Const 3.split_y_path.3.2.0.bias in=[] out=( 16 )
+[INFO] init layer 126 BiasAdd /3/split_y_path.3/split_y_path.3.2/split_y_path.3.2.0/Conv_output_0_NOT_IN_GRAPH in=[124 125 ] out=( 1 72 72 16 )
+[INFO] init layer 127 Const 3.split_y_path.3.2.1.weight in=[] out=( 1 3 16 1 )
+  - input conv2d: ( 1 72 72 16 ) ( 1 3 16 1 )
+  - output Conv2D: ( 1 72 72 16 )
+[INFO] init layer 128 Conv2D /3/split_y_path.3/split_y_path.3.2/split_y_path.3.2.1/Conv_output_0 in=[126 127 ] out=( 1 72 72 16 )
+[INFO] init layer 129 Const 3.split_y_path.3.2.1.bias in=[] out=( 16 )
+[INFO] init layer 130 BiasAdd /3/split_y_path.3/split_y_path.3.2/split_y_path.3.2.1/Conv_output_0_NOT_IN_GRAPH in=[128 129 ] out=( 1 72 72 16 )
+[INFO] init layer 131 Const 3.split_y_path.3.2.2.weight in=[] out=( 1 1 16 16 )
+  - input conv2d: ( 1 72 72 16 ) ( 1 1 16 16 )
+  - output Conv2D: ( 1 72 72 16 )
+[INFO] init layer 132 Conv2D /3/split_y_path.3/split_y_path.3.2/split_y_path.3.2.2/Conv_output_0 in=[130 131 ] out=( 1 72 72 16 )
+[INFO] init layer 133 Const 3.split_y_path.3.2.2.bias in=[] out=( 16 )
+[INFO] init layer 134 BiasAdd /3/split_y_path.3/split_y_path.3.2/split_y_path.3.2.2/Conv_output_0_NOT_IN_GRAPH in=[132 133 ] out=( 1 72 72 16 )
+  - ( 1 72 72 16 ) ( 1 72 72 16 )
+[INFO] init layer 135 Add /3/split_y_path.3/Add_output_0 in=[-5 134 ] out=( 1 72 72 16 )
+[INFO] init layer -6 Copy copy in=[135 ] out=( 1 72 72 16 )
+[INFO] init layer 136 Const 3.split_y_path.4.0.0.weight in=[] out=( 1 1 32 16 )
+  - input conv2d: ( 1 72 72 16 ) ( 1 1 32 16 )
+  - output Conv2D: ( 1 72 72 32 )
+[INFO] init layer 137 Conv2D /3/split_y_path.4/split_y_path.4.0/split_y_path.4.0.0/Conv_output_0 in=[135 136 ] out=( 1 72 72 32 )
+[INFO] init layer 138 Const 3.split_y_path.4.0.0.bias in=[] out=( 32 )
+[INFO] init layer 139 BiasAdd /3/split_y_path.4/split_y_path.4.0/split_y_path.4.0.0/Conv_output_0_NOT_IN_GRAPH in=[137 138 ] out=( 1 72 72 32 )
+[INFO] init layer 140 Const onnx::PRelu_346 in=[] out=( 1 1 1 )
+[INFO] init layer 141 PReLU /3/split_y_path.4/split_y_path.4.0/split_y_path.4.0.1/PRelu_output_0 in=[139 140 ] out=( 1 72 72 32 )
+[INFO] init layer 142 Const 3.split_y_path.4.1.0.weight in=[] out=( 1 1 16 32 )
+  - input conv2d: ( 1 72 72 32 ) ( 1 1 16 32 )
+  - output Conv2D: ( 1 72 72 16 )
+[INFO] init layer 143 Conv2D /3/split_y_path.4/split_y_path.4.1/split_y_path.4.1.0/Conv_output_0 in=[141 142 ] out=( 1 72 72 16 )
+[INFO] init layer 144 Const 3.split_y_path.4.1.0.bias in=[] out=( 16 )
+[INFO] init layer 145 BiasAdd /3/split_y_path.4/split_y_path.4.1/split_y_path.4.1.0/Conv_output_0_NOT_IN_GRAPH in=[143 144 ] out=( 1 72 72 16 )
+[INFO] init layer 146 Const 3.split_y_path.4.2.0.weight in=[] out=( 3 1 16 1 )
+  - input conv2d: ( 1 72 72 16 ) ( 3 1 16 1 )
+  - output Conv2D: ( 1 72 72 16 )
+[INFO] init layer 147 Conv2D /3/split_y_path.4/split_y_path.4.2/split_y_path.4.2.0/Conv_output_0 in=[145 146 ] out=( 1 72 72 16 )
+[INFO] init layer 148 Const 3.split_y_path.4.2.0.bias in=[] out=( 16 )
+[INFO] init layer 149 BiasAdd /3/split_y_path.4/split_y_path.4.2/split_y_path.4.2.0/Conv_output_0_NOT_IN_GRAPH in=[147 148 ] out=( 1 72 72 16 )
+[INFO] init layer 150 Const 3.split_y_path.4.2.1.weight in=[] out=( 1 3 16 1 )
+  - input conv2d: ( 1 72 72 16 ) ( 1 3 16 1 )
+  - output Conv2D: ( 1 72 72 16 )
+[INFO] init layer 151 Conv2D /3/split_y_path.4/split_y_path.4.2/split_y_path.4.2.1/Conv_output_0 in=[149 150 ] out=( 1 72 72 16 )
+[INFO] init layer 152 Const 3.split_y_path.4.2.1.bias in=[] out=( 16 )
+[INFO] init layer 153 BiasAdd /3/split_y_path.4/split_y_path.4.2/split_y_path.4.2.1/Conv_output_0_NOT_IN_GRAPH in=[151 152 ] out=( 1 72 72 16 )
+[INFO] init layer 154 Const 3.split_y_path.4.2.2.weight in=[] out=( 1 1 16 16 )
+  - input conv2d: ( 1 72 72 16 ) ( 1 1 16 16 )
+  - output Conv2D: ( 1 72 72 16 )
+[INFO] init layer 155 Conv2D /3/split_y_path.4/split_y_path.4.2/split_y_path.4.2.2/Conv_output_0 in=[153 154 ] out=( 1 72 72 16 )
+[INFO] init layer 156 Const 3.split_y_path.4.2.2.bias in=[] out=( 16 )
+[INFO] init layer 157 BiasAdd /3/split_y_path.4/split_y_path.4.2/split_y_path.4.2.2/Conv_output_0_NOT_IN_GRAPH in=[155 156 ] out=( 1 72 72 16 )
+  - ( 1 72 72 16 ) ( 1 72 72 16 )
+[INFO] init layer 158 Add /3/split_y_path.4/Add_output_0 in=[-6 157 ] out=( 1 72 72 16 )
+[INFO] init layer -7 Copy copy in=[158 ] out=( 1 72 72 16 )
+[INFO] init layer 159 Const 3.split_y_path.5.0.0.weight in=[] out=( 1 1 32 16 )
+  - input conv2d: ( 1 72 72 16 ) ( 1 1 32 16 )
+  - output Conv2D: ( 1 72 72 32 )
+[INFO] init layer 160 Conv2D /3/split_y_path.5/split_y_path.5.0/split_y_path.5.0.0/Conv_output_0 in=[158 159 ] out=( 1 72 72 32 )
+[INFO] init layer 161 Const 3.split_y_path.5.0.0.bias in=[] out=( 32 )
+[INFO] init layer 162 BiasAdd /3/split_y_path.5/split_y_path.5.0/split_y_path.5.0.0/Conv_output_0_NOT_IN_GRAPH in=[160 161 ] out=( 1 72 72 32 )
+[INFO] init layer 163 Const onnx::PRelu_347 in=[] out=( 1 1 1 )
+[INFO] init layer 164 PReLU /3/split_y_path.5/split_y_path.5.0/split_y_path.5.0.1/PRelu_output_0 in=[162 163 ] out=( 1 72 72 32 )
+[INFO] init layer 165 Const 3.split_y_path.5.1.0.weight in=[] out=( 1 1 16 32 )
+  - input conv2d: ( 1 72 72 32 ) ( 1 1 16 32 )
+  - output Conv2D: ( 1 72 72 16 )
+[INFO] init layer 166 Conv2D /3/split_y_path.5/split_y_path.5.1/split_y_path.5.1.0/Conv_output_0 in=[164 165 ] out=( 1 72 72 16 )
+[INFO] init layer 167 Const 3.split_y_path.5.1.0.bias in=[] out=( 16 )
+[INFO] init layer 168 BiasAdd /3/split_y_path.5/split_y_path.5.1/split_y_path.5.1.0/Conv_output_0_NOT_IN_GRAPH in=[166 167 ] out=( 1 72 72 16 )
+[INFO] init layer 169 Const 3.split_y_path.5.2.0.weight in=[] out=( 3 1 16 1 )
+  - input conv2d: ( 1 72 72 16 ) ( 3 1 16 1 )
+  - output Conv2D: ( 1 72 72 16 )
+[INFO] init layer 170 Conv2D /3/split_y_path.5/split_y_path.5.2/split_y_path.5.2.0/Conv_output_0 in=[168 169 ] out=( 1 72 72 16 )
+[INFO] init layer 171 Const 3.split_y_path.5.2.0.bias in=[] out=( 16 )
+[INFO] init layer 172 BiasAdd /3/split_y_path.5/split_y_path.5.2/split_y_path.5.2.0/Conv_output_0_NOT_IN_GRAPH in=[170 171 ] out=( 1 72 72 16 )
+[INFO] init layer 173 Const 3.split_y_path.5.2.1.weight in=[] out=( 1 3 16 1 )
+  - input conv2d: ( 1 72 72 16 ) ( 1 3 16 1 )
+  - output Conv2D: ( 1 72 72 16 )
+[INFO] init layer 174 Conv2D /3/split_y_path.5/split_y_path.5.2/split_y_path.5.2.1/Conv_output_0 in=[172 173 ] out=( 1 72 72 16 )
+[INFO] init layer 175 Const 3.split_y_path.5.2.1.bias in=[] out=( 16 )
+[INFO] init layer 176 BiasAdd /3/split_y_path.5/split_y_path.5.2/split_y_path.5.2.1/Conv_output_0_NOT_IN_GRAPH in=[174 175 ] out=( 1 72 72 16 )
+[INFO] init layer 177 Const 3.split_y_path.5.2.2.weight in=[] out=( 1 1 16 16 )
+  - input conv2d: ( 1 72 72 16 ) ( 1 1 16 16 )
+  - output Conv2D: ( 1 72 72 16 )
+[INFO] init layer 178 Conv2D /3/split_y_path.5/split_y_path.5.2/split_y_path.5.2.2/Conv_output_0 in=[176 177 ] out=( 1 72 72 16 )
+[INFO] init layer 179 Const 3.split_y_path.5.2.2.bias in=[] out=( 16 )
+[INFO] init layer 180 BiasAdd /3/split_y_path.5/split_y_path.5.2/split_y_path.5.2.2/Conv_output_0_NOT_IN_GRAPH in=[178 179 ] out=( 1 72 72 16 )
+  - ( 1 72 72 16 ) ( 1 72 72 16 )
+[INFO] init layer 181 Add /3/split_y_path.5/Add_output_0 in=[-7 180 ] out=( 1 72 72 16 )
+[INFO] init layer -8 Copy copy in=[181 ] out=( 1 72 72 16 )
+[INFO] init layer 182 Const 3.split_y_path.6.0.0.weight in=[] out=( 1 1 32 16 )
+  - input conv2d: ( 1 72 72 16 ) ( 1 1 32 16 )
+  - output Conv2D: ( 1 72 72 32 )
+[INFO] init layer 183 Conv2D /3/split_y_path.6/split_y_path.6.0/split_y_path.6.0.0/Conv_output_0 in=[181 182 ] out=( 1 72 72 32 )
+[INFO] init layer 184 Const 3.split_y_path.6.0.0.bias in=[] out=( 32 )
+[INFO] init layer 185 BiasAdd /3/split_y_path.6/split_y_path.6.0/split_y_path.6.0.0/Conv_output_0_NOT_IN_GRAPH in=[183 184 ] out=( 1 72 72 32 )
+[INFO] init layer 186 Const onnx::PRelu_348 in=[] out=( 1 1 1 )
+[INFO] init layer 187 PReLU /3/split_y_path.6/split_y_path.6.0/split_y_path.6.0.1/PRelu_output_0 in=[185 186 ] out=( 1 72 72 32 )
+[INFO] init layer 188 Const 3.split_y_path.6.1.0.weight in=[] out=( 1 1 16 32 )
+  - input conv2d: ( 1 72 72 32 ) ( 1 1 16 32 )
+  - output Conv2D: ( 1 72 72 16 )
+[INFO] init layer 189 Conv2D /3/split_y_path.6/split_y_path.6.1/split_y_path.6.1.0/Conv_output_0 in=[187 188 ] out=( 1 72 72 16 )
+[INFO] init layer 190 Const 3.split_y_path.6.1.0.bias in=[] out=( 16 )
+[INFO] init layer 191 BiasAdd /3/split_y_path.6/split_y_path.6.1/split_y_path.6.1.0/Conv_output_0_NOT_IN_GRAPH in=[189 190 ] out=( 1 72 72 16 )
+[INFO] init layer 192 Const 3.split_y_path.6.2.0.weight in=[] out=( 3 1 16 1 )
+  - input conv2d: ( 1 72 72 16 ) ( 3 1 16 1 )
+  - output Conv2D: ( 1 72 72 16 )
+[INFO] init layer 193 Conv2D /3/split_y_path.6/split_y_path.6.2/split_y_path.6.2.0/Conv_output_0 in=[191 192 ] out=( 1 72 72 16 )
+[INFO] init layer 194 Const 3.split_y_path.6.2.0.bias in=[] out=( 16 )
+[INFO] init layer 195 BiasAdd /3/split_y_path.6/split_y_path.6.2/split_y_path.6.2.0/Conv_output_0_NOT_IN_GRAPH in=[193 194 ] out=( 1 72 72 16 )
+[INFO] init layer 196 Const 3.split_y_path.6.2.1.weight in=[] out=( 1 3 16 1 )
+  - input conv2d: ( 1 72 72 16 ) ( 1 3 16 1 )
+  - output Conv2D: ( 1 72 72 16 )
+[INFO] init layer 197 Conv2D /3/split_y_path.6/split_y_path.6.2/split_y_path.6.2.1/Conv_output_0 in=[195 196 ] out=( 1 72 72 16 )
+[INFO] init layer 198 Const 3.split_y_path.6.2.1.bias in=[] out=( 16 )
+[INFO] init layer 199 BiasAdd /3/split_y_path.6/split_y_path.6.2/split_y_path.6.2.1/Conv_output_0_NOT_IN_GRAPH in=[197 198 ] out=( 1 72 72 16 )
+[INFO] init layer 200 Const 3.split_y_path.6.2.2.weight in=[] out=( 1 1 16 16 )
+  - input conv2d: ( 1 72 72 16 ) ( 1 1 16 16 )
+  - output Conv2D: ( 1 72 72 16 )
+[INFO] init layer 201 Conv2D /3/split_y_path.6/split_y_path.6.2/split_y_path.6.2.2/Conv_output_0 in=[199 200 ] out=( 1 72 72 16 )
+[INFO] init layer 202 Const 3.split_y_path.6.2.2.bias in=[] out=( 16 )
+[INFO] init layer 203 BiasAdd /3/split_y_path.6/split_y_path.6.2/split_y_path.6.2.2/Conv_output_0_NOT_IN_GRAPH in=[201 202 ] out=( 1 72 72 16 )
+  - ( 1 72 72 16 ) ( 1 72 72 16 )
+[INFO] init layer 204 Add /3/split_y_path.6/Add_output_0 in=[-8 203 ] out=( 1 72 72 16 )
+[INFO] init layer -9 Copy copy in=[204 ] out=( 1 72 72 16 )
+[INFO] init layer 205 Const 3.split_y_path.7.0.0.weight in=[] out=( 1 1 32 16 )
+  - input conv2d: ( 1 72 72 16 ) ( 1 1 32 16 )
+  - output Conv2D: ( 1 72 72 32 )
+[INFO] init layer 206 Conv2D /3/split_y_path.7/split_y_path.7.0/split_y_path.7.0.0/Conv_output_0 in=[204 205 ] out=( 1 72 72 32 )
+[INFO] init layer 207 Const 3.split_y_path.7.0.0.bias in=[] out=( 32 )
+[INFO] init layer 208 BiasAdd /3/split_y_path.7/split_y_path.7.0/split_y_path.7.0.0/Conv_output_0_NOT_IN_GRAPH in=[206 207 ] out=( 1 72 72 32 )
+[INFO] init layer 209 Const onnx::PRelu_349 in=[] out=( 1 1 1 )
+[INFO] init layer 210 PReLU /3/split_y_path.7/split_y_path.7.0/split_y_path.7.0.1/PRelu_output_0 in=[208 209 ] out=( 1 72 72 32 )
+[INFO] init layer 211 Const 3.split_y_path.7.1.0.weight in=[] out=( 1 1 16 32 )
+  - input conv2d: ( 1 72 72 32 ) ( 1 1 16 32 )
+  - output Conv2D: ( 1 72 72 16 )
+[INFO] init layer 212 Conv2D /3/split_y_path.7/split_y_path.7.1/split_y_path.7.1.0/Conv_output_0 in=[210 211 ] out=( 1 72 72 16 )
+[INFO] init layer 213 Const 3.split_y_path.7.1.0.bias in=[] out=( 16 )
+[INFO] init layer 214 BiasAdd /3/split_y_path.7/split_y_path.7.1/split_y_path.7.1.0/Conv_output_0_NOT_IN_GRAPH in=[212 213 ] out=( 1 72 72 16 )
+[INFO] init layer 215 Const 3.split_y_path.7.2.0.weight in=[] out=( 3 1 16 1 )
+  - input conv2d: ( 1 72 72 16 ) ( 3 1 16 1 )
+  - output Conv2D: ( 1 72 72 16 )
+[INFO] init layer 216 Conv2D /3/split_y_path.7/split_y_path.7.2/split_y_path.7.2.0/Conv_output_0 in=[214 215 ] out=( 1 72 72 16 )
+[INFO] init layer 217 Const 3.split_y_path.7.2.0.bias in=[] out=( 16 )
+[INFO] init layer 218 BiasAdd /3/split_y_path.7/split_y_path.7.2/split_y_path.7.2.0/Conv_output_0_NOT_IN_GRAPH in=[216 217 ] out=( 1 72 72 16 )
+[INFO] init layer 219 Const 3.split_y_path.7.2.1.weight in=[] out=( 1 3 16 1 )
+  - input conv2d: ( 1 72 72 16 ) ( 1 3 16 1 )
+  - output Conv2D: ( 1 72 72 16 )
+[INFO] init layer 220 Conv2D /3/split_y_path.7/split_y_path.7.2/split_y_path.7.2.1/Conv_output_0 in=[218 219 ] out=( 1 72 72 16 )
+[INFO] init layer 221 Const 3.split_y_path.7.2.1.bias in=[] out=( 16 )
+[INFO] init layer 222 BiasAdd /3/split_y_path.7/split_y_path.7.2/split_y_path.7.2.1/Conv_output_0_NOT_IN_GRAPH in=[220 221 ] out=( 1 72 72 16 )
+[INFO] init layer 223 Const 3.split_y_path.7.2.2.weight in=[] out=( 1 1 16 16 )
+  - input conv2d: ( 1 72 72 16 ) ( 1 1 16 16 )
+  - output Conv2D: ( 1 72 72 16 )
+[INFO] init layer 224 Conv2D /3/split_y_path.7/split_y_path.7.2/split_y_path.7.2.2/Conv_output_0 in=[222 223 ] out=( 1 72 72 16 )
+[INFO] init layer 225 Const 3.split_y_path.7.2.2.bias in=[] out=( 16 )
+[INFO] init layer 226 BiasAdd /3/split_y_path.7/split_y_path.7.2/split_y_path.7.2.2/Conv_output_0_NOT_IN_GRAPH in=[224 225 ] out=( 1 72 72 16 )
+  - ( 1 72 72 16 ) ( 1 72 72 16 )
+[INFO] init layer 227 Add /3/split_y_path.7/Add_output_0 in=[-9 226 ] out=( 1 72 72 16 )
+[INFO] init layer 228 Const 3.split_y_path.8.0.weight in=[] out=( 3 1 16 1 )
+  - input conv2d: ( 1 72 72 16 ) ( 3 1 16 1 )
+  - output Conv2D: ( 1 72 72 16 )
+[INFO] init layer 229 Conv2D /3/split_y_path.8/split_y_path.8.0/Conv_output_0 in=[227 228 ] out=( 1 72 72 16 )
+[INFO] init layer 230 Const 3.split_y_path.8.0.bias in=[] out=( 16 )
+[INFO] init layer 231 BiasAdd /3/split_y_path.8/split_y_path.8.0/Conv_output_0_NOT_IN_GRAPH in=[229 230 ] out=( 1 72 72 16 )
+[INFO] init layer 232 Const 3.split_y_path.8.1.weight in=[] out=( 1 3 16 1 )
+  - input conv2d: ( 1 72 72 16 ) ( 1 3 16 1 )
+  - output Conv2D: ( 1 72 72 16 )
+[INFO] init layer 233 Conv2D /3/split_y_path.8/split_y_path.8.1/Conv_output_0 in=[231 232 ] out=( 1 72 72 16 )
+[INFO] init layer 234 Const 3.split_y_path.8.1.bias in=[] out=( 16 )
+[INFO] init layer 235 BiasAdd /3/split_y_path.8/split_y_path.8.1/Conv_output_0_NOT_IN_GRAPH in=[233 234 ] out=( 1 72 72 16 )
+[INFO] init layer 236 Const 3.split_y_path.8.2.weight in=[] out=( 1 1 16 16 )
+  - input conv2d: ( 1 72 72 16 ) ( 1 1 16 16 )
+  - output Conv2D: ( 1 72 72 16 )
+[INFO] init layer 237 Conv2D /3/split_y_path.8/split_y_path.8.2/Conv_output_0 in=[235 236 ] out=( 1 72 72 16 )
+[INFO] init layer 238 Const 3.split_y_path.8.2.bias in=[] out=( 16 )
+[INFO] init layer 239 BiasAdd /3/split_y_path.8/split_y_path.8.2/Conv_output_0_NOT_IN_GRAPH in=[237 238 ] out=( 1 72 72 16 )
+[INFO] init layer 240 Const onnx::PRelu_350 in=[] out=( 1 1 1 )
+[INFO] init layer 241 PReLU /3/split_y_path.8/split_y_path.8.3/PRelu_output_0 in=[239 240 ] out=( 1 72 72 16 )
+[INFO] init layer 242 Const 3.split_y_path.9.0.weight in=[] out=( 3 3 4 16 )
+  - input conv2d: ( 1 72 72 16 ) ( 3 3 4 16 )
+  - output Conv2D: ( 1 72 72 4 )
+[INFO] init layer 243 Conv2D /3/split_y_path.9/split_y_path.9.0/Conv_output_0 in=[241 242 ] out=( 1 72 72 4 )
+[INFO] init layer 244 Const 3.split_y_path.9.0.bias in=[] out=( 4 )
+[INFO] init layer 245 BiasAdd /3/split_y_path.9/split_y_path.9.0/Conv_output_0_NOT_IN_GRAPH in=[243 244 ] out=( 1 72 72 4 )
+[INFO] init layer 246 Const 3.split_uv_path.0.0.0.weight in=[] out=( 1 1 16 16 )
+  - input conv2d: ( 1 72 72 16 ) ( 1 1 16 16 )
+  - output Conv2D: ( 1 72 72 16 )
+[INFO] init layer 247 Conv2D /3/split_uv_path.0/split_uv_path.0.0/split_uv_path.0.0.0/Conv_output_0 in=[43 246 ] out=( 1 72 72 16 )
+[INFO] init layer 248 Const 3.split_uv_path.0.0.0.bias in=[] out=( 16 )
+[INFO] init layer 249 BiasAdd /3/split_uv_path.0/split_uv_path.0.0/split_uv_path.0.0.0/Conv_output_0_NOT_IN_GRAPH in=[247 248 ] out=( 1 72 72 16 )
+[INFO] init layer 250 Const onnx::PRelu_351 in=[] out=( 1 1 1 )
+[INFO] init layer 251 PReLU /3/split_uv_path.0/split_uv_path.0.0/split_uv_path.0.0.1/PRelu_output_0 in=[249 250 ] out=( 1 72 72 16 )
+[INFO] init layer 252 Const 3.split_uv_path.0.1.0.weight in=[] out=( 1 1 16 16 )
+  - input conv2d: ( 1 72 72 16 ) ( 1 1 16 16 )
+  - output Conv2D: ( 1 72 72 16 )
+[INFO] init layer 253 Conv2D /3/split_uv_path.0/split_uv_path.0.1/split_uv_path.0.1.0/Conv_output_0 in=[251 252 ] out=( 1 72 72 16 )
+[INFO] init layer 254 Const 3.split_uv_path.0.1.0.bias in=[] out=( 16 )
+[INFO] init layer 255 BiasAdd /3/split_uv_path.0/split_uv_path.0.1/split_uv_path.0.1.0/Conv_output_0_NOT_IN_GRAPH in=[253 254 ] out=( 1 72 72 16 )
+[INFO] init layer 256 Const 3.split_uv_path.0.2.0.weight in=[] out=( 3 1 16 1 )
+  - input conv2d: ( 1 72 72 16 ) ( 3 1 16 1 )
+  - output Conv2D: ( 1 72 72 16 )
+[INFO] init layer 257 Conv2D /3/split_uv_path.0/split_uv_path.0.2/split_uv_path.0.2.0/Conv_output_0 in=[255 256 ] out=( 1 72 72 16 )
+[INFO] init layer 258 Const 3.split_uv_path.0.2.0.bias in=[] out=( 16 )
+[INFO] init layer 259 BiasAdd /3/split_uv_path.0/split_uv_path.0.2/split_uv_path.0.2.0/Conv_output_0_NOT_IN_GRAPH in=[257 258 ] out=( 1 72 72 16 )
+[INFO] init layer 260 Const 3.split_uv_path.0.2.1.weight in=[] out=( 1 3 16 1 )
+  - input conv2d: ( 1 72 72 16 ) ( 1 3 16 1 )
+  - output Conv2D: ( 1 72 72 16 )
+[INFO] init layer 261 Conv2D /3/split_uv_path.0/split_uv_path.0.2/split_uv_path.0.2.1/Conv_output_0 in=[259 260 ] out=( 1 72 72 16 )
+[INFO] init layer 262 Const 3.split_uv_path.0.2.1.bias in=[] out=( 16 )
+[INFO] init layer 263 BiasAdd /3/split_uv_path.0/split_uv_path.0.2/split_uv_path.0.2.1/Conv_output_0_NOT_IN_GRAPH in=[261 262 ] out=( 1 72 72 16 )
+[INFO] init layer 264 Const 3.split_uv_path.0.2.2.weight in=[] out=( 1 1 16 16 )
+  - input conv2d: ( 1 72 72 16 ) ( 1 1 16 16 )
+  - output Conv2D: ( 1 72 72 16 )
+[INFO] init layer 265 Conv2D /3/split_uv_path.0/split_uv_path.0.2/split_uv_path.0.2.2/Conv_output_0 in=[263 264 ] out=( 1 72 72 16 )
+[INFO] init layer 266 Const 3.split_uv_path.0.2.2.bias in=[] out=( 16 )
+[INFO] init layer 267 BiasAdd /3/split_uv_path.0/split_uv_path.0.2/split_uv_path.0.2.2/Conv_output_0_NOT_IN_GRAPH in=[265 266 ] out=( 1 72 72 16 )
+  - ( 1 72 72 16 ) ( 1 72 72 16 )
+[INFO] init layer 268 Add /3/split_uv_path.0/Add_output_0 in=[-2 267 ] out=( 1 72 72 16 )
+[INFO] init layer -10 Copy copy in=[268 ] out=( 1 72 72 16 )
+[INFO] init layer 269 Const 3.split_uv_path.1.0.0.weight in=[] out=( 1 1 16 16 )
+  - input conv2d: ( 1 72 72 16 ) ( 1 1 16 16 )
+  - output Conv2D: ( 1 72 72 16 )
+[INFO] init layer 270 Conv2D /3/split_uv_path.1/split_uv_path.1.0/split_uv_path.1.0.0/Conv_output_0 in=[268 269 ] out=( 1 72 72 16 )
+[INFO] init layer 271 Const 3.split_uv_path.1.0.0.bias in=[] out=( 16 )
+[INFO] init layer 272 BiasAdd /3/split_uv_path.1/split_uv_path.1.0/split_uv_path.1.0.0/Conv_output_0_NOT_IN_GRAPH in=[270 271 ] out=( 1 72 72 16 )
+[INFO] init layer 273 Const onnx::PRelu_352 in=[] out=( 1 1 1 )
+[INFO] init layer 274 PReLU /3/split_uv_path.1/split_uv_path.1.0/split_uv_path.1.0.1/PRelu_output_0 in=[272 273 ] out=( 1 72 72 16 )
+[INFO] init layer 275 Const 3.split_uv_path.1.1.0.weight in=[] out=( 1 1 16 16 )
+  - input conv2d: ( 1 72 72 16 ) ( 1 1 16 16 )
+  - output Conv2D: ( 1 72 72 16 )
+[INFO] init layer 276 Conv2D /3/split_uv_path.1/split_uv_path.1.1/split_uv_path.1.1.0/Conv_output_0 in=[274 275 ] out=( 1 72 72 16 )
+[INFO] init layer 277 Const 3.split_uv_path.1.1.0.bias in=[] out=( 16 )
+[INFO] init layer 278 BiasAdd /3/split_uv_path.1/split_uv_path.1.1/split_uv_path.1.1.0/Conv_output_0_NOT_IN_GRAPH in=[276 277 ] out=( 1 72 72 16 )
+[INFO] init layer 279 Const 3.split_uv_path.1.2.0.weight in=[] out=( 3 1 16 1 )
+  - input conv2d: ( 1 72 72 16 ) ( 3 1 16 1 )
+  - output Conv2D: ( 1 72 72 16 )
+[INFO] init layer 280 Conv2D /3/split_uv_path.1/split_uv_path.1.2/split_uv_path.1.2.0/Conv_output_0 in=[278 279 ] out=( 1 72 72 16 )
+[INFO] init layer 281 Const 3.split_uv_path.1.2.0.bias in=[] out=( 16 )
+[INFO] init layer 282 BiasAdd /3/split_uv_path.1/split_uv_path.1.2/split_uv_path.1.2.0/Conv_output_0_NOT_IN_GRAPH in=[280 281 ] out=( 1 72 72 16 )
+[INFO] init layer 283 Const 3.split_uv_path.1.2.1.weight in=[] out=( 1 3 16 1 )
+  - input conv2d: ( 1 72 72 16 ) ( 1 3 16 1 )
+  - output Conv2D: ( 1 72 72 16 )
+[INFO] init layer 284 Conv2D /3/split_uv_path.1/split_uv_path.1.2/split_uv_path.1.2.1/Conv_output_0 in=[282 283 ] out=( 1 72 72 16 )
+[INFO] init layer 285 Const 3.split_uv_path.1.2.1.bias in=[] out=( 16 )
+[INFO] init layer 286 BiasAdd /3/split_uv_path.1/split_uv_path.1.2/split_uv_path.1.2.1/Conv_output_0_NOT_IN_GRAPH in=[284 285 ] out=( 1 72 72 16 )
+[INFO] init layer 287 Const 3.split_uv_path.1.2.2.weight in=[] out=( 1 1 16 16 )
+  - input conv2d: ( 1 72 72 16 ) ( 1 1 16 16 )
+  - output Conv2D: ( 1 72 72 16 )
+[INFO] init layer 288 Conv2D /3/split_uv_path.1/split_uv_path.1.2/split_uv_path.1.2.2/Conv_output_0 in=[286 287 ] out=( 1 72 72 16 )
+[INFO] init layer 289 Const 3.split_uv_path.1.2.2.bias in=[] out=( 16 )
+[INFO] init layer 290 BiasAdd /3/split_uv_path.1/split_uv_path.1.2/split_uv_path.1.2.2/Conv_output_0_NOT_IN_GRAPH in=[288 289 ] out=( 1 72 72 16 )
+  - ( 1 72 72 16 ) ( 1 72 72 16 )
+[INFO] init layer 291 Add /3/split_uv_path.1/Add_output_0 in=[-10 290 ] out=( 1 72 72 16 )
+[INFO] init layer -11 Copy copy in=[291 ] out=( 1 72 72 16 )
+[INFO] init layer 292 Const 3.split_uv_path.2.0.0.weight in=[] out=( 1 1 16 16 )
+  - input conv2d: ( 1 72 72 16 ) ( 1 1 16 16 )
+  - output Conv2D: ( 1 72 72 16 )
+[INFO] init layer 293 Conv2D /3/split_uv_path.2/split_uv_path.2.0/split_uv_path.2.0.0/Conv_output_0 in=[291 292 ] out=( 1 72 72 16 )
+[INFO] init layer 294 Const 3.split_uv_path.2.0.0.bias in=[] out=( 16 )
+[INFO] init layer 295 BiasAdd /3/split_uv_path.2/split_uv_path.2.0/split_uv_path.2.0.0/Conv_output_0_NOT_IN_GRAPH in=[293 294 ] out=( 1 72 72 16 )
+[INFO] init layer 296 Const onnx::PRelu_353 in=[] out=( 1 1 1 )
+[INFO] init layer 297 PReLU /3/split_uv_path.2/split_uv_path.2.0/split_uv_path.2.0.1/PRelu_output_0 in=[295 296 ] out=( 1 72 72 16 )
+[INFO] init layer 298 Const 3.split_uv_path.2.1.0.weight in=[] out=( 1 1 16 16 )
+  - input conv2d: ( 1 72 72 16 ) ( 1 1 16 16 )
+  - output Conv2D: ( 1 72 72 16 )
+[INFO] init layer 299 Conv2D /3/split_uv_path.2/split_uv_path.2.1/split_uv_path.2.1.0/Conv_output_0 in=[297 298 ] out=( 1 72 72 16 )
+[INFO] init layer 300 Const 3.split_uv_path.2.1.0.bias in=[] out=( 16 )
+[INFO] init layer 301 BiasAdd /3/split_uv_path.2/split_uv_path.2.1/split_uv_path.2.1.0/Conv_output_0_NOT_IN_GRAPH in=[299 300 ] out=( 1 72 72 16 )
+[INFO] init layer 302 Const 3.split_uv_path.2.2.0.weight in=[] out=( 3 1 16 1 )
+  - input conv2d: ( 1 72 72 16 ) ( 3 1 16 1 )
+  - output Conv2D: ( 1 72 72 16 )
+[INFO] init layer 303 Conv2D /3/split_uv_path.2/split_uv_path.2.2/split_uv_path.2.2.0/Conv_output_0 in=[301 302 ] out=( 1 72 72 16 )
+[INFO] init layer 304 Const 3.split_uv_path.2.2.0.bias in=[] out=( 16 )
+[INFO] init layer 305 BiasAdd /3/split_uv_path.2/split_uv_path.2.2/split_uv_path.2.2.0/Conv_output_0_NOT_IN_GRAPH in=[303 304 ] out=( 1 72 72 16 )
+[INFO] init layer 306 Const 3.split_uv_path.2.2.1.weight in=[] out=( 1 3 16 1 )
+  - input conv2d: ( 1 72 72 16 ) ( 1 3 16 1 )
+  - output Conv2D: ( 1 72 72 16 )
+[INFO] init layer 307 Conv2D /3/split_uv_path.2/split_uv_path.2.2/split_uv_path.2.2.1/Conv_output_0 in=[305 306 ] out=( 1 72 72 16 )
+[INFO] init layer 308 Const 3.split_uv_path.2.2.1.bias in=[] out=( 16 )
+[INFO] init layer 309 BiasAdd /3/split_uv_path.2/split_uv_path.2.2/split_uv_path.2.2.1/Conv_output_0_NOT_IN_GRAPH in=[307 308 ] out=( 1 72 72 16 )
+[INFO] init layer 310 Const 3.split_uv_path.2.2.2.weight in=[] out=( 1 1 16 16 )
+  - input conv2d: ( 1 72 72 16 ) ( 1 1 16 16 )
+  - output Conv2D: ( 1 72 72 16 )
+[INFO] init layer 311 Conv2D /3/split_uv_path.2/split_uv_path.2.2/split_uv_path.2.2.2/Conv_output_0 in=[309 310 ] out=( 1 72 72 16 )
+[INFO] init layer 312 Const 3.split_uv_path.2.2.2.bias in=[] out=( 16 )
+[INFO] init layer 313 BiasAdd /3/split_uv_path.2/split_uv_path.2.2/split_uv_path.2.2.2/Conv_output_0_NOT_IN_GRAPH in=[311 312 ] out=( 1 72 72 16 )
+  - ( 1 72 72 16 ) ( 1 72 72 16 )
+[INFO] init layer 314 Add /3/split_uv_path.2/Add_output_0 in=[-11 313 ] out=( 1 72 72 16 )
+[INFO] init layer -12 Copy copy in=[314 ] out=( 1 72 72 16 )
+[INFO] init layer 315 Const 3.split_uv_path.3.0.0.weight in=[] out=( 1 1 16 16 )
+  - input conv2d: ( 1 72 72 16 ) ( 1 1 16 16 )
+  - output Conv2D: ( 1 72 72 16 )
+[INFO] init layer 316 Conv2D /3/split_uv_path.3/split_uv_path.3.0/split_uv_path.3.0.0/Conv_output_0 in=[314 315 ] out=( 1 72 72 16 )
+[INFO] init layer 317 Const 3.split_uv_path.3.0.0.bias in=[] out=( 16 )
+[INFO] init layer 318 BiasAdd /3/split_uv_path.3/split_uv_path.3.0/split_uv_path.3.0.0/Conv_output_0_NOT_IN_GRAPH in=[316 317 ] out=( 1 72 72 16 )
+[INFO] init layer 319 Const onnx::PRelu_354 in=[] out=( 1 1 1 )
+[INFO] init layer 320 PReLU /3/split_uv_path.3/split_uv_path.3.0/split_uv_path.3.0.1/PRelu_output_0 in=[318 319 ] out=( 1 72 72 16 )
+[INFO] init layer 321 Const 3.split_uv_path.3.1.0.weight in=[] out=( 1 1 16 16 )
+  - input conv2d: ( 1 72 72 16 ) ( 1 1 16 16 )
+  - output Conv2D: ( 1 72 72 16 )
+[INFO] init layer 322 Conv2D /3/split_uv_path.3/split_uv_path.3.1/split_uv_path.3.1.0/Conv_output_0 in=[320 321 ] out=( 1 72 72 16 )
+[INFO] init layer 323 Const 3.split_uv_path.3.1.0.bias in=[] out=( 16 )
+[INFO] init layer 324 BiasAdd /3/split_uv_path.3/split_uv_path.3.1/split_uv_path.3.1.0/Conv_output_0_NOT_IN_GRAPH in=[322 323 ] out=( 1 72 72 16 )
+[INFO] init layer 325 Const 3.split_uv_path.3.2.0.weight in=[] out=( 3 1 16 1 )
+  - input conv2d: ( 1 72 72 16 ) ( 3 1 16 1 )
+  - output Conv2D: ( 1 72 72 16 )
+[INFO] init layer 326 Conv2D /3/split_uv_path.3/split_uv_path.3.2/split_uv_path.3.2.0/Conv_output_0 in=[324 325 ] out=( 1 72 72 16 )
+[INFO] init layer 327 Const 3.split_uv_path.3.2.0.bias in=[] out=( 16 )
+[INFO] init layer 328 BiasAdd /3/split_uv_path.3/split_uv_path.3.2/split_uv_path.3.2.0/Conv_output_0_NOT_IN_GRAPH in=[326 327 ] out=( 1 72 72 16 )
+[INFO] init layer 329 Const 3.split_uv_path.3.2.1.weight in=[] out=( 1 3 16 1 )
+  - input conv2d: ( 1 72 72 16 ) ( 1 3 16 1 )
+  - output Conv2D: ( 1 72 72 16 )
+[INFO] init layer 330 Conv2D /3/split_uv_path.3/split_uv_path.3.2/split_uv_path.3.2.1/Conv_output_0 in=[328 329 ] out=( 1 72 72 16 )
+[INFO] init layer 331 Const 3.split_uv_path.3.2.1.bias in=[] out=( 16 )
+[INFO] init layer 332 BiasAdd /3/split_uv_path.3/split_uv_path.3.2/split_uv_path.3.2.1/Conv_output_0_NOT_IN_GRAPH in=[330 331 ] out=( 1 72 72 16 )
+[INFO] init layer 333 Const 3.split_uv_path.3.2.2.weight in=[] out=( 1 1 16 16 )
+  - input conv2d: ( 1 72 72 16 ) ( 1 1 16 16 )
+  - output Conv2D: ( 1 72 72 16 )
+[INFO] init layer 334 Conv2D /3/split_uv_path.3/split_uv_path.3.2/split_uv_path.3.2.2/Conv_output_0 in=[332 333 ] out=( 1 72 72 16 )
+[INFO] init layer 335 Const 3.split_uv_path.3.2.2.bias in=[] out=( 16 )
+[INFO] init layer 336 BiasAdd /3/split_uv_path.3/split_uv_path.3.2/split_uv_path.3.2.2/Conv_output_0_NOT_IN_GRAPH in=[334 335 ] out=( 1 72 72 16 )
+  - ( 1 72 72 16 ) ( 1 72 72 16 )
+[INFO] init layer 337 Add /3/split_uv_path.3/Add_output_0 in=[-12 336 ] out=( 1 72 72 16 )
+[INFO] init layer 338 Const 3.split_uv_path.4.0.weight in=[] out=( 3 1 16 1 )
+  - input conv2d: ( 1 72 72 16 ) ( 3 1 16 1 )
+  - output Conv2D: ( 1 72 72 16 )
+[INFO] init layer 339 Conv2D /3/split_uv_path.4/split_uv_path.4.0/Conv_output_0 in=[337 338 ] out=( 1 72 72 16 )
+[INFO] init layer 340 Const 3.split_uv_path.4.0.bias in=[] out=( 16 )
+[INFO] init layer 341 BiasAdd /3/split_uv_path.4/split_uv_path.4.0/Conv_output_0_NOT_IN_GRAPH in=[339 340 ] out=( 1 72 72 16 )
+[INFO] init layer 342 Const 3.split_uv_path.4.1.weight in=[] out=( 1 3 16 1 )
+  - input conv2d: ( 1 72 72 16 ) ( 1 3 16 1 )
+  - output Conv2D: ( 1 72 72 16 )
+[INFO] init layer 343 Conv2D /3/split_uv_path.4/split_uv_path.4.1/Conv_output_0 in=[341 342 ] out=( 1 72 72 16 )
+[INFO] init layer 344 Const 3.split_uv_path.4.1.bias in=[] out=( 16 )
+[INFO] init layer 345 BiasAdd /3/split_uv_path.4/split_uv_path.4.1/Conv_output_0_NOT_IN_GRAPH in=[343 344 ] out=( 1 72 72 16 )
+[INFO] init layer 346 Const 3.split_uv_path.4.2.weight in=[] out=( 1 1 16 16 )
+  - input conv2d: ( 1 72 72 16 ) ( 1 1 16 16 )
+  - output Conv2D: ( 1 72 72 16 )
+[INFO] init layer 347 Conv2D /3/split_uv_path.4/split_uv_path.4.2/Conv_output_0 in=[345 346 ] out=( 1 72 72 16 )
+[INFO] init layer 348 Const 3.split_uv_path.4.2.bias in=[] out=( 16 )
+[INFO] init layer 349 BiasAdd /3/split_uv_path.4/split_uv_path.4.2/Conv_output_0_NOT_IN_GRAPH in=[347 348 ] out=( 1 72 72 16 )
+[INFO] init layer 350 Const onnx::PRelu_355 in=[] out=( 1 1 1 )
+[INFO] init layer 351 PReLU /3/split_uv_path.4/split_uv_path.4.3/PRelu_output_0 in=[349 350 ] out=( 1 72 72 16 )
+[INFO] init layer 352 Const 3.split_uv_path.5.0.weight in=[] out=( 3 3 2 16 )
+  - input conv2d: ( 1 72 72 16 ) ( 3 3 2 16 )
+  - output Conv2D: ( 1 72 72 2 )
+[INFO] init layer 353 Conv2D /3/split_uv_path.5/split_uv_path.5.0/Conv_output_0 in=[351 352 ] out=( 1 72 72 2 )
+[INFO] init layer 354 Const 3.split_uv_path.5.0.bias in=[] out=( 2 )
+[INFO] init layer 355 BiasAdd /3/split_uv_path.5/split_uv_path.5.0/Conv_output_0_NOT_IN_GRAPH in=[353 354 ] out=( 1 72 72 2 )
+[INFO] init layer 356 Const 331 in=[] out=( 1 )
+[INFO] init layer 357 Concat 331_NOT_IN_GRAPH in=[245 355 356 ] out=( 1 72 72 6 )
+[INFO] == end model init ==
+
+[INFO] == start model inference ==
+[INFO] 0 Placeholder (input.1): 0 0 0 0 0 0 0 0 ]	OK
+[INFO] 1 Placeholder (input.3): 0 0 0 0 0 0 0 0 ]	OK
+[INFO] 2 Placeholder (input.5): 0 0 0 0 0 0 0 0 ]	OK
+[INFO] 3 Placeholder (input.7): 0 0 0 0 0 0 0 0 ]	OK
+[INFO] 4 Const (0.branches.0.0.weight):	outputs=[0.00892886 -0.00137125 0.00864039 0.00411136 -0.00790459 0.00661138 -0.00855623 0.000674281  ...]	OK
+[INFO] 5 Conv2D (/0/branches.0/branches.0.0/Conv_output_0):	inputs={0, 4} 
+[ANALYZE] conv (in/out):	3	16
+void sadl::layers::Conv2D<T>::conv2d_3x3_s_peel(const sadl::Tensor<T>&, const sadl::Tensor<T>&) [with int s_h = 2; int s_w = 2; T = float]
+
+[WARN] generic version conv2d_3x3_g1_s_core inD=3 outD=16 s=[2 2]  144x144 2239 kMAC
+void sadl::layers::Conv2D<T>::conv2d_3x3_s_g1_core(const sadl::Tensor<T>&, const sadl::Tensor<T>&) [with int s_h = 2; int s_w = 2; int o_i = 0; int o_j = 0; T = float]
+outputs=[0 0 0 0 0 0 0 0  ...]	OK
+[INFO] 6 Const (0.branches.0.0.bias):	outputs=[0.232815 -0.0726776 -0.0947667 0.118648 0.133543 0.208934 0.12593 -0.0970266  ...]	OK
+[INFO] 7 BiasAdd (/0/branches.0/branches.0.0/Conv_output_0_NOT_IN_GRAPH):	inputs={5, 6} 
+[ANALYZE] add (in):	16
+outputs=[0.232815 -0.0726776 -0.0947667 0.118648 0.133543 0.208934 0.12593 -0.0970266  ...]	OK
+[INFO] 8 Const (0.branches.1.0.weight):	outputs=[-0.249153 0.263582 0.260416 0.263739 -0.247931 0.331903 -0.231401 -0.164247 ]	OK
+[INFO] 9 Conv2D (/0/branches.1/branches.1.0/Conv_output_0):	inputs={1, 8} 
+[ANALYZE] conv (in/out):	1	8
+
+[WARN] generic version conv2d_1x1_s_d inD=1 outD=8 s=[2 2]  144x144 41 kMAC
+void sadl::layers::Conv2D<T>::conv2d_1x1_s_d(const sadl::Tensor<T>&, const sadl::Tensor<T>&) [with int in_D = 1; int s_h = 2; int s_w = 2; T = float]
+outputs=[0 0 0 0 0 0 0 0  ...]	OK
+[INFO] 10 Const (0.branches.1.0.bias):	outputs=[0.0751573 -0.0794614 -0.0797717 -0.077608 0.076265 -0.0876034 0.0709618 0.0537291 ]	OK
+[INFO] 11 BiasAdd (/0/branches.1/branches.1.0/Conv_output_0_NOT_IN_GRAPH):	inputs={9, 10} 
+[ANALYZE] add (in):	8
+outputs=[0.0751573 -0.0794614 -0.0797717 -0.077608 0.076265 -0.0876034 0.0709618 0.0537291  ...]	OK
+[INFO] 12 Const (0.branches.2.0.weight):	outputs=[0.238344 0.282921 0.278881 -0.260188 0.261191 0.230287 0.119385 0.311185 ]	OK
+[INFO] 13 Conv2D (/0/branches.2/branches.2.0/Conv_output_0):	inputs={2, 12} 
+[ANALYZE] conv (in/out):	1	8
+
+[WARN] generic version conv2d_1x1_s_d inD=1 outD=8 s=[2 2]  144x144 41 kMAC
+void sadl::layers::Conv2D<T>::conv2d_1x1_s_d(const sadl::Tensor<T>&, const sadl::Tensor<T>&) [with int in_D = 1; int s_h = 2; int s_w = 2; T = float]
+outputs=[0 0 0 0 0 0 0 0  ...]	OK
+[INFO] 14 Const (0.branches.2.0.bias):	outputs=[-0.0727389 -0.0847457 -0.0838544 0.0766171 -0.0778761 -0.0698464 -0.0411244 -0.0837926 ]	OK
+[INFO] 15 BiasAdd (/0/branches.2/branches.2.0/Conv_output_0_NOT_IN_GRAPH):	inputs={13, 14} 
+[ANALYZE] add (in):	8
+outputs=[-0.0727389 -0.0847457 -0.0838544 0.0766171 -0.0778761 -0.0698464 -0.0411244 -0.0837926  ...]	OK
+[INFO] 16 Const (0.branches.3.0.weight):	outputs=[4.9049e-37 -4.90464e-37 4.90481e-37 4.90475e-37 -4.90477e-37 4.9049e-37 4.90479e-37 -4.905e-37 ]	OK
+[INFO] 17 Conv2D (/0/branches.3/branches.3.0/Conv_output_0):	inputs={3, 16} 
+[ANALYZE] conv (in/out):	1	8
+
+[WARN] generic version conv2d_1x1_s_d inD=1 outD=8 s=[2 2]  144x144 41 kMAC
+void sadl::layers::Conv2D<T>::conv2d_1x1_s_d(const sadl::Tensor<T>&, const sadl::Tensor<T>&) [with int in_D = 1; int s_h = 2; int s_w = 2; T = float]
+outputs=[0 0 0 0 0 0 0 0  ...]	OK
+[INFO] 18 Const (0.branches.3.0.bias):	outputs=[-4.47624e-32 -4.29013e-33 3.95531e-34 7.55235e-33 1.57271e-31 3.35015e-32 -1.83282e-34 -4.72099e-34 ]	OK
+[INFO] 19 BiasAdd (/0/branches.3/branches.3.0/Conv_output_0_NOT_IN_GRAPH):	inputs={17, 18} 
+[ANALYZE] add (in):	8
+outputs=[-4.47624e-32 -4.29013e-33 3.95531e-34 7.55235e-33 1.57271e-31 3.35015e-32 -1.83282e-34 -4.72099e-34  ...]	OK
+[INFO] 20 Const (/0/Concat_output_0):	outputs=[-1 ]	OK
+[INFO] 21 Concat (/0/Concat_output_0_NOT_IN_GRAPH):	inputs={7, 11, 15, 19, 20} outputs=[0.232815 -0.0726776 -0.0947667 0.118648 0.133543 0.208934 0.12593 -0.0970266  ...]	OK
+[INFO] 22 Const (1.0.weight):	outputs=[-4.90507e-37 -4.90493e-37 -4.90469e-37 4.90462e-37 4.905e-37 -4.90481e-37 4.90465e-37 4.90466e-37  ...]	OK
+[INFO] 23 Conv2D (/1/1.0/Conv_output_0):	inputs={21, 22} 
+[ANALYZE] conv (in/out):	40	16
+
+[WARN] generic version conv2d_1x1_s inD=40 outD=16 s=[1 1] 72x72 3317 kMAC
+void sadl::layers::Conv2D<T>::conv2d_1x1_s(const sadl::Tensor<T>&, const sadl::Tensor<T>&) [with int s_h = 1; int s_w = 1; T = float]
+outputs=[-4.88236e-38 0.397843 0.491244 -1.3312e-36 0.339145 -2.0254e-37 6.70642e-37 6.59005e-37  ...]	OK
+[INFO] 24 Const (1.0.bias):	outputs=[4.905e-37 0.276956 0.291177 -4.90471e-37 0.362211 -4.90491e-37 4.90455e-37 4.90461e-37  ...]	OK
+[INFO] 25 BiasAdd (/1/1.0/Conv_output_0_NOT_IN_GRAPH):	inputs={23, 24} 
+[ANALYZE] add (in):	16
+outputs=[4.41677e-37 0.674799 0.782421 -1.82167e-36 0.701356 -6.93031e-37 1.1611e-36 1.14947e-36  ...]	OK
+[INFO] 26 Const (onnx::PRelu_332):	outputs=[-0.10257 ]	OK
+[INFO] 27 PReLU (/1/1.1/PRelu_output_0):	inputs={25, 26} 
+[ANALYZE] prelu (in):	82944
+bool sadl::layers::PReLU<T>::apply_simd256(std::vector<sadl::Tensor<T>*>&) [with bool multialpha = false; T = float]
+outputs=[4.41677e-37 0.674799 0.782421 1.86849e-37 0.701356 7.10844e-38 1.1611e-36 1.14947e-36  ...]	OK
+[INFO] 28 Const (2.0.weight):	outputs=[4.90496e-37 -0.015311 -1.37359 -4.90475e-37 0.01466 4.9049e-37 4.90504e-37 4.90458e-37  ...]	OK
+[INFO] 29 Conv2D (/2/2.0/Conv_output_0):	inputs={27, 28} 
+[ANALYZE] conv (in/out):	16	16
+void sadl::layers::Conv2D<T>::conv2d_ixj_s_peel(const sadl::Tensor<T>&, const sadl::Tensor<T>&) [with int s_h = 1; int s_w = 1; T = float]
+
+[WARN] partially generic version conv2d_ixj_s11_gD_d_core 3x1g16 inD=16 outD=16 s=[1 1]  72x72 ?? kMAC
+void sadl::layers::Conv2D<T>::conv2d_ixj_s11_gD_d_core(const sadl::Tensor<T>&, const sadl::Tensor<T>&) [with int in_D = 16; int s_h = 1; int s_w = 0; int o_i = 0; int o_j = 0; T = float]
+outputs=[0 0.739558 0.0944781 0 0.833712 0 0 0  ...]	OK
+[INFO] 30 Const (2.0.bias):	outputs=[4.90488e-37 -0.038941 0.193651 4.905e-37 -0.0268096 -4.90468e-37 -4.905e-37 -4.90493e-37  ...]	OK
+[INFO] 31 BiasAdd (/2/2.0/Conv_output_0_NOT_IN_GRAPH):	inputs={29, 30} 
+[ANALYZE] add (in):	16
+outputs=[4.90488e-37 0.700617 0.288129 4.905e-37 0.806902 -4.90468e-37 -4.905e-37 -4.90493e-37  ...]	OK
+[INFO] 32 Const (2.1.weight):	outputs=[-4.90465e-37 4.90479e-37 0.150189 0.272986 0.218909 -0.284769 4.90483e-37 -4.90462e-37  ...]	OK
+[INFO] 33 Conv2D (/2/2.1/Conv_output_0):	inputs={31, 32} 
+[ANALYZE] conv (in/out):	16	32
+void sadl::layers::Conv2D<T>::conv2d_ixj_s_peel(const sadl::Tensor<T>&, const sadl::Tensor<T>&) [with int s_h = 1; int s_w = 1; T = float]
+
+[WARN] generic version conv2d_ixj_s_core (stride known) 1x3g16 inD=16 outD=32 s=[1 1]  72x72 ?? kMAC
+void sadl::layers::Conv2D<T>::conv2d_ixj_s_core(const sadl::Tensor<T>&, const sadl::Tensor<T>&) [with int s_h = 1; int s_w = 1; int o_i = 0; int o_j = 0; T = float]
+outputs=[0 0 0.676511 0.173461 -0.205084 -0.314375 0 0  ...]	OK
+[INFO] 34 Const (2.1.bias):	outputs=[-5.18241e-28 -5.18179e-28 -0.0394753 0.00136986 -0.0795574 -0.119774 -5.18331e-28 -5.18312e-28  ...]	OK
+[INFO] 35 BiasAdd (/2/2.1/Conv_output_0_NOT_IN_GRAPH):	inputs={33, 34} 
+[ANALYZE] add (in):	32
+outputs=[-5.18241e-28 -5.18179e-28 0.637036 0.174831 -0.284642 -0.434149 -5.18331e-28 -5.18312e-28  ...]	OK
+[INFO] 36 Const (2.2.weight):	outputs=[-1.00829e-29 -1.00705e-29 0.0831696 0.0382208 0.155645 0.227692 -1.00869e-29 -1.0143e-29  ...]	OK
+[INFO] 37 Conv2D (/2/2.2/Conv_output_0):	inputs={35, 36} 
+[ANALYZE] conv (in/out):	32	32
+void sadl::layers::Conv2D<T>::simd8_conv2d_1x1_s_d(const sadl::Tensor<T>&, const sadl::Tensor<T>&) [with int in_D = 32; int s_h = 1; int s_w = 1; T = float]
+outputs=[-0.017933 7.97975e-32 -7.38988e-33 -7.43074e-30 -0.320477 -3.11958e-35 0.0628173 1.19146e-36  ...]	OK
+[INFO] 38 Const (2.2.bias):	outputs=[0.017986 -1.37578e-31 1.35857e-32 1.45e-29 0.26065 1.51422e-35 0.152004 4.90504e-37  ...]	OK
+[INFO] 39 BiasAdd (/2/2.2/Conv_output_0_NOT_IN_GRAPH):	inputs={37, 38} 
+[ANALYZE] add (in):	32
+outputs=[5.30612e-05 -5.77802e-32 6.19585e-33 7.06929e-30 -0.059827 -1.60536e-35 0.214821 1.68196e-36  ...]	OK
+[INFO] 40 Const (onnx::PRelu_333):	outputs=[0.0789829 ]	OK
+[INFO] 41 PReLU (/2/2.3/PRelu_output_0):	inputs={39, 40} 
+[ANALYZE] prelu (in):	165888
+bool sadl::layers::PReLU<T>::apply_simd256(std::vector<sadl::Tensor<T>*>&) [with bool multialpha = false; T = float]
+outputs=[5.30612e-05 -4.56365e-33 6.19585e-33 7.06929e-30 -0.00472531 -1.26796e-36 0.214821 1.68196e-36  ...]	OK
+[INFO] 42 Slice (/3/Slice_output_0):	inputs={41} outputs=[5.30612e-05 -4.56365e-33 6.19585e-33 7.06929e-30 -0.00472531 -1.26796e-36 0.214821 1.68196e-36  ...]	OK
+[INFO] -1 Copy (copy):	inputs={42} outputs=[5.30612e-05 -4.56365e-33 6.19585e-33 7.06929e-30 -0.00472531 -1.26796e-36 0.214821 1.68196e-36  ...]	OK
+[INFO] 43 Slice (/3/Slice_1_output_0):	inputs={41} outputs=[3.90965e-33 2.61512e-34 -1.42547e-38 0.761926 -4.18213e-38 -7.71519e-38 -7.7157e-38 -5.53702e-38  ...]	OK
+[INFO] -2 Copy (copy):	inputs={43} outputs=[3.90965e-33 2.61512e-34 -1.42547e-38 0.761926 -4.18213e-38 -7.71519e-38 -7.7157e-38 -5.53702e-38  ...]	OK
+[INFO] 44 Const (3.split_y_path.0.0.0.weight):	outputs=[4.9049e-37 -4.90494e-37 4.90466e-37 4.90504e-37 -4.90481e-37 -4.90458e-37 4.90466e-37 -4.90486e-37  ...]	OK
+[INFO] 45 Conv2D (/3/split_y_path.0/split_y_path.0.0/split_y_path.0.0.0/Conv_output_0):	inputs={42, 44} 
+[ANALYZE] conv (in/out):	16	32
+void sadl::layers::Conv2D<T>::simd8_conv2d_1x1_s_d(const sadl::Tensor<T>&, const sadl::Tensor<T>&) [with int in_D = 16; int s_h = 1; int s_w = 1; T = float]
+outputs=[-1.92816e-37 -1.92824e-37 1.92827e-37 -1.92815e-37 -4.03555e-37 -1.92831e-37 -4.03535e-37 -4.03561e-37  ...]	OK
+[INFO] 46 Const (3.split_y_path.0.0.0.bias):	outputs=[4.90458e-37 4.90504e-37 4.90481e-37 -4.90464e-37 4.90493e-37 -4.90475e-37 -4.90475e-37 4.90465e-37  ...]	OK
+[INFO] 47 BiasAdd (/3/split_y_path.0/split_y_path.0.0/split_y_path.0.0.0/Conv_output_0_NOT_IN_GRAPH):	inputs={45, 46} 
+[ANALYZE] add (in):	32
+outputs=[2.97642e-37 2.9768e-37 6.83308e-37 -6.83279e-37 8.69384e-38 -6.83306e-37 -8.9401e-37 8.69043e-38  ...]	OK
+[INFO] 48 Const (onnx::PRelu_342):	outputs=[-4.90466e-37 ]	OK
+[INFO] 49 PReLU (/3/split_y_path.0/split_y_path.0.0/split_y_path.0.0.1/PRelu_output_0):	inputs={47, 48} 
+[ANALYZE] prelu (in):	165888
+bool sadl::layers::PReLU<T>::apply_simd256(std::vector<sadl::Tensor<T>*>&) [with bool multialpha = false; T = float]
+outputs=[2.97642e-37 2.9768e-37 6.83308e-37 0 8.69384e-38 0 0 8.69043e-38  ...]	OK
+[INFO] 50 Const (3.split_y_path.0.1.0.weight):	outputs=[-4.90465e-37 4.90472e-37 -4.90466e-37 4.905e-37 4.90466e-37 4.90472e-37 -4.90466e-37 -4.90494e-37  ...]	OK
+[INFO] 51 Conv2D (/3/split_y_path.0/split_y_path.0.1/split_y_path.0.1.0/Conv_output_0):	inputs={49, 50} 
+[ANALYZE] conv (in/out):	32	16
+void sadl::layers::Conv2D<T>::simd8_conv2d_1x1_s_d(const sadl::Tensor<T>&, const sadl::Tensor<T>&) [with int in_D = 32; int s_h = 1; int s_w = 1; T = float]
+outputs=[0 0 0 0 0 0 0 0  ...]	OK
+[INFO] 52 Const (3.split_y_path.0.1.0.bias):	outputs=[-4.90475e-37 -4.90475e-37 4.90479e-37 4.90481e-37 -4.905e-37 -4.90475e-37 -4.9049e-37 4.90457e-37  ...]	OK
+[INFO] 53 BiasAdd (/3/split_y_path.0/split_y_path.0.1/split_y_path.0.1.0/Conv_output_0_NOT_IN_GRAPH):	inputs={51, 52} 
+[ANALYZE] add (in):	16
+outputs=[-4.90475e-37 -4.90475e-37 4.90479e-37 4.90481e-37 -4.905e-37 -4.90475e-37 -4.9049e-37 4.90457e-37  ...]	OK
+[INFO] 54 Const (3.split_y_path.0.2.0.weight):	outputs=[4.90458e-37 -4.90466e-37 4.90503e-37 4.90496e-37 4.90504e-37 -4.90476e-37 -4.90459e-37 4.90462e-37  ...]	OK
+[INFO] 55 Conv2D (/3/split_y_path.0/split_y_path.0.2/split_y_path.0.2.0/Conv_output_0):	inputs={53, 54} 
+[ANALYZE] conv (in/out):	16	16
+void sadl::layers::Conv2D<T>::conv2d_ixj_s_peel(const sadl::Tensor<T>&, const sadl::Tensor<T>&) [with int s_h = 1; int s_w = 1; T = float]
+
+[WARN] partially generic version conv2d_ixj_s11_gD_d_core 3x1g16 inD=16 outD=16 s=[1 1]  72x72 ?? kMAC
+void sadl::layers::Conv2D<T>::conv2d_ixj_s11_gD_d_core(const sadl::Tensor<T>&, const sadl::Tensor<T>&) [with int in_D = 16; int s_h = 1; int s_w = 0; int o_i = 0; int o_j = 0; T = float]
+outputs=[0 0 0 0 0 0 0 0  ...]	OK
+[INFO] 56 Const (3.split_y_path.0.2.0.bias):	outputs=[-4.90507e-37 4.90488e-37 4.90464e-37 4.90457e-37 -4.90475e-37 -4.90469e-37 -4.90466e-37 4.90471e-37  ...]	OK
+[INFO] 57 BiasAdd (/3/split_y_path.0/split_y_path.0.2/split_y_path.0.2.0/Conv_output_0_NOT_IN_GRAPH):	inputs={55, 56} 
+[ANALYZE] add (in):	16
+outputs=[-4.90507e-37 4.90488e-37 4.90464e-37 4.90457e-37 -4.90475e-37 -4.90469e-37 -4.90466e-37 4.90471e-37  ...]	OK
+[INFO] 58 Const (3.split_y_path.0.2.1.weight):	outputs=[-4.90455e-37 4.9049e-37 -4.90488e-37 -4.90469e-37 4.90456e-37 4.90455e-37 4.90458e-37 4.90475e-37  ...]	OK
+[INFO] 59 Conv2D (/3/split_y_path.0/split_y_path.0.2/split_y_path.0.2.1/Conv_output_0):	inputs={57, 58} 
+[ANALYZE] conv (in/out):	16	16
+void sadl::layers::Conv2D<T>::conv2d_ixj_s_peel(const sadl::Tensor<T>&, const sadl::Tensor<T>&) [with int s_h = 1; int s_w = 1; T = float]
+
+[WARN] partially generic version conv2d_ixj_s11_gD_d_core 1x3g16 inD=16 outD=16 s=[1 1]  72x72 ?? kMAC
+void sadl::layers::Conv2D<T>::conv2d_ixj_s11_gD_d_core(const sadl::Tensor<T>&, const sadl::Tensor<T>&) [with int in_D = 16; int s_h = 0; int s_w = 1; int o_i = 0; int o_j = 0; T = float]
+outputs=[0 0 0 0 0 0 0 0  ...]	OK
+[INFO] 60 Const (3.split_y_path.0.2.1.bias):	outputs=[-2.41175e-35 -3.10823e-35 2.79904e-35 2.50793e-35 -1.47785e-35 -2.39503e-35 1.87366e-35 2.89055e-35  ...]	OK
+[INFO] 61 BiasAdd (/3/split_y_path.0/split_y_path.0.2/split_y_path.0.2.1/Conv_output_0_NOT_IN_GRAPH):	inputs={59, 60} 
+[ANALYZE] add (in):	16
+outputs=[-2.41175e-35 -3.10823e-35 2.79904e-35 2.50793e-35 -1.47785e-35 -2.39503e-35 1.87366e-35 2.89055e-35  ...]	OK
+[INFO] 62 Const (3.split_y_path.0.2.2.weight):	outputs=[-6.1924e-35 -5.75149e-35 5.79411e-35 5.90279e-35 -6.00401e-35 -6.96001e-35 6.3195e-35 5.91086e-35  ...]	OK
+[INFO] 63 Conv2D (/3/split_y_path.0/split_y_path.0.2/split_y_path.0.2.2/Conv_output_0):	inputs={61, 62} 
+[ANALYZE] conv (in/out):	16	16
+void sadl::layers::Conv2D<T>::simd8_conv2d_1x1_s_d(const sadl::Tensor<T>&, const sadl::Tensor<T>&) [with int in_D = 16; int s_h = 1; int s_w = 1; T = float]
+outputs=[0 0 0 0 0 0 0 0  ...]	OK
+[INFO] 64 Const (3.split_y_path.0.2.2.bias):	outputs=[-0.0173245 -5.00453e-31 4.98155e-33 3.91871e-29 -0.0355163 1.44366e-36 -0.0328882 4.90465e-37  ...]	OK
+[INFO] 65 BiasAdd (/3/split_y_path.0/split_y_path.0.2/split_y_path.0.2.2/Conv_output_0_NOT_IN_GRAPH):	inputs={63, 64} 
+[ANALYZE] add (in):	16
+outputs=[-0.0173245 -5.00453e-31 4.98155e-33 3.91871e-29 -0.0355163 1.44366e-36 -0.0328882 4.90465e-37  ...]	OK
+[INFO] 66 Add (/3/split_y_path.0/Add_output_0):	inputs={-1, 65} 
+[ANALYZE] add (in):	82944
+outputs=[-0.0172714 -5.05017e-31 1.11774e-32 4.62564e-29 -0.0402416 1.75704e-37 0.181933 2.17243e-36  ...]	OK
+[INFO] -3 Copy (copy):	inputs={66} outputs=[-0.0172714 -5.05017e-31 1.11774e-32 4.62564e-29 -0.0402416 1.75704e-37 0.181933 2.17243e-36  ...]	OK
+[INFO] 67 Const (3.split_y_path.1.0.0.weight):	outputs=[4.90495e-37 4.90496e-37 4.90458e-37 4.90457e-37 4.90476e-37 4.90455e-37 -4.90462e-37 -4.90469e-37  ...]	OK
+[INFO] 68 Conv2D (/3/split_y_path.1/split_y_path.1.0/split_y_path.1.0.0/Conv_output_0):	inputs={66, 67} 
+[ANALYZE] conv (in/out):	16	32
+void sadl::layers::Conv2D<T>::simd8_conv2d_1x1_s_d(const sadl::Tensor<T>&, const sadl::Tensor<T>&) [with int in_D = 16; int s_h = 1; int s_w = 1; T = float]
+outputs=[1.7223e-37 3.90186e-37 3.90167e-37 -3.90162e-37 1.72228e-37 2.11709e-37 -2.117e-37 -2.11713e-37  ...]	OK
+[INFO] 69 Const (3.split_y_path.1.0.0.bias):	outputs=[4.90469e-37 -4.90472e-37 -4.90492e-37 -4.90466e-37 -4.90496e-37 4.90458e-37 4.90469e-37 4.90469e-37  ...]	OK
+[INFO] 70 BiasAdd (/3/split_y_path.1/split_y_path.1.0/split_y_path.1.0.0/Conv_output_0_NOT_IN_GRAPH):	inputs={68, 69} 
+[ANALYZE] add (in):	32
+outputs=[6.62699e-37 -1.00286e-37 -1.00325e-37 -8.80628e-37 -3.18268e-37 7.02167e-37 2.78769e-37 2.78756e-37  ...]	OK
+[INFO] 71 Const (onnx::PRelu_343):	outputs=[-4.90469e-37 ]	OK
+[INFO] 72 PReLU (/3/split_y_path.1/split_y_path.1.0/split_y_path.1.0.1/PRelu_output_0):	inputs={70, 71} 
+[ANALYZE] prelu (in):	165888
+bool sadl::layers::PReLU<T>::apply_simd256(std::vector<sadl::Tensor<T>*>&) [with bool multialpha = false; T = float]
+outputs=[6.62699e-37 0 0 0 0 7.02167e-37 2.78769e-37 2.78756e-37  ...]	OK
+[INFO] 73 Const (3.split_y_path.1.1.0.weight):	outputs=[-4.90476e-37 -4.90459e-37 -4.90458e-37 -4.90457e-37 4.90493e-37 4.90472e-37 4.90496e-37 -4.905e-37  ...]	OK
+[INFO] 74 Conv2D (/3/split_y_path.1/split_y_path.1.1/split_y_path.1.1.0/Conv_output_0):	inputs={72, 73} 
+[ANALYZE] conv (in/out):	32	16
+void sadl::layers::Conv2D<T>::simd8_conv2d_1x1_s_d(const sadl::Tensor<T>&, const sadl::Tensor<T>&) [with int in_D = 32; int s_h = 1; int s_w = 1; T = float]
+outputs=[0 0 0 0 0 0 0 0  ...]	OK
+[INFO] 75 Const (3.split_y_path.1.1.0.bias):	outputs=[-4.90463e-37 4.90488e-37 -4.90462e-37 -4.90481e-37 4.90496e-37 -4.905e-37 -4.90472e-37 -4.90455e-37  ...]	OK
+[INFO] 76 BiasAdd (/3/split_y_path.1/split_y_path.1.1/split_y_path.1.1.0/Conv_output_0_NOT_IN_GRAPH):	inputs={74, 75} 
+[ANALYZE] add (in):	16
+outputs=[-4.90463e-37 4.90488e-37 -4.90462e-37 -4.90481e-37 4.90496e-37 -4.905e-37 -4.90472e-37 -4.90455e-37  ...]	OK
+[INFO] 77 Const (3.split_y_path.1.2.0.weight):	outputs=[4.90492e-37 4.90504e-37 -4.9049e-37 4.90504e-37 4.90496e-37 4.90499e-37 -4.90464e-37 4.90455e-37  ...]	OK
+[INFO] 78 Conv2D (/3/split_y_path.1/split_y_path.1.2/split_y_path.1.2.0/Conv_output_0):	inputs={76, 77} 
+[ANALYZE] conv (in/out):	16	16
+void sadl::layers::Conv2D<T>::conv2d_ixj_s_peel(const sadl::Tensor<T>&, const sadl::Tensor<T>&) [with int s_h = 1; int s_w = 1; T = float]
+
+[WARN] partially generic version conv2d_ixj_s11_gD_d_core 3x1g16 inD=16 outD=16 s=[1 1]  72x72 ?? kMAC
+void sadl::layers::Conv2D<T>::conv2d_ixj_s11_gD_d_core(const sadl::Tensor<T>&, const sadl::Tensor<T>&) [with int in_D = 16; int s_h = 1; int s_w = 0; int o_i = 0; int o_j = 0; T = float]
+outputs=[0 0 0 0 0 0 0 0  ...]	OK
+[INFO] 79 Const (3.split_y_path.1.2.0.bias):	outputs=[4.90457e-37 -4.90469e-37 4.90458e-37 4.90496e-37 4.90469e-37 -4.90458e-37 -4.90472e-37 -4.90492e-37  ...]	OK
+[INFO] 80 BiasAdd (/3/split_y_path.1/split_y_path.1.2/split_y_path.1.2.0/Conv_output_0_NOT_IN_GRAPH):	inputs={78, 79} 
+[ANALYZE] add (in):	16
+outputs=[4.90457e-37 -4.90469e-37 4.90458e-37 4.90496e-37 4.90469e-37 -4.90458e-37 -4.90472e-37 -4.90492e-37  ...]	OK
+[INFO] 81 Const (3.split_y_path.1.2.1.weight):	outputs=[-4.9049e-37 4.90462e-37 -4.90466e-37 4.90477e-37 4.90466e-37 -4.90455e-37 4.90488e-37 -4.90481e-37  ...]	OK
+[INFO] 82 Conv2D (/3/split_y_path.1/split_y_path.1.2/split_y_path.1.2.1/Conv_output_0):	inputs={80, 81} 
+[ANALYZE] conv (in/out):	16	16
+void sadl::layers::Conv2D<T>::conv2d_ixj_s_peel(const sadl::Tensor<T>&, const sadl::Tensor<T>&) [with int s_h = 1; int s_w = 1; T = float]
+
+[WARN] partially generic version conv2d_ixj_s11_gD_d_core 1x3g16 inD=16 outD=16 s=[1 1]  72x72 ?? kMAC
+void sadl::layers::Conv2D<T>::conv2d_ixj_s11_gD_d_core(const sadl::Tensor<T>&, const sadl::Tensor<T>&) [with int in_D = 16; int s_h = 0; int s_w = 1; int o_i = 0; int o_j = 0; T = float]
+outputs=[0 0 0 0 0 0 0 0  ...]	OK
+[INFO] 83 Const (3.split_y_path.1.2.1.bias):	outputs=[-1.92266e-35 -1.51903e-35 2.53484e-35 1.62432e-35 2.0217e-35 -2.31205e-35 1.50164e-35 1.66274e-35  ...]	OK
+[INFO] 84 BiasAdd (/3/split_y_path.1/split_y_path.1.2/split_y_path.1.2.1/Conv_output_0_NOT_IN_GRAPH):	inputs={82, 83} 
+[ANALYZE] add (in):	16
+outputs=[-1.92266e-35 -1.51903e-35 2.53484e-35 1.62432e-35 2.0217e-35 -2.31205e-35 1.50164e-35 1.66274e-35  ...]	OK
+[INFO] 85 Const (3.split_y_path.1.2.2.weight):	outputs=[-6.39302e-35 -6.0742e-35 6.25436e-35 6.29065e-35 6.39731e-35 -6.35134e-35 5.92386e-35 6.21844e-35  ...]	OK
+[INFO] 86 Conv2D (/3/split_y_path.1/split_y_path.1.2/split_y_path.1.2.2/Conv_output_0):	inputs={84, 85} 
+[ANALYZE] conv (in/out):	16	16
+void sadl::layers::Conv2D<T>::simd8_conv2d_1x1_s_d(const sadl::Tensor<T>&, const sadl::Tensor<T>&) [with int in_D = 16; int s_h = 1; int s_w = 1; T = float]
+outputs=[0 0 0 0 0 0 0 0  ...]	OK
+[INFO] 87 Const (3.split_y_path.1.2.2.bias):	outputs=[-0.0173245 2.66041e-31 -2.84355e-32 -1.70749e-29 -0.0331595 1.44366e-36 -0.0339616 -4.90479e-37  ...]	OK
+[INFO] 88 BiasAdd (/3/split_y_path.1/split_y_path.1.2/split_y_path.1.2.2/Conv_output_0_NOT_IN_GRAPH):	inputs={86, 87} 
+[ANALYZE] add (in):	16
+outputs=[-0.0173245 2.66041e-31 -2.84355e-32 -1.70749e-29 -0.0331595 1.44366e-36 -0.0339616 -4.90479e-37  ...]	OK
+[INFO] 89 Add (/3/split_y_path.1/Add_output_0):	inputs={-3, 88} 
+[ANALYZE] add (in):	82944
+outputs=[-0.0345959 -2.38976e-31 -1.72581e-32 2.91815e-29 -0.0734011 1.61937e-36 0.147971 1.68195e-36  ...]	OK
+[INFO] -4 Copy (copy):	inputs={89} outputs=[-0.0345959 -2.38976e-31 -1.72581e-32 2.91815e-29 -0.0734011 1.61937e-36 0.147971 1.68195e-36  ...]	OK
+[INFO] 90 Const (3.split_y_path.2.0.0.weight):	outputs=[4.90482e-37 4.905e-37 4.90493e-37 -4.90464e-37 -4.90457e-37 -4.90496e-37 -4.90476e-37 4.90507e-37  ...]	OK
+[INFO] 91 Conv2D (/3/split_y_path.2/split_y_path.2.0/split_y_path.2.0.0/Conv_output_0):	inputs={89, 90} 
+[ANALYZE] conv (in/out):	16	32
+void sadl::layers::Conv2D<T>::simd8_conv2d_1x1_s_d(const sadl::Tensor<T>&, const sadl::Tensor<T>&) [with int in_D = 16; int s_h = 1; int s_w = 1; T = float]
+outputs=[1.94995e-37 1.22989e-37 -1.94993e-37 -1.94994e-37 -3.74106e-37 1.22988e-37 -2.68163e-37 -3.02085e-37  ...]	OK
+[INFO] 92 Const (3.split_y_path.2.0.0.bias):	outputs=[4.90466e-37 -4.90455e-37 -4.90502e-37 4.90462e-37 -4.90496e-37 -4.905e-37 4.905e-37 4.90469e-37  ...]	OK
+[INFO] 93 BiasAdd (/3/split_y_path.2/split_y_path.2.0/split_y_path.2.0.0/Conv_output_0_NOT_IN_GRAPH):	inputs={91, 92} 
+[ANALYZE] add (in):	32
+outputs=[6.8546e-37 -3.67466e-37 -6.85495e-37 2.95467e-37 -8.64602e-37 -3.67512e-37 2.22338e-37 1.88384e-37  ...]	OK
+[INFO] 94 Const (onnx::PRelu_344):	outputs=[-4.90472e-37 ]	OK
+[INFO] 95 PReLU (/3/split_y_path.2/split_y_path.2.0/split_y_path.2.0.1/PRelu_output_0):	inputs={93, 94} 
+[ANALYZE] prelu (in):	165888
+bool sadl::layers::PReLU<T>::apply_simd256(std::vector<sadl::Tensor<T>*>&) [with bool multialpha = false; T = float]
+outputs=[6.8546e-37 0 0 2.95467e-37 0 0 2.22338e-37 1.88384e-37  ...]	OK
+[INFO] 96 Const (3.split_y_path.2.1.0.weight):	outputs=[-4.90468e-37 4.90457e-37 -4.90488e-37 -4.90468e-37 4.90473e-37 4.90472e-37 -4.90472e-37 -4.90475e-37  ...]	OK
+[INFO] 97 Conv2D (/3/split_y_path.2/split_y_path.2.1/split_y_path.2.1.0/Conv_output_0):	inputs={95, 96} 
+[ANALYZE] conv (in/out):	32	16
+void sadl::layers::Conv2D<T>::simd8_conv2d_1x1_s_d(const sadl::Tensor<T>&, const sadl::Tensor<T>&) [with int in_D = 32; int s_h = 1; int s_w = 1; T = float]
+outputs=[0 0 0 0 0 0 0 0  ...]	OK
+[INFO] 98 Const (3.split_y_path.2.1.0.bias):	outputs=[-4.90472e-37 -4.90455e-37 -4.90465e-37 4.90469e-37 4.90466e-37 -4.90475e-37 -4.90504e-37 -4.90507e-37  ...]	OK
+[INFO] 99 BiasAdd (/3/split_y_path.2/split_y_path.2.1/split_y_path.2.1.0/Conv_output_0_NOT_IN_GRAPH):	inputs={97, 98} 
+[ANALYZE] add (in):	16
+outputs=[-4.90472e-37 -4.90455e-37 -4.90465e-37 4.90469e-37 4.90466e-37 -4.90475e-37 -4.90504e-37 -4.90507e-37  ...]	OK
+[INFO] 100 Const (3.split_y_path.2.2.0.weight):	outputs=[4.90479e-37 4.90481e-37 4.90457e-37 -4.90457e-37 -4.90464e-37 4.90458e-37 4.90466e-37 -4.90462e-37  ...]	OK
+[INFO] 101 Conv2D (/3/split_y_path.2/split_y_path.2.2/split_y_path.2.2.0/Conv_output_0):	inputs={99, 100} 
+[ANALYZE] conv (in/out):	16	16
+void sadl::layers::Conv2D<T>::conv2d_ixj_s_peel(const sadl::Tensor<T>&, const sadl::Tensor<T>&) [with int s_h = 1; int s_w = 1; T = float]
+
+[WARN] partially generic version conv2d_ixj_s11_gD_d_core 3x1g16 inD=16 outD=16 s=[1 1]  72x72 ?? kMAC
+void sadl::layers::Conv2D<T>::conv2d_ixj_s11_gD_d_core(const sadl::Tensor<T>&, const sadl::Tensor<T>&) [with int in_D = 16; int s_h = 1; int s_w = 0; int o_i = 0; int o_j = 0; T = float]
+outputs=[0 0 0 0 0 0 0 0  ...]	OK
+[INFO] 102 Const (3.split_y_path.2.2.0.bias):	outputs=[-4.90466e-37 -7.95024e-37 -4.9049e-37 -4.90468e-37 -4.90469e-37 4.90462e-37 4.90464e-37 4.90468e-37  ...]	OK
+[INFO] 103 BiasAdd (/3/split_y_path.2/split_y_path.2.2/split_y_path.2.2.0/Conv_output_0_NOT_IN_GRAPH):	inputs={101, 102} 
+[ANALYZE] add (in):	16
+outputs=[-4.90466e-37 -7.95024e-37 -4.9049e-37 -4.90468e-37 -4.90469e-37 4.90462e-37 4.90464e-37 4.90468e-37  ...]	OK
+[INFO] 104 Const (3.split_y_path.2.2.1.weight):	outputs=[4.9049e-37 1.66686e-37 -4.90488e-37 -4.90499e-37 -4.90504e-37 4.90484e-37 -4.90492e-37 -4.90472e-37  ...]	OK
+[INFO] 105 Conv2D (/3/split_y_path.2/split_y_path.2.2/split_y_path.2.2.1/Conv_output_0):	inputs={103, 104} 
+[ANALYZE] conv (in/out):	16	16
+void sadl::layers::Conv2D<T>::conv2d_ixj_s_peel(const sadl::Tensor<T>&, const sadl::Tensor<T>&) [with int s_h = 1; int s_w = 1; T = float]
+
+[WARN] partially generic version conv2d_ixj_s11_gD_d_core 1x3g16 inD=16 outD=16 s=[1 1]  72x72 ?? kMAC
+void sadl::layers::Conv2D<T>::conv2d_ixj_s11_gD_d_core(const sadl::Tensor<T>&, const sadl::Tensor<T>&) [with int in_D = 16; int s_h = 0; int s_w = 1; int o_i = 0; int o_j = 0; T = float]
+outputs=[0 0 0 0 0 0 0 0  ...]	OK
+[INFO] 106 Const (3.split_y_path.2.2.1.bias):	outputs=[2.62812e-35 -2.15555e-35 -1.43026e-35 2.3642e-35 2.61221e-35 3.21561e-35 2.3197e-35 -2.33588e-35  ...]	OK
+[INFO] 107 BiasAdd (/3/split_y_path.2/split_y_path.2.2/split_y_path.2.2.1/Conv_output_0_NOT_IN_GRAPH):	inputs={105, 106} 
+[ANALYZE] add (in):	16
+outputs=[2.62812e-35 -2.15555e-35 -1.43026e-35 2.3642e-35 2.61221e-35 3.21561e-35 2.3197e-35 -2.33588e-35  ...]	OK
+[INFO] 108 Const (3.split_y_path.2.2.2.weight):	outputs=[6.07773e-35 -7.91906e-35 -5.98812e-35 5.98684e-35 6.05326e-35 5.91567e-35 6.16865e-35 -6.28927e-35  ...]	OK
+[INFO] 109 Conv2D (/3/split_y_path.2/split_y_path.2.2/split_y_path.2.2.2/Conv_output_0):	inputs={107, 108} 
+[ANALYZE] conv (in/out):	16	16
+void sadl::layers::Conv2D<T>::simd8_conv2d_1x1_s_d(const sadl::Tensor<T>&, const sadl::Tensor<T>&) [with int in_D = 16; int s_h = 1; int s_w = 1; T = float]
+outputs=[0 0 0 0 0 0 0 0  ...]	OK
+[INFO] 110 Const (3.split_y_path.2.2.2.bias):	outputs=[-0.0173245 -3.35103e-31 1.92783e-32 7.63023e-30 -0.03795 1.44366e-36 -0.0342647 -4.90475e-37  ...]	OK
+[INFO] 111 BiasAdd (/3/split_y_path.2/split_y_path.2.2/split_y_path.2.2.2/Conv_output_0_NOT_IN_GRAPH):	inputs={109, 110} 
+[ANALYZE] add (in):	16
+outputs=[-0.0173245 -3.35103e-31 1.92783e-32 7.63023e-30 -0.03795 1.44366e-36 -0.0342647 -4.90475e-37  ...]	OK
+[INFO] 112 Add (/3/split_y_path.2/Add_output_0):	inputs={-4, 111} 
+[ANALYZE] add (in):	82944
+outputs=[-0.0519203 -5.74079e-31 2.02014e-33 3.68117e-29 -0.111351 3.06303e-36 0.113706 1.19147e-36  ...]	OK
+[INFO] -5 Copy (copy):	inputs={112} outputs=[-0.0519203 -5.74079e-31 2.02014e-33 3.68117e-29 -0.111351 3.06303e-36 0.113706 1.19147e-36  ...]	OK
+[INFO] 113 Const (3.split_y_path.3.0.0.weight):	outputs=[-4.90493e-37 4.90472e-37 -4.90475e-37 -4.90481e-37 4.90469e-37 4.9049e-37 -4.90481e-37 4.90466e-37  ...]	OK
+[INFO] 114 Conv2D (/3/split_y_path.3/split_y_path.3.0/split_y_path.3.0.0/Conv_output_0):	inputs={112, 113} 
+[ANALYZE] conv (in/out):	16	32
+void sadl::layers::Conv2D<T>::simd8_conv2d_1x1_s_d(const sadl::Tensor<T>&, const sadl::Tensor<T>&) [with int in_D = 16; int s_h = 1; int s_w = 1; T = float]
+outputs=[-2.96815e-37 -2.38517e-37 -7.60444e-38 -2.36218e-37 -1.85294e-37 -2.96817e-37 2.9683e-37 -1.87598e-37  ...]	OK
+[INFO] 115 Const (3.split_y_path.3.0.0.bias):	outputs=[-4.90465e-37 -4.90475e-37 -4.90469e-37 4.90469e-37 4.905e-37 4.90493e-37 4.90476e-37 4.90472e-37  ...]	OK
+[INFO] 116 BiasAdd (/3/split_y_path.3/split_y_path.3.0/split_y_path.3.0.0/Conv_output_0_NOT_IN_GRAPH):	inputs={114, 115} 
+[ANALYZE] add (in):	32
+outputs=[-7.8728e-37 -7.28993e-37 -5.66514e-37 2.54251e-37 3.05207e-37 1.93676e-37 7.87306e-37 3.02874e-37  ...]	OK
+[INFO] 117 Const (onnx::PRelu_345):	outputs=[-4.90481e-37 ]	OK
+[INFO] 118 PReLU (/3/split_y_path.3/split_y_path.3.0/split_y_path.3.0.1/PRelu_output_0):	inputs={116, 117} 
+[ANALYZE] prelu (in):	165888
+bool sadl::layers::PReLU<T>::apply_simd256(std::vector<sadl::Tensor<T>*>&) [with bool multialpha = false; T = float]
+outputs=[0 0 0 2.54251e-37 3.05207e-37 1.93676e-37 7.87306e-37 3.02874e-37  ...]	OK
+[INFO] 119 Const (3.split_y_path.3.1.0.weight):	outputs=[-4.90491e-37 4.90469e-37 4.90462e-37 -4.90476e-37 -4.90482e-37 4.90457e-37 4.90464e-37 -4.90463e-37  ...]	OK
+[INFO] 120 Conv2D (/3/split_y_path.3/split_y_path.3.1/split_y_path.3.1.0/Conv_output_0):	inputs={118, 119} 
+[ANALYZE] conv (in/out):	32	16
+void sadl::layers::Conv2D<T>::simd8_conv2d_1x1_s_d(const sadl::Tensor<T>&, const sadl::Tensor<T>&) [with int in_D = 32; int s_h = 1; int s_w = 1; T = float]
+outputs=[0 0 0 0 0 0 0 0  ...]	OK
+[INFO] 121 Const (3.split_y_path.3.1.0.bias):	outputs=[4.905e-37 4.90463e-37 -4.90465e-37 4.90459e-37 4.90471e-37 -4.90455e-37 -4.90469e-37 4.90472e-37  ...]	OK
+[INFO] 122 BiasAdd (/3/split_y_path.3/split_y_path.3.1/split_y_path.3.1.0/Conv_output_0_NOT_IN_GRAPH):	inputs={120, 121} 
+[ANALYZE] add (in):	16
+outputs=[4.905e-37 4.90463e-37 -4.90465e-37 4.90459e-37 4.90471e-37 -4.90455e-37 -4.90469e-37 4.90472e-37  ...]	OK
+[INFO] 123 Const (3.split_y_path.3.2.0.weight):	outputs=[-4.90471e-37 4.90459e-37 -4.90473e-37 4.90462e-37 4.90504e-37 -4.90464e-37 -4.90475e-37 4.90469e-37  ...]	OK
+[INFO] 124 Conv2D (/3/split_y_path.3/split_y_path.3.2/split_y_path.3.2.0/Conv_output_0):	inputs={122, 123} 
+[ANALYZE] conv (in/out):	16	16
+void sadl::layers::Conv2D<T>::conv2d_ixj_s_peel(const sadl::Tensor<T>&, const sadl::Tensor<T>&) [with int s_h = 1; int s_w = 1; T = float]
+
+[WARN] partially generic version conv2d_ixj_s11_gD_d_core 3x1g16 inD=16 outD=16 s=[1 1]  72x72 ?? kMAC
+void sadl::layers::Conv2D<T>::conv2d_ixj_s11_gD_d_core(const sadl::Tensor<T>&, const sadl::Tensor<T>&) [with int in_D = 16; int s_h = 1; int s_w = 0; int o_i = 0; int o_j = 0; T = float]
+outputs=[0 0 0 0 0 0 0 0  ...]	OK
+[INFO] 125 Const (3.split_y_path.3.2.0.bias):	outputs=[-4.9049e-37 -4.905e-37 -4.90477e-37 4.905e-37 4.90472e-37 -4.90504e-37 -4.90459e-37 4.90504e-37  ...]	OK
+[INFO] 126 BiasAdd (/3/split_y_path.3/split_y_path.3.2/split_y_path.3.2.0/Conv_output_0_NOT_IN_GRAPH):	inputs={124, 125} 
+[ANALYZE] add (in):	16
+outputs=[-4.9049e-37 -4.905e-37 -4.90477e-37 4.905e-37 4.90472e-37 -4.90504e-37 -4.90459e-37 4.90504e-37  ...]	OK
+[INFO] 127 Const (3.split_y_path.3.2.1.weight):	outputs=[-4.9049e-37 4.90477e-37 4.90466e-37 -4.90462e-37 4.9049e-37 4.90472e-37 -4.90492e-37 4.90466e-37  ...]	OK
+[INFO] 128 Conv2D (/3/split_y_path.3/split_y_path.3.2/split_y_path.3.2.1/Conv_output_0):	inputs={126, 127} 
+[ANALYZE] conv (in/out):	16	16
+void sadl::layers::Conv2D<T>::conv2d_ixj_s_peel(const sadl::Tensor<T>&, const sadl::Tensor<T>&) [with int s_h = 1; int s_w = 1; T = float]
+
+[WARN] partially generic version conv2d_ixj_s11_gD_d_core 1x3g16 inD=16 outD=16 s=[1 1]  72x72 ?? kMAC
+void sadl::layers::Conv2D<T>::conv2d_ixj_s11_gD_d_core(const sadl::Tensor<T>&, const sadl::Tensor<T>&) [with int in_D = 16; int s_h = 0; int s_w = 1; int o_i = 0; int o_j = 0; T = float]
+outputs=[0 0 0 0 0 0 0 0  ...]	OK
+[INFO] 129 Const (3.split_y_path.3.2.1.bias):	outputs=[1.66501e-35 3.26394e-35 2.30362e-35 2.67311e-35 2.11477e-35 1.81473e-35 -2.97166e-35 -2.19923e-35  ...]	OK
+[INFO] 130 BiasAdd (/3/split_y_path.3/split_y_path.3.2/split_y_path.3.2.1/Conv_output_0_NOT_IN_GRAPH):	inputs={128, 129} 
+[ANALYZE] add (in):	16
+outputs=[1.66501e-35 3.26394e-35 2.30362e-35 2.67311e-35 2.11477e-35 1.81473e-35 -2.97166e-35 -2.19923e-35  ...]	OK
+[INFO] 131 Const (3.split_y_path.3.2.2.weight):	outputs=[6.2058e-35 5.72757e-35 6.2793e-35 6.07627e-35 6.63592e-35 6.33459e-35 -5.97548e-35 -6.23061e-35  ...]	OK
+[INFO] 132 Conv2D (/3/split_y_path.3/split_y_path.3.2/split_y_path.3.2.2/Conv_output_0):	inputs={130, 131} 
+[ANALYZE] conv (in/out):	16	16
+void sadl::layers::Conv2D<T>::simd8_conv2d_1x1_s_d(const sadl::Tensor<T>&, const sadl::Tensor<T>&) [with int in_D = 16; int s_h = 1; int s_w = 1; T = float]
+outputs=[0 0 0 0 0 0 0 0  ...]	OK
+[INFO] 133 Const (3.split_y_path.3.2.2.bias):	outputs=[-0.0173245 -5.18167e-31 1.98853e-32 4.85523e-29 -0.0345247 1.44366e-36 -0.0322426 -4.90481e-37  ...]	OK
+[INFO] 134 BiasAdd (/3/split_y_path.3/split_y_path.3.2/split_y_path.3.2.2/Conv_output_0_NOT_IN_GRAPH):	inputs={132, 133} 
+[ANALYZE] add (in):	16
+outputs=[-0.0173245 -5.18167e-31 1.98853e-32 4.85523e-29 -0.0345247 1.44366e-36 -0.0322426 -4.90481e-37  ...]	OK
+[INFO] 135 Add (/3/split_y_path.3/Add_output_0):	inputs={-5, 134} 
+[ANALYZE] add (in):	82944
+outputs=[-0.0692448 -1.09225e-30 2.19054e-32 8.53641e-29 -0.145876 4.50669e-36 0.0814638 7.00993e-37  ...]	OK
+[INFO] -6 Copy (copy):	inputs={135} outputs=[-0.0692448 -1.09225e-30 2.19054e-32 8.53641e-29 -0.145876 4.50669e-36 0.0814638 7.00993e-37  ...]	OK
+[INFO] 136 Const (3.split_y_path.4.0.0.weight):	outputs=[-4.90455e-37 4.90466e-37 -4.90466e-37 4.90476e-37 -4.90465e-37 4.90476e-37 4.90472e-37 -4.90482e-37  ...]	OK
+[INFO] 137 Conv2D (/3/split_y_path.4/split_y_path.4.0/split_y_path.4.0.0/Conv_output_0):	inputs={135, 136} 
+[ANALYZE] conv (in/out):	16	32
+void sadl::layers::Conv2D<T>::simd8_conv2d_1x1_s_d(const sadl::Tensor<T>&, const sadl::Tensor<T>&) [with int in_D = 16; int s_h = 1; int s_w = 1; T = float]
+outputs=[3.27525e-37 -2.47615e-37 1.84437e-37 2.59601e-37 -1.79702e-37 1.84437e-37 3.66006e-38 -3.27538e-37  ...]	OK
+[INFO] 138 Const (3.split_y_path.4.0.0.bias):	outputs=[-4.90472e-37 -4.90466e-37 4.90464e-37 4.90491e-37 4.90458e-37 4.90455e-37 4.90482e-37 4.90457e-37  ...]	OK
+[INFO] 139 BiasAdd (/3/split_y_path.4/split_y_path.4.0/split_y_path.4.0.0/Conv_output_0_NOT_IN_GRAPH):	inputs={137, 138} 
+[ANALYZE] add (in):	32
+outputs=[-1.62947e-37 -7.3808e-37 6.74901e-37 7.50092e-37 3.10755e-37 6.74892e-37 5.27083e-37 1.62919e-37  ...]	OK
+[INFO] 140 Const (onnx::PRelu_346):	outputs=[-4.90475e-37 ]	OK
+[INFO] 141 PReLU (/3/split_y_path.4/split_y_path.4.0/split_y_path.4.0.1/PRelu_output_0):	inputs={139, 140} 
+[ANALYZE] prelu (in):	165888
+bool sadl::layers::PReLU<T>::apply_simd256(std::vector<sadl::Tensor<T>*>&) [with bool multialpha = false; T = float]
+outputs=[0 0 6.74901e-37 7.50092e-37 3.10755e-37 6.74892e-37 5.27083e-37 1.62919e-37  ...]	OK
+[INFO] 142 Const (3.split_y_path.4.1.0.weight):	outputs=[-4.90459e-37 4.90455e-37 4.90455e-37 4.90459e-37 -4.90458e-37 4.90462e-37 -4.90469e-37 4.90494e-37  ...]	OK
+[INFO] 143 Conv2D (/3/split_y_path.4/split_y_path.4.1/split_y_path.4.1.0/Conv_output_0):	inputs={141, 142} 
+[ANALYZE] conv (in/out):	32	16
+void sadl::layers::Conv2D<T>::simd8_conv2d_1x1_s_d(const sadl::Tensor<T>&, const sadl::Tensor<T>&) [with int in_D = 32; int s_h = 1; int s_w = 1; T = float]
+outputs=[0 0 0 0 0 0 0 0  ...]	OK
+[INFO] 144 Const (3.split_y_path.4.1.0.bias):	outputs=[-4.90458e-37 4.90472e-37 -4.90472e-37 4.90469e-37 -4.90458e-37 -4.90476e-37 -4.90504e-37 4.90507e-37  ...]	OK
+[INFO] 145 BiasAdd (/3/split_y_path.4/split_y_path.4.1/split_y_path.4.1.0/Conv_output_0_NOT_IN_GRAPH):	inputs={143, 144} 
+[ANALYZE] add (in):	16
+outputs=[-4.90458e-37 4.90472e-37 -4.90472e-37 4.90469e-37 -4.90458e-37 -4.90476e-37 -4.90504e-37 4.90507e-37  ...]	OK
+[INFO] 146 Const (3.split_y_path.4.2.0.weight):	outputs=[-4.90458e-37 -4.90493e-37 4.90457e-37 -4.90496e-37 -4.90463e-37 4.90472e-37 -4.90479e-37 -4.90458e-37  ...]	OK
+[INFO] 147 Conv2D (/3/split_y_path.4/split_y_path.4.2/split_y_path.4.2.0/Conv_output_0):	inputs={145, 146} 
+[ANALYZE] conv (in/out):	16	16
+void sadl::layers::Conv2D<T>::conv2d_ixj_s_peel(const sadl::Tensor<T>&, const sadl::Tensor<T>&) [with int s_h = 1; int s_w = 1; T = float]
+
+[WARN] partially generic version conv2d_ixj_s11_gD_d_core 3x1g16 inD=16 outD=16 s=[1 1]  72x72 ?? kMAC
+void sadl::layers::Conv2D<T>::conv2d_ixj_s11_gD_d_core(const sadl::Tensor<T>&, const sadl::Tensor<T>&) [with int in_D = 16; int s_h = 1; int s_w = 0; int o_i = 0; int o_j = 0; T = float]
+outputs=[0 0 0 0 0 0 0 0  ...]	OK
+[INFO] 148 Const (3.split_y_path.4.2.0.bias):	outputs=[4.90475e-37 4.90488e-37 4.90466e-37 -4.90487e-37 -4.90462e-37 -4.90464e-37 -4.90496e-37 4.90464e-37  ...]	OK
+[INFO] 149 BiasAdd (/3/split_y_path.4/split_y_path.4.2/split_y_path.4.2.0/Conv_output_0_NOT_IN_GRAPH):	inputs={147, 148} 
+[ANALYZE] add (in):	16
+outputs=[4.90475e-37 4.90488e-37 4.90466e-37 -4.90487e-37 -4.90462e-37 -4.90464e-37 -4.90496e-37 4.90464e-37  ...]	OK
+[INFO] 150 Const (3.split_y_path.4.2.1.weight):	outputs=[-4.90479e-37 -4.90492e-37 4.90469e-37 -4.90479e-37 4.90455e-37 4.90462e-37 4.9049e-37 4.90504e-37  ...]	OK
+[INFO] 151 Conv2D (/3/split_y_path.4/split_y_path.4.2/split_y_path.4.2.1/Conv_output_0):	inputs={149, 150} 
+[ANALYZE] conv (in/out):	16	16
+void sadl::layers::Conv2D<T>::conv2d_ixj_s_peel(const sadl::Tensor<T>&, const sadl::Tensor<T>&) [with int s_h = 1; int s_w = 1; T = float]
+
+[WARN] partially generic version conv2d_ixj_s11_gD_d_core 1x3g16 inD=16 outD=16 s=[1 1]  72x72 ?? kMAC
+void sadl::layers::Conv2D<T>::conv2d_ixj_s11_gD_d_core(const sadl::Tensor<T>&, const sadl::Tensor<T>&) [with int in_D = 16; int s_h = 0; int s_w = 1; int o_i = 0; int o_j = 0; T = float]
+outputs=[0 0 0 0 0 0 0 0  ...]	OK
+[INFO] 152 Const (3.split_y_path.4.2.1.bias):	outputs=[-2.17045e-35 -2.21247e-35 2.54644e-35 -1.67374e-35 3.3053e-35 -1.9914e-35 -2.86855e-35 1.7044e-35  ...]	OK
+[INFO] 153 BiasAdd (/3/split_y_path.4/split_y_path.4.2/split_y_path.4.2.1/Conv_output_0_NOT_IN_GRAPH):	inputs={151, 152} 
+[ANALYZE] add (in):	16
+outputs=[-2.17045e-35 -2.21247e-35 2.54644e-35 -1.67374e-35 3.3053e-35 -1.9914e-35 -2.86855e-35 1.7044e-35  ...]	OK
+[INFO] 154 Const (3.split_y_path.4.2.2.weight):	outputs=[-6.25646e-35 -6.28494e-35 5.99704e-35 -6.31389e-35 5.93001e-35 -6.18813e-35 -5.84416e-35 5.97358e-35  ...]	OK
+[INFO] 155 Conv2D (/3/split_y_path.4/split_y_path.4.2/split_y_path.4.2.2/Conv_output_0):	inputs={153, 154} 
+[ANALYZE] conv (in/out):	16	16
+void sadl::layers::Conv2D<T>::simd8_conv2d_1x1_s_d(const sadl::Tensor<T>&, const sadl::Tensor<T>&) [with int in_D = 16; int s_h = 1; int s_w = 1; T = float]
+outputs=[0 0 0 0 0 0 0 0  ...]	OK
+[INFO] 156 Const (3.split_y_path.4.2.2.bias):	outputs=[-0.0173245 -2.23039e-31 6.5678e-33 -6.66259e-30 -0.0330847 1.44366e-36 -0.0353848 4.90507e-37  ...]	OK
+[INFO] 157 BiasAdd (/3/split_y_path.4/split_y_path.4.2/split_y_path.4.2.2/Conv_output_0_NOT_IN_GRAPH):	inputs={155, 156} 
+[ANALYZE] add (in):	16
+outputs=[-0.0173245 -2.23039e-31 6.5678e-33 -6.66259e-30 -0.0330847 1.44366e-36 -0.0353848 4.90507e-37  ...]	OK
+[INFO] 158 Add (/3/split_y_path.4/Add_output_0):	inputs={-6, 157} 
+[ANALYZE] add (in):	82944
+outputs=[-0.0865693 -1.31528e-30 2.84732e-32 7.87015e-29 -0.178961 5.95035e-36 0.046079 1.1915e-36  ...]	OK
+[INFO] -7 Copy (copy):	inputs={158} outputs=[-0.0865693 -1.31528e-30 2.84732e-32 7.87015e-29 -0.178961 5.95035e-36 0.046079 1.1915e-36  ...]	OK
+[INFO] 159 Const (3.split_y_path.5.0.0.weight):	outputs=[4.90472e-37 -4.90482e-37 -4.90455e-37 -4.90473e-37 -4.905e-37 4.90508e-37 -4.90472e-37 -4.90462e-37  ...]	OK
+[INFO] 160 Conv2D (/3/split_y_path.5/split_y_path.5.0/split_y_path.5.0.0/Conv_output_0):	inputs={158, 159} 
+[ANALYZE] conv (in/out):	16	32
+void sadl::layers::Conv2D<T>::simd8_conv2d_1x1_s_d(const sadl::Tensor<T>&, const sadl::Tensor<T>&) [with int in_D = 16; int s_h = 1; int s_w = 1; T = float]
+outputs=[-1.55132e-37 -3.30692e-37 1.09946e-37 1.09945e-37 -2.85488e-37 2.45766e-37 7.02183e-38 1.09935e-37  ...]	OK
+[INFO] 161 Const (3.split_y_path.5.0.0.bias):	outputs=[-4.90492e-37 4.90474e-37 4.90455e-37 4.90479e-37 -4.90479e-37 4.90459e-37 -4.90479e-37 4.90492e-37  ...]	OK
+[INFO] 162 BiasAdd (/3/split_y_path.5/split_y_path.5.0/split_y_path.5.0.0/Conv_output_0_NOT_IN_GRAPH):	inputs={160, 161} 
+[ANALYZE] add (in):	32
+outputs=[-6.45624e-37 1.59782e-37 6.00401e-37 6.00424e-37 -7.75968e-37 7.36225e-37 -4.20261e-37 6.00427e-37  ...]	OK
+[INFO] 163 Const (onnx::PRelu_347):	outputs=[-4.90496e-37 ]	OK
+[INFO] 164 PReLU (/3/split_y_path.5/split_y_path.5.0/split_y_path.5.0.1/PRelu_output_0):	inputs={162, 163} 
+[ANALYZE] prelu (in):	165888
+bool sadl::layers::PReLU<T>::apply_simd256(std::vector<sadl::Tensor<T>*>&) [with bool multialpha = false; T = float]
+outputs=[0 1.59782e-37 6.00401e-37 6.00424e-37 0 7.36225e-37 0 6.00427e-37  ...]	OK
+[INFO] 165 Const (3.split_y_path.5.1.0.weight):	outputs=[4.90504e-37 4.90466e-37 -4.90481e-37 4.90466e-37 4.90455e-37 -4.90455e-37 4.90472e-37 4.90493e-37  ...]	OK
+[INFO] 166 Conv2D (/3/split_y_path.5/split_y_path.5.1/split_y_path.5.1.0/Conv_output_0):	inputs={164, 165} 
+[ANALYZE] conv (in/out):	32	16
+void sadl::layers::Conv2D<T>::simd8_conv2d_1x1_s_d(const sadl::Tensor<T>&, const sadl::Tensor<T>&) [with int in_D = 32; int s_h = 1; int s_w = 1; T = float]
+outputs=[0 0 0 0 0 0 0 0  ...]	OK
+[INFO] 167 Const (3.split_y_path.5.1.0.bias):	outputs=[4.90473e-37 4.90496e-37 -4.90477e-37 4.90488e-37 -4.90496e-37 4.90496e-37 4.90458e-37 -4.90465e-37  ...]	OK
+[INFO] 168 BiasAdd (/3/split_y_path.5/split_y_path.5.1/split_y_path.5.1.0/Conv_output_0_NOT_IN_GRAPH):	inputs={166, 167} 
+[ANALYZE] add (in):	16
+outputs=[4.90473e-37 4.90496e-37 -4.90477e-37 4.90488e-37 -4.90496e-37 4.90496e-37 4.90458e-37 -4.90465e-37  ...]	OK
+[INFO] 169 Const (3.split_y_path.5.2.0.weight):	outputs=[4.90466e-37 -4.90462e-37 -4.90496e-37 4.90464e-37 4.90475e-37 -4.90455e-37 4.90479e-37 4.90455e-37  ...]	OK
+[INFO] 170 Conv2D (/3/split_y_path.5/split_y_path.5.2/split_y_path.5.2.0/Conv_output_0):	inputs={168, 169} 
+[ANALYZE] conv (in/out):	16	16
+void sadl::layers::Conv2D<T>::conv2d_ixj_s_peel(const sadl::Tensor<T>&, const sadl::Tensor<T>&) [with int s_h = 1; int s_w = 1; T = float]
+
+[WARN] partially generic version conv2d_ixj_s11_gD_d_core 3x1g16 inD=16 outD=16 s=[1 1]  72x72 ?? kMAC
+void sadl::layers::Conv2D<T>::conv2d_ixj_s11_gD_d_core(const sadl::Tensor<T>&, const sadl::Tensor<T>&) [with int in_D = 16; int s_h = 1; int s_w = 0; int o_i = 0; int o_j = 0; T = float]
+outputs=[0 0 0 0 0 0 0 0  ...]	OK
+[INFO] 171 Const (3.split_y_path.5.2.0.bias):	outputs=[4.90488e-37 4.90476e-37 -4.90504e-37 -4.90475e-37 -4.90463e-37 -4.90458e-37 4.90471e-37 4.90455e-37  ...]	OK
+[INFO] 172 BiasAdd (/3/split_y_path.5/split_y_path.5.2/split_y_path.5.2.0/Conv_output_0_NOT_IN_GRAPH):	inputs={170, 171} 
+[ANALYZE] add (in):	16
+outputs=[4.90488e-37 4.90476e-37 -4.90504e-37 -4.90475e-37 -4.90463e-37 -4.90458e-37 4.90471e-37 4.90455e-37  ...]	OK
+[INFO] 173 Const (3.split_y_path.5.2.1.weight):	outputs=[4.90481e-37 4.90494e-37 4.90504e-37 -4.905e-37 -4.90455e-37 -4.905e-37 4.90458e-37 4.90477e-37  ...]	OK
+[INFO] 174 Conv2D (/3/split_y_path.5/split_y_path.5.2/split_y_path.5.2.1/Conv_output_0):	inputs={172, 173} 
+[ANALYZE] conv (in/out):	16	16
+void sadl::layers::Conv2D<T>::conv2d_ixj_s_peel(const sadl::Tensor<T>&, const sadl::Tensor<T>&) [with int s_h = 1; int s_w = 1; T = float]
+
+[WARN] partially generic version conv2d_ixj_s11_gD_d_core 1x3g16 inD=16 outD=16 s=[1 1]  72x72 ?? kMAC
+void sadl::layers::Conv2D<T>::conv2d_ixj_s11_gD_d_core(const sadl::Tensor<T>&, const sadl::Tensor<T>&) [with int in_D = 16; int s_h = 0; int s_w = 1; int o_i = 0; int o_j = 0; T = float]
+outputs=[0 0 0 0 0 0 0 0  ...]	OK
+[INFO] 175 Const (3.split_y_path.5.2.1.bias):	outputs=[1.60374e-35 1.739e-35 -2.18543e-35 -2.36375e-35 -2.03247e-35 1.75337e-35 2.47802e-35 -1.61503e-35  ...]	OK
+[INFO] 176 BiasAdd (/3/split_y_path.5/split_y_path.5.2/split_y_path.5.2.1/Conv_output_0_NOT_IN_GRAPH):	inputs={174, 175} 
+[ANALYZE] add (in):	16
+outputs=[1.60374e-35 1.739e-35 -2.18543e-35 -2.36375e-35 -2.03247e-35 1.75337e-35 2.47802e-35 -1.61503e-35  ...]	OK
+[INFO] 177 Const (3.split_y_path.5.2.2.weight):	outputs=[6.1587e-35 6.37341e-35 -6.3802e-35 -6.35333e-35 -8.82884e-35 6.26149e-35 6.29484e-35 -6.24748e-35  ...]	OK
+[INFO] 178 Conv2D (/3/split_y_path.5/split_y_path.5.2/split_y_path.5.2.2/Conv_output_0):	inputs={176, 177} 
+[ANALYZE] conv (in/out):	16	16
+void sadl::layers::Conv2D<T>::simd8_conv2d_1x1_s_d(const sadl::Tensor<T>&, const sadl::Tensor<T>&) [with int in_D = 16; int s_h = 1; int s_w = 1; T = float]
+outputs=[0 0 0 0 0 0 0 0  ...]	OK
+[INFO] 179 Const (3.split_y_path.5.2.2.bias):	outputs=[-0.0173245 2.29164e-33 -1.19996e-32 -1.99522e-29 -0.0374131 1.44366e-36 -0.0341892 4.90472e-37  ...]	OK
+[INFO] 180 BiasAdd (/3/split_y_path.5/split_y_path.5.2/split_y_path.5.2.2/Conv_output_0_NOT_IN_GRAPH):	inputs={178, 179} 
+[ANALYZE] add (in):	16
+outputs=[-0.0173245 2.29164e-33 -1.19996e-32 -1.99522e-29 -0.0374131 1.44366e-36 -0.0341892 4.90472e-37  ...]	OK
+[INFO] 181 Add (/3/split_y_path.5/Add_output_0):	inputs={-7, 180} 
+[ANALYZE] add (in):	82944
+outputs=[-0.103894 -1.31299e-30 1.64735e-32 5.87493e-29 -0.216374 7.39402e-36 0.0118898 1.68197e-36  ...]	OK
+[INFO] -8 Copy (copy):	inputs={181} outputs=[-0.103894 -1.31299e-30 1.64735e-32 5.87493e-29 -0.216374 7.39402e-36 0.0118898 1.68197e-36  ...]	OK
+[INFO] 182 Const (3.split_y_path.6.0.0.weight):	outputs=[-4.90469e-37 4.90479e-37 -4.90487e-37 4.90459e-37 -4.90472e-37 4.90508e-37 4.90475e-37 -4.90482e-37  ...]	OK
+[INFO] 183 Conv2D (/3/split_y_path.6/split_y_path.6.0/split_y_path.6.0.0/Conv_output_0):	inputs={181, 182} 
+[ANALYZE] conv (in/out):	16	32
+void sadl::layers::Conv2D<T>::simd8_conv2d_1x1_s_d(const sadl::Tensor<T>&, const sadl::Tensor<T>&) [with int in_D = 16; int s_h = 1; int s_w = 1; T = float]
+outputs=[-2.74172e-38 -1.29337e-37 1.29348e-37 2.74239e-38 -2.742e-38 3.41588e-37 -2.74154e-38 -1.29332e-37  ...]	OK
+[INFO] 184 Const (3.split_y_path.6.0.0.bias):	outputs=[4.90475e-37 4.90473e-37 -4.90469e-37 -4.90469e-37 -4.90472e-37 -4.90466e-37 -4.90455e-37 4.90455e-37  ...]	OK
+[INFO] 185 BiasAdd (/3/split_y_path.6/split_y_path.6.0/split_y_path.6.0.0/Conv_output_0_NOT_IN_GRAPH):	inputs={183, 184} 
+[ANALYZE] add (in):	32
+outputs=[4.63058e-37 3.61136e-37 -3.61122e-37 -4.63045e-37 -5.17892e-37 -1.48878e-37 -5.17871e-37 3.61123e-37  ...]	OK
+[INFO] 186 Const (onnx::PRelu_348):	outputs=[-4.90455e-37 ]	OK
+[INFO] 187 PReLU (/3/split_y_path.6/split_y_path.6.0/split_y_path.6.0.1/PRelu_output_0):	inputs={185, 186} 
+[ANALYZE] prelu (in):	165888
+bool sadl::layers::PReLU<T>::apply_simd256(std::vector<sadl::Tensor<T>*>&) [with bool multialpha = false; T = float]
+outputs=[4.63058e-37 3.61136e-37 0 0 0 0 0 3.61123e-37  ...]	OK
+[INFO] 188 Const (3.split_y_path.6.1.0.weight):	outputs=[4.90459e-37 4.90459e-37 4.90466e-37 -4.90455e-37 4.90469e-37 4.90482e-37 -4.90496e-37 4.905e-37  ...]	OK
+[INFO] 189 Conv2D (/3/split_y_path.6/split_y_path.6.1/split_y_path.6.1.0/Conv_output_0):	inputs={187, 188} 
+[ANALYZE] conv (in/out):	32	16
+void sadl::layers::Conv2D<T>::simd8_conv2d_1x1_s_d(const sadl::Tensor<T>&, const sadl::Tensor<T>&) [with int in_D = 32; int s_h = 1; int s_w = 1; T = float]
+outputs=[0 0 0 0 0 0 0 0  ...]	OK
+[INFO] 190 Const (3.split_y_path.6.1.0.bias):	outputs=[-4.90469e-37 4.90479e-37 4.905e-37 -4.90455e-37 -4.90496e-37 4.9049e-37 4.90504e-37 -4.90475e-37  ...]	OK
+[INFO] 191 BiasAdd (/3/split_y_path.6/split_y_path.6.1/split_y_path.6.1.0/Conv_output_0_NOT_IN_GRAPH):	inputs={189, 190} 
+[ANALYZE] add (in):	16
+outputs=[-4.90469e-37 4.90479e-37 4.905e-37 -4.90455e-37 -4.90496e-37 4.9049e-37 4.90504e-37 -4.90475e-37  ...]	OK
+[INFO] 192 Const (3.split_y_path.6.2.0.weight):	outputs=[-4.90481e-37 4.90475e-37 -4.90455e-37 -4.90477e-37 -4.90456e-37 -4.90466e-37 -4.90507e-37 -4.90472e-37  ...]	OK
+[INFO] 193 Conv2D (/3/split_y_path.6/split_y_path.6.2/split_y_path.6.2.0/Conv_output_0):	inputs={191, 192} 
+[ANALYZE] conv (in/out):	16	16
+void sadl::layers::Conv2D<T>::conv2d_ixj_s_peel(const sadl::Tensor<T>&, const sadl::Tensor<T>&) [with int s_h = 1; int s_w = 1; T = float]
+
+[WARN] partially generic version conv2d_ixj_s11_gD_d_core 3x1g16 inD=16 outD=16 s=[1 1]  72x72 ?? kMAC
+void sadl::layers::Conv2D<T>::conv2d_ixj_s11_gD_d_core(const sadl::Tensor<T>&, const sadl::Tensor<T>&) [with int in_D = 16; int s_h = 1; int s_w = 0; int o_i = 0; int o_j = 0; T = float]
+outputs=[0 0 0 0 0 0 0 0  ...]	OK
+[INFO] 194 Const (3.split_y_path.6.2.0.bias):	outputs=[-4.905e-37 -4.905e-37 4.90469e-37 -4.90472e-37 -4.90465e-37 4.90458e-37 4.90462e-37 -4.90468e-37  ...]	OK
+[INFO] 195 BiasAdd (/3/split_y_path.6/split_y_path.6.2/split_y_path.6.2.0/Conv_output_0_NOT_IN_GRAPH):	inputs={193, 194} 
+[ANALYZE] add (in):	16
+outputs=[-4.905e-37 -4.905e-37 4.90469e-37 -4.90472e-37 -4.90465e-37 4.90458e-37 4.90462e-37 -4.90468e-37  ...]	OK
+[INFO] 196 Const (3.split_y_path.6.2.1.weight):	outputs=[-4.90463e-37 4.90469e-37 -4.90468e-37 -4.905e-37 -4.90465e-37 -4.90479e-37 -4.90488e-37 4.90488e-37  ...]	OK
+[INFO] 197 Conv2D (/3/split_y_path.6/split_y_path.6.2/split_y_path.6.2.1/Conv_output_0):	inputs={195, 196} 
+[ANALYZE] conv (in/out):	16	16
+void sadl::layers::Conv2D<T>::conv2d_ixj_s_peel(const sadl::Tensor<T>&, const sadl::Tensor<T>&) [with int s_h = 1; int s_w = 1; T = float]
+
+[WARN] partially generic version conv2d_ixj_s11_gD_d_core 1x3g16 inD=16 outD=16 s=[1 1]  72x72 ?? kMAC
+void sadl::layers::Conv2D<T>::conv2d_ixj_s11_gD_d_core(const sadl::Tensor<T>&, const sadl::Tensor<T>&) [with int in_D = 16; int s_h = 0; int s_w = 1; int o_i = 0; int o_j = 0; T = float]
+outputs=[0 0 0 0 0 0 0 0  ...]	OK
+[INFO] 198 Const (3.split_y_path.6.2.1.bias):	outputs=[2.63069e-35 2.83427e-35 2.46674e-35 2.10827e-35 1.73795e-35 1.41606e-35 -2.52336e-35 -1.71641e-35  ...]	OK
+[INFO] 199 BiasAdd (/3/split_y_path.6/split_y_path.6.2/split_y_path.6.2.1/Conv_output_0_NOT_IN_GRAPH):	inputs={197, 198} 
+[ANALYZE] add (in):	16
+outputs=[2.63069e-35 2.83427e-35 2.46674e-35 2.10827e-35 1.73795e-35 1.41606e-35 -2.52336e-35 -1.71641e-35  ...]	OK
+[INFO] 200 Const (3.split_y_path.6.2.2.weight):	outputs=[6.06732e-35 6.03312e-35 6.1268e-35 5.78882e-35 6.08963e-35 5.74004e-35 -6.10195e-35 -5.97343e-35  ...]	OK
+[INFO] 201 Conv2D (/3/split_y_path.6/split_y_path.6.2/split_y_path.6.2.2/Conv_output_0):	inputs={199, 200} 
+[ANALYZE] conv (in/out):	16	16
+void sadl::layers::Conv2D<T>::simd8_conv2d_1x1_s_d(const sadl::Tensor<T>&, const sadl::Tensor<T>&) [with int in_D = 16; int s_h = 1; int s_w = 1; T = float]
+outputs=[0 0 0 0 0 0 0 0  ...]	OK
+[INFO] 202 Const (3.split_y_path.6.2.2.bias):	outputs=[-0.0173245 1.79904e-31 7.63422e-33 5.01553e-30 -0.0311485 1.44364e-36 -0.0359239 -4.90468e-37  ...]	OK
+[INFO] 203 BiasAdd (/3/split_y_path.6/split_y_path.6.2/split_y_path.6.2.2/Conv_output_0_NOT_IN_GRAPH):	inputs={201, 202} 
+[ANALYZE] add (in):	16
+outputs=[-0.0173245 1.79904e-31 7.63422e-33 5.01553e-30 -0.0311485 1.44364e-36 -0.0359239 -4.90468e-37  ...]	OK
+[INFO] 204 Add (/3/split_y_path.6/Add_output_0):	inputs={-8, 203} 
+[ANALYZE] add (in):	82944
+outputs=[-0.121218 -1.13309e-30 2.41078e-32 6.37648e-29 -0.247522 8.83766e-36 -0.0240341 1.1915e-36  ...]	OK
+[INFO] -9 Copy (copy):	inputs={204} outputs=[-0.121218 -1.13309e-30 2.41078e-32 6.37648e-29 -0.247522 8.83766e-36 -0.0240341 1.1915e-36  ...]	OK
+[INFO] 205 Const (3.split_y_path.7.0.0.weight):	outputs=[4.90496e-37 -4.90496e-37 -4.90458e-37 -4.90469e-37 -4.90468e-37 -4.90462e-37 -4.90466e-37 4.90504e-37  ...]	OK
+[INFO] 206 Conv2D (/3/split_y_path.7/split_y_path.7.0/split_y_path.7.0.0/Conv_output_0):	inputs={204, 205} 
+[ANALYZE] conv (in/out):	16	32
+void sadl::layers::Conv2D<T>::simd8_conv2d_1x1_s_d(const sadl::Tensor<T>&, const sadl::Tensor<T>&) [with int in_D = 16; int s_h = 1; int s_w = 1; T = float]
+outputs=[2.48017e-37 -2.24443e-37 1.17885e-38 1.24111e-37 -3.43354e-37 1.00547e-37 1.17885e-38 -2.24437e-37  ...]	OK
+[INFO] 207 Const (3.split_y_path.7.0.0.bias):	outputs=[-4.90472e-37 4.90466e-37 -4.90488e-37 4.90463e-37 -4.90475e-37 4.90479e-37 -4.90469e-37 -4.90458e-37  ...]	OK
+[INFO] 208 BiasAdd (/3/split_y_path.7/split_y_path.7.0/split_y_path.7.0.0/Conv_output_0_NOT_IN_GRAPH):	inputs={206, 207} 
+[ANALYZE] add (in):	32
+outputs=[-2.42455e-37 2.66023e-37 -4.787e-37 6.14574e-37 -8.33829e-37 5.91026e-37 -4.78681e-37 -7.14895e-37  ...]	OK
+[INFO] 209 Const (onnx::PRelu_349):	outputs=[-4.90472e-37 ]	OK
+[INFO] 210 PReLU (/3/split_y_path.7/split_y_path.7.0/split_y_path.7.0.1/PRelu_output_0):	inputs={208, 209} 
+[ANALYZE] prelu (in):	165888
+bool sadl::layers::PReLU<T>::apply_simd256(std::vector<sadl::Tensor<T>*>&) [with bool multialpha = false; T = float]
+outputs=[0 2.66023e-37 0 6.14574e-37 0 5.91026e-37 0 0  ...]	OK
+[INFO] 211 Const (3.split_y_path.7.1.0.weight):	outputs=[4.90499e-37 -4.90466e-37 -4.90488e-37 -4.90475e-37 -4.90508e-37 4.90488e-37 4.90484e-37 4.90469e-37  ...]	OK
+[INFO] 212 Conv2D (/3/split_y_path.7/split_y_path.7.1/split_y_path.7.1.0/Conv_output_0):	inputs={210, 211} 
+[ANALYZE] conv (in/out):	32	16
+void sadl::layers::Conv2D<T>::simd8_conv2d_1x1_s_d(const sadl::Tensor<T>&, const sadl::Tensor<T>&) [with int in_D = 32; int s_h = 1; int s_w = 1; T = float]
+outputs=[0 0 0 0 0 0 0 0  ...]	OK
+[INFO] 213 Const (3.split_y_path.7.1.0.bias):	outputs=[-4.90504e-37 -4.90466e-37 -4.90472e-37 4.90462e-37 -4.90473e-37 4.90492e-37 4.90466e-37 4.90488e-37  ...]	OK
+[INFO] 214 BiasAdd (/3/split_y_path.7/split_y_path.7.1/split_y_path.7.1.0/Conv_output_0_NOT_IN_GRAPH):	inputs={212, 213} 
+[ANALYZE] add (in):	16
+outputs=[-4.90504e-37 -4.90466e-37 -4.90472e-37 4.90462e-37 -4.90473e-37 4.90492e-37 4.90466e-37 4.90488e-37  ...]	OK
+[INFO] 215 Const (3.split_y_path.7.2.0.weight):	outputs=[-4.90508e-37 -4.905e-37 4.90481e-37 4.90472e-37 4.90455e-37 -4.905e-37 4.90464e-37 -4.90464e-37  ...]	OK
+[INFO] 216 Conv2D (/3/split_y_path.7/split_y_path.7.2/split_y_path.7.2.0/Conv_output_0):	inputs={214, 215} 
+[ANALYZE] conv (in/out):	16	16
+void sadl::layers::Conv2D<T>::conv2d_ixj_s_peel(const sadl::Tensor<T>&, const sadl::Tensor<T>&) [with int s_h = 1; int s_w = 1; T = float]
+
+[WARN] partially generic version conv2d_ixj_s11_gD_d_core 3x1g16 inD=16 outD=16 s=[1 1]  72x72 ?? kMAC
+void sadl::layers::Conv2D<T>::conv2d_ixj_s11_gD_d_core(const sadl::Tensor<T>&, const sadl::Tensor<T>&) [with int in_D = 16; int s_h = 1; int s_w = 0; int o_i = 0; int o_j = 0; T = float]
+outputs=[0 0 0 0 0 0 0 0  ...]	OK
+[INFO] 217 Const (3.split_y_path.7.2.0.bias):	outputs=[4.90465e-37 4.90462e-37 4.90469e-37 -4.90458e-37 -4.90466e-37 4.26415e-37 4.905e-37 4.9049e-37  ...]	OK
+[INFO] 218 BiasAdd (/3/split_y_path.7/split_y_path.7.2/split_y_path.7.2.0/Conv_output_0_NOT_IN_GRAPH):	inputs={216, 217} 
+[ANALYZE] add (in):	16
+outputs=[4.90465e-37 4.90462e-37 4.90469e-37 -4.90458e-37 -4.90466e-37 4.26415e-37 4.905e-37 4.9049e-37  ...]	OK
+[INFO] 219 Const (3.split_y_path.7.2.1.weight):	outputs=[-4.90457e-37 -4.90492e-37 -4.90469e-37 4.90472e-37 4.90455e-37 -4.90477e-37 4.90465e-37 -4.90474e-37  ...]	OK
+[INFO] 220 Conv2D (/3/split_y_path.7/split_y_path.7.2/split_y_path.7.2.1/Conv_output_0):	inputs={218, 219} 
+[ANALYZE] conv (in/out):	16	16
+void sadl::layers::Conv2D<T>::conv2d_ixj_s_peel(const sadl::Tensor<T>&, const sadl::Tensor<T>&) [with int s_h = 1; int s_w = 1; T = float]
+
+[WARN] partially generic version conv2d_ixj_s11_gD_d_core 1x3g16 inD=16 outD=16 s=[1 1]  72x72 ?? kMAC
+void sadl::layers::Conv2D<T>::conv2d_ixj_s11_gD_d_core(const sadl::Tensor<T>&, const sadl::Tensor<T>&) [with int in_D = 16; int s_h = 0; int s_w = 1; int o_i = 0; int o_j = 0; T = float]
+outputs=[0 0 0 0 0 0 0 0  ...]	OK
+[INFO] 221 Const (3.split_y_path.7.2.1.bias):	outputs=[1.81246e-35 -2.16806e-35 -2.44129e-35 3.25792e-35 -2.21041e-35 2.71728e-35 1.87638e-35 -1.79035e-35  ...]	OK
+[INFO] 222 BiasAdd (/3/split_y_path.7/split_y_path.7.2/split_y_path.7.2.1/Conv_output_0_NOT_IN_GRAPH):	inputs={220, 221} 
+[ANALYZE] add (in):	16
+outputs=[1.81246e-35 -2.16806e-35 -2.44129e-35 3.25792e-35 -2.21041e-35 2.71728e-35 1.87638e-35 -1.79035e-35  ...]	OK
+[INFO] 223 Const (3.split_y_path.7.2.2.weight):	outputs=[6.37686e-35 -6.24e-35 -6.15675e-35 5.76102e-35 -6.07495e-35 6.16826e-35 5.83859e-35 -6.20325e-35  ...]	OK
+[INFO] 224 Conv2D (/3/split_y_path.7/split_y_path.7.2/split_y_path.7.2.2/Conv_output_0):	inputs={222, 223} 
+[ANALYZE] conv (in/out):	16	16
+void sadl::layers::Conv2D<T>::simd8_conv2d_1x1_s_d(const sadl::Tensor<T>&, const sadl::Tensor<T>&) [with int in_D = 16; int s_h = 1; int s_w = 1; T = float]
+outputs=[0 0 0 0 0 0 0 0  ...]	OK
+[INFO] 225 Const (3.split_y_path.7.2.2.bias):	outputs=[-0.0173245 -2.4538e-31 -1.75296e-32 -3.35252e-29 -0.0291754 1.44366e-36 -0.0365983 4.90468e-37  ...]	OK
+[INFO] 226 BiasAdd (/3/split_y_path.7/split_y_path.7.2/split_y_path.7.2.2/Conv_output_0_NOT_IN_GRAPH):	inputs={224, 225} 
+[ANALYZE] add (in):	16
+outputs=[-0.0173245 -2.4538e-31 -1.75296e-32 -3.35252e-29 -0.0291754 1.44366e-36 -0.0365983 4.90468e-37  ...]	OK
+[INFO] 227 Add (/3/split_y_path.7/Add_output_0):	inputs={-9, 226} 
+[ANALYZE] add (in):	82944
+outputs=[-0.138543 -1.37847e-30 6.57816e-33 3.02396e-29 -0.276698 1.02813e-35 -0.0606324 1.68197e-36  ...]	OK
+[INFO] 228 Const (3.split_y_path.8.0.weight):	outputs=[-0.0491075 8.88144e-31 -1.34275e-32 -1.52661e-29 0.0089446 -5.22675e-35 0.235635 4.90496e-37  ...]	OK
+[INFO] 229 Conv2D (/3/split_y_path.8/split_y_path.8.0/Conv_output_0):	inputs={227, 228} 
+[ANALYZE] conv (in/out):	16	16
+void sadl::layers::Conv2D<T>::conv2d_ixj_s_peel(const sadl::Tensor<T>&, const sadl::Tensor<T>&) [with int s_h = 1; int s_w = 1; T = float]
+
+[WARN] partially generic version conv2d_ixj_s11_gD_d_core 3x1g16 inD=16 outD=16 s=[1 1]  72x72 ?? kMAC
+void sadl::layers::Conv2D<T>::conv2d_ixj_s11_gD_d_core(const sadl::Tensor<T>&, const sadl::Tensor<T>&) [with int in_D = 16; int s_h = 1; int s_w = 0; int o_i = 0; int o_j = 0; T = float]
+outputs=[0.0248165 0 0 0 -0.499438 0 -0.133592 0  ...]	OK
+[INFO] 230 Const (3.split_y_path.8.0.bias):	outputs=[0.0171564 -4.94907e-26 1.26884e-27 1.02247e-29 -0.0161773 -4.42009e-26 0.0716514 -4.9046e-37  ...]	OK
+[INFO] 231 BiasAdd (/3/split_y_path.8/split_y_path.8.0/Conv_output_0_NOT_IN_GRAPH):	inputs={229, 230} 
+[ANALYZE] add (in):	16
+outputs=[0.0419729 -4.94907e-26 1.26884e-27 1.02247e-29 -0.515615 -4.42009e-26 -0.0619405 -4.9046e-37  ...]	OK
+[INFO] 232 Const (3.split_y_path.8.1.weight):	outputs=[0.205207 -1.2562e-25 7.33296e-28 -4.91244e-23 -0.0462405 -2.68651e-26 0.360126 4.90481e-37  ...]	OK
+[INFO] 233 Conv2D (/3/split_y_path.8/split_y_path.8.1/Conv_output_0):	inputs={231, 232} 
+[ANALYZE] conv (in/out):	16	16
+void sadl::layers::Conv2D<T>::conv2d_ixj_s_peel(const sadl::Tensor<T>&, const sadl::Tensor<T>&) [with int s_h = 1; int s_w = 1; T = float]
+
+[WARN] partially generic version conv2d_ixj_s11_gD_d_core 1x3g16 inD=16 outD=16 s=[1 1]  72x72 ?? kMAC
+void sadl::layers::Conv2D<T>::conv2d_ixj_s11_gD_d_core(const sadl::Tensor<T>&, const sadl::Tensor<T>&) [with int in_D = 16; int s_h = 0; int s_w = 1; int o_i = 0; int o_j = 0; T = float]
+outputs=[0.0119536 0 0 0 -0.343579 0 -0.0307669 0  ...]	OK
+[INFO] 234 Const (3.split_y_path.8.1.bias):	outputs=[-0.0879426 -6.5877e-32 6.01441e-10 -0.0876101 0.0310499 1.32494e-20 0.141882 -1.61633e-23  ...]	OK
+[INFO] 235 BiasAdd (/3/split_y_path.8/split_y_path.8.1/Conv_output_0_NOT_IN_GRAPH):	inputs={233, 234} 
+[ANALYZE] add (in):	16
+outputs=[-0.075989 -6.5877e-32 6.01441e-10 -0.0876101 -0.312529 1.32494e-20 0.111115 -1.61633e-23  ...]	OK
+[INFO] 236 Const (3.split_y_path.8.2.weight):	outputs=[-0.0277589 -2.4119e-31 1.79767e-09 -0.000377393 0.0763505 4.49934e-19 -0.0634728 -5.99602e-23  ...]	OK
+[INFO] 237 Conv2D (/3/split_y_path.8/split_y_path.8.2/Conv_output_0):	inputs={235, 236} 
+[ANALYZE] conv (in/out):	16	16
+void sadl::layers::Conv2D<T>::simd8_conv2d_1x1_s_d(const sadl::Tensor<T>&, const sadl::Tensor<T>&) [with int in_D = 16; int s_h = 1; int s_w = 1; T = float]
+outputs=[-0.0118426 -0.0936322 0.0566429 -0.111158 0.0292747 0.0451106 0.0646048 0.0306802  ...]	OK
+[INFO] 238 Const (3.split_y_path.8.2.bias):	outputs=[0.00587183 -0.021605 0.0320978 0.0322547 0.00231997 0.0241054 -0.0185695 0.0276782  ...]	OK
+[INFO] 239 BiasAdd (/3/split_y_path.8/split_y_path.8.2/Conv_output_0_NOT_IN_GRAPH):	inputs={237, 238} 
+[ANALYZE] add (in):	16
+outputs=[-0.00597078 -0.115237 0.0887408 -0.0789035 0.0315947 0.069216 0.0460352 0.0583584  ...]	OK
+[INFO] 240 Const (onnx::PRelu_350):	outputs=[-0.280192 ]	OK
+[INFO] 241 PReLU (/3/split_y_path.8/split_y_path.8.3/PRelu_output_0):	inputs={239, 240} 
+[ANALYZE] prelu (in):	82944
+bool sadl::layers::PReLU<T>::apply_simd256(std::vector<sadl::Tensor<T>*>&) [with bool multialpha = false; T = float]
+outputs=[0.00167296 0.0322885 0.0887408 0.0221081 0.0315947 0.069216 0.0460352 0.0583584  ...]	OK
+[INFO] 242 Const (3.split_y_path.9.0.weight):	outputs=[-0.00149438 -0.0030417 -0.0233204 -0.00196182 -0.00453286 0.0364699 0.0635738 -0.0143883  ...]	OK
+[INFO] 243 Conv2D (/3/split_y_path.9/split_y_path.9.0/Conv_output_0):	inputs={241, 242} 
+[ANALYZE] conv (in/out):	16	4
+void sadl::layers::Conv2D<T>::conv2d_3x3_s_peel(const sadl::Tensor<T>&, const sadl::Tensor<T>&) [with int s_h = 1; int s_w = 1; T = float]
+void sadl::layers::Conv2D<T>::simd8_conv2d_3x3_s_g1_d(const sadl::Tensor<T>&, const sadl::Tensor<T>&) [with int in_D = 16; int s_h = 1; int s_w = 1; int o_i = 0; int o_j = 0; T = float]
+outputs=[0.0136244 -0.00182558 -0.0110143 -0.00539248 0.000281457 0.00799358 -0.00969145 -0.00469472  ...]	OK
+[INFO] 244 Const (3.split_y_path.9.0.bias):	outputs=[0.00450544 -0.0103006 0.00963431 0.00502185 ]	OK
+[INFO] 245 BiasAdd (/3/split_y_path.9/split_y_path.9.0/Conv_output_0_NOT_IN_GRAPH):	inputs={243, 244} 
+[ANALYZE] add (in):	4
+outputs=[0.0181298 -0.0121262 -0.00138004 -0.000370624 0.0047869 -0.00230704 -5.71469e-05 0.000327135  ...]	OK
+[INFO] 246 Const (3.split_uv_path.0.0.0.weight):	outputs=[-4.90504e-37 4.90482e-37 4.90468e-37 4.90476e-37 4.90476e-37 -4.905e-37 4.90473e-37 -4.90482e-37  ...]	OK
+[INFO] 247 Conv2D (/3/split_uv_path.0/split_uv_path.0.0/split_uv_path.0.0.0/Conv_output_0):	inputs={43, 246} 
+[ANALYZE] conv (in/out):	16	16
+void sadl::layers::Conv2D<T>::simd8_conv2d_1x1_s_d(const sadl::Tensor<T>&, const sadl::Tensor<T>&) [with int in_D = 16; int s_h = 1; int s_w = 1; T = float]
+outputs=[4.04403e-37 6.1764e-37 -3.4187e-37 6.1764e-37 -4.05546e-37 -4.05551e-37 3.43025e-37 -3.41874e-37  ...]	OK
+[INFO] 248 Const (3.split_uv_path.0.0.0.bias):	outputs=[-4.90455e-37 -4.905e-37 4.90468e-37 4.905e-37 4.90466e-37 -4.90462e-37 -4.90466e-37 4.90488e-37  ...]	OK
+[INFO] 249 BiasAdd (/3/split_uv_path.0/split_uv_path.0.0/split_uv_path.0.0.0/Conv_output_0_NOT_IN_GRAPH):	inputs={247, 248} 
+[ANALYZE] add (in):	16
+outputs=[-8.60524e-38 1.2714e-37 1.48597e-37 1.10814e-36 8.492e-38 -8.96012e-37 -1.47441e-37 1.48614e-37  ...]	OK
+[INFO] 250 Const (onnx::PRelu_351):	outputs=[-4.90459e-37 ]	OK
+[INFO] 251 PReLU (/3/split_uv_path.0/split_uv_path.0.0/split_uv_path.0.0.1/PRelu_output_0):	inputs={249, 250} 
+[ANALYZE] prelu (in):	82944
+bool sadl::layers::PReLU<T>::apply_simd256(std::vector<sadl::Tensor<T>*>&) [with bool multialpha = false; T = float]
+outputs=[0 1.2714e-37 1.48597e-37 1.10814e-36 8.492e-38 0 0 1.48614e-37  ...]	OK
+[INFO] 252 Const (3.split_uv_path.0.1.0.weight):	outputs=[-4.90466e-37 4.90491e-37 4.90457e-37 4.90504e-37 -4.90468e-37 -4.90464e-37 -4.9049e-37 -4.90472e-37  ...]	OK
+[INFO] 253 Conv2D (/3/split_uv_path.0/split_uv_path.0.1/split_uv_path.0.1.0/Conv_output_0):	inputs={251, 252} 
+[ANALYZE] conv (in/out):	16	16
+void sadl::layers::Conv2D<T>::simd8_conv2d_1x1_s_d(const sadl::Tensor<T>&, const sadl::Tensor<T>&) [with int in_D = 16; int s_h = 1; int s_w = 1; T = float]
+outputs=[0 0 0 0 0 0 0 0  ...]	OK
+[INFO] 254 Const (3.split_uv_path.0.1.0.bias):	outputs=[4.90469e-37 -4.90474e-37 4.90458e-37 -4.90468e-37 -4.90464e-37 4.90496e-37 4.90462e-37 4.90466e-37  ...]	OK
+[INFO] 255 BiasAdd (/3/split_uv_path.0/split_uv_path.0.1/split_uv_path.0.1.0/Conv_output_0_NOT_IN_GRAPH):	inputs={253, 254} 
+[ANALYZE] add (in):	16
+outputs=[4.90469e-37 -4.90474e-37 4.90458e-37 -4.90468e-37 -4.90464e-37 4.90496e-37 4.90462e-37 4.90466e-37  ...]	OK
+[INFO] 256 Const (3.split_uv_path.0.2.0.weight):	outputs=[-4.9049e-37 4.90507e-37 4.90498e-37 4.90462e-37 4.90493e-37 4.90475e-37 -4.90504e-37 -4.90492e-37  ...]	OK
+[INFO] 257 Conv2D (/3/split_uv_path.0/split_uv_path.0.2/split_uv_path.0.2.0/Conv_output_0):	inputs={255, 256} 
+[ANALYZE] conv (in/out):	16	16
+void sadl::layers::Conv2D<T>::conv2d_ixj_s_peel(const sadl::Tensor<T>&, const sadl::Tensor<T>&) [with int s_h = 1; int s_w = 1; T = float]
+
+[WARN] partially generic version conv2d_ixj_s11_gD_d_core 3x1g16 inD=16 outD=16 s=[1 1]  72x72 ?? kMAC
+void sadl::layers::Conv2D<T>::conv2d_ixj_s11_gD_d_core(const sadl::Tensor<T>&, const sadl::Tensor<T>&) [with int in_D = 16; int s_h = 1; int s_w = 0; int o_i = 0; int o_j = 0; T = float]
+outputs=[0 0 0 0 0 0 0 0  ...]	OK
+[INFO] 258 Const (3.split_uv_path.0.2.0.bias):	outputs=[4.90472e-37 -4.90472e-37 -4.90504e-37 4.90459e-37 4.90472e-37 4.90482e-37 -4.90465e-37 -4.90473e-37  ...]	OK
+[INFO] 259 BiasAdd (/3/split_uv_path.0/split_uv_path.0.2/split_uv_path.0.2.0/Conv_output_0_NOT_IN_GRAPH):	inputs={257, 258} 
+[ANALYZE] add (in):	16
+outputs=[4.90472e-37 -4.90472e-37 -4.90504e-37 4.90459e-37 4.90472e-37 4.90482e-37 -4.90465e-37 -4.90473e-37  ...]	OK
+[INFO] 260 Const (3.split_uv_path.0.2.1.weight):	outputs=[4.90456e-37 -4.90504e-37 4.905e-37 -4.90465e-37 -4.90504e-37 -4.90464e-37 -4.90504e-37 -4.90477e-37  ...]	OK
+[INFO] 261 Conv2D (/3/split_uv_path.0/split_uv_path.0.2/split_uv_path.0.2.1/Conv_output_0):	inputs={259, 260} 
+[ANALYZE] conv (in/out):	16	16
+void sadl::layers::Conv2D<T>::conv2d_ixj_s_peel(const sadl::Tensor<T>&, const sadl::Tensor<T>&) [with int s_h = 1; int s_w = 1; T = float]
+
+[WARN] partially generic version conv2d_ixj_s11_gD_d_core 1x3g16 inD=16 outD=16 s=[1 1]  72x72 ?? kMAC
+void sadl::layers::Conv2D<T>::conv2d_ixj_s11_gD_d_core(const sadl::Tensor<T>&, const sadl::Tensor<T>&) [with int in_D = 16; int s_h = 0; int s_w = 1; int o_i = 0; int o_j = 0; T = float]
+outputs=[0 0 0 0 0 0 0 0  ...]	OK
+[INFO] 262 Const (3.split_uv_path.0.2.1.bias):	outputs=[2.55174e-34 2.55224e-34 -2.54688e-34 2.55333e-34 -2.54783e-34 -2.5499e-34 -2.54895e-34 -2.55237e-34  ...]	OK
+[INFO] 263 BiasAdd (/3/split_uv_path.0/split_uv_path.0.2/split_uv_path.0.2.1/Conv_output_0_NOT_IN_GRAPH):	inputs={261, 262} 
+[ANALYZE] add (in):	16
+outputs=[2.55174e-34 2.55224e-34 -2.54688e-34 2.55333e-34 -2.54783e-34 -2.5499e-34 -2.54895e-34 -2.55237e-34  ...]	OK
+[INFO] 264 Const (3.split_uv_path.0.2.2.weight):	outputs=[-4.90488e-37 -4.90495e-37 -4.90464e-37 4.905e-37 4.90466e-37 4.90455e-37 4.90504e-37 4.90492e-37  ...]	OK
+[INFO] 265 Conv2D (/3/split_uv_path.0/split_uv_path.0.2/split_uv_path.0.2.2/Conv_output_0):	inputs={263, 264} 
+[ANALYZE] conv (in/out):	16	16
+void sadl::layers::Conv2D<T>::simd8_conv2d_1x1_s_d(const sadl::Tensor<T>&, const sadl::Tensor<T>&) [with int in_D = 16; int s_h = 1; int s_w = 1; T = float]
+outputs=[0 0 0 0 0 0 0 0  ...]	OK
+[INFO] 266 Const (3.split_uv_path.0.2.2.bias):	outputs=[-1.03433e-33 1.74961e-36 -4.90488e-37 -0.0113544 4.90468e-37 4.90488e-37 -4.90472e-37 4.90466e-37  ...]	OK
+[INFO] 267 BiasAdd (/3/split_uv_path.0/split_uv_path.0.2/split_uv_path.0.2.2/Conv_output_0_NOT_IN_GRAPH):	inputs={265, 266} 
+[ANALYZE] add (in):	16
+outputs=[-1.03433e-33 1.74961e-36 -4.90488e-37 -0.0113544 4.90468e-37 4.90488e-37 -4.90472e-37 4.90466e-37  ...]	OK
+[INFO] 268 Add (/3/split_uv_path.0/Add_output_0):	inputs={-2, 267} 
+[ANALYZE] add (in):	82944
+outputs=[2.87532e-33 2.63261e-34 -5.04743e-37 0.750571 4.48646e-37 4.13336e-37 -5.67629e-37 4.35096e-37  ...]	OK
+[INFO] -10 Copy (copy):	inputs={268} outputs=[2.87532e-33 2.63261e-34 -5.04743e-37 0.750571 4.48646e-37 4.13336e-37 -5.67629e-37 4.35096e-37  ...]	OK
+[INFO] 269 Const (3.split_uv_path.1.0.0.weight):	outputs=[4.905e-37 -4.90456e-37 4.90504e-37 4.90504e-37 4.90472e-37 4.90466e-37 4.90478e-37 -4.90466e-37  ...]	OK
+[INFO] 270 Conv2D (/3/split_uv_path.1/split_uv_path.1.0/split_uv_path.1.0.0/Conv_output_0):	inputs={268, 269} 
+[ANALYZE] conv (in/out):	16	16
+void sadl::layers::Conv2D<T>::simd8_conv2d_1x1_s_d(const sadl::Tensor<T>&, const sadl::Tensor<T>&) [with int in_D = 16; int s_h = 1; int s_w = 1; T = float]
+outputs=[3.21999e-37 -4.14289e-37 -4.143e-37 -1.98397e-37 1.2053e-37 -3.3647e-37 4.14292e-37 3.99801e-37  ...]	OK
+[INFO] 271 Const (3.split_uv_path.1.0.0.bias):	outputs=[4.90466e-37 4.90455e-37 -4.90496e-37 -4.90466e-37 -4.90455e-37 4.90493e-37 4.90477e-37 4.90479e-37  ...]	OK
+[INFO] 272 BiasAdd (/3/split_uv_path.1/split_uv_path.1.0/split_uv_path.1.0.0/Conv_output_0_NOT_IN_GRAPH):	inputs={270, 271} 
+[ANALYZE] add (in):	16
+outputs=[8.12465e-37 7.61666e-38 -9.04796e-37 -6.88863e-37 -3.69924e-37 1.54023e-37 9.04769e-37 8.9028e-37  ...]	OK
+[INFO] 273 Const (onnx::PRelu_352):	outputs=[-4.90472e-37 ]	OK
+[INFO] 274 PReLU (/3/split_uv_path.1/split_uv_path.1.0/split_uv_path.1.0.1/PRelu_output_0):	inputs={272, 273} 
+[ANALYZE] prelu (in):	82944
+bool sadl::layers::PReLU<T>::apply_simd256(std::vector<sadl::Tensor<T>*>&) [with bool multialpha = false; T = float]
+outputs=[8.12465e-37 7.61666e-38 0 0 0 1.54023e-37 9.04769e-37 8.9028e-37  ...]	OK
+[INFO] 275 Const (3.split_uv_path.1.1.0.weight):	outputs=[4.90494e-37 4.90492e-37 4.90469e-37 -4.9049e-37 -4.90479e-37 -4.90472e-37 -4.90472e-37 4.90466e-37  ...]	OK
+[INFO] 276 Conv2D (/3/split_uv_path.1/split_uv_path.1.1/split_uv_path.1.1.0/Conv_output_0):	inputs={274, 275} 
+[ANALYZE] conv (in/out):	16	16
+void sadl::layers::Conv2D<T>::simd8_conv2d_1x1_s_d(const sadl::Tensor<T>&, const sadl::Tensor<T>&) [with int in_D = 16; int s_h = 1; int s_w = 1; T = float]
+outputs=[0 0 0 0 0 0 0 0  ...]	OK
+[INFO] 277 Const (3.split_uv_path.1.1.0.bias):	outputs=[-4.90488e-37 -4.90499e-37 -4.90469e-37 -4.90482e-37 4.905e-37 -4.90496e-37 -4.90476e-37 -4.90487e-37  ...]	OK
+[INFO] 278 BiasAdd (/3/split_uv_path.1/split_uv_path.1.1/split_uv_path.1.1.0/Conv_output_0_NOT_IN_GRAPH):	inputs={276, 277} 
+[ANALYZE] add (in):	16
+outputs=[-4.90488e-37 -4.90499e-37 -4.90469e-37 -4.90482e-37 4.905e-37 -4.90496e-37 -4.90476e-37 -4.90487e-37  ...]	OK
+[INFO] 279 Const (3.split_uv_path.1.2.0.weight):	outputs=[-4.90458e-37 -4.90466e-37 4.90464e-37 4.90476e-37 -4.90477e-37 -4.90475e-37 -4.90492e-37 4.90504e-37  ...]	OK
+[INFO] 280 Conv2D (/3/split_uv_path.1/split_uv_path.1.2/split_uv_path.1.2.0/Conv_output_0):	inputs={278, 279} 
+[ANALYZE] conv (in/out):	16	16
+void sadl::layers::Conv2D<T>::conv2d_ixj_s_peel(const sadl::Tensor<T>&, const sadl::Tensor<T>&) [with int s_h = 1; int s_w = 1; T = float]
+
+[WARN] partially generic version conv2d_ixj_s11_gD_d_core 3x1g16 inD=16 outD=16 s=[1 1]  72x72 ?? kMAC
+void sadl::layers::Conv2D<T>::conv2d_ixj_s11_gD_d_core(const sadl::Tensor<T>&, const sadl::Tensor<T>&) [with int in_D = 16; int s_h = 1; int s_w = 0; int o_i = 0; int o_j = 0; T = float]
+outputs=[0 0 0 0 0 0 0 0  ...]	OK
+[INFO] 281 Const (3.split_uv_path.1.2.0.bias):	outputs=[4.90457e-37 -4.90466e-37 4.90457e-37 -4.90477e-37 4.90476e-37 4.905e-37 4.90472e-37 -4.90466e-37  ...]	OK
+[INFO] 282 BiasAdd (/3/split_uv_path.1/split_uv_path.1.2/split_uv_path.1.2.0/Conv_output_0_NOT_IN_GRAPH):	inputs={280, 281} 
+[ANALYZE] add (in):	16
+outputs=[4.90457e-37 -4.90466e-37 4.90457e-37 -4.90477e-37 4.90476e-37 4.905e-37 4.90472e-37 -4.90466e-37  ...]	OK
+[INFO] 283 Const (3.split_uv_path.1.2.1.weight):	outputs=[-4.90494e-37 4.90455e-37 -4.90475e-37 4.90479e-37 4.90465e-37 -4.90457e-37 -4.90469e-37 -4.90455e-37  ...]	OK
+[INFO] 284 Conv2D (/3/split_uv_path.1/split_uv_path.1.2/split_uv_path.1.2.1/Conv_output_0):	inputs={282, 283} 
+[ANALYZE] conv (in/out):	16	16
+void sadl::layers::Conv2D<T>::conv2d_ixj_s_peel(const sadl::Tensor<T>&, const sadl::Tensor<T>&) [with int s_h = 1; int s_w = 1; T = float]
+
+[WARN] partially generic version conv2d_ixj_s11_gD_d_core 1x3g16 inD=16 outD=16 s=[1 1]  72x72 ?? kMAC
+void sadl::layers::Conv2D<T>::conv2d_ixj_s11_gD_d_core(const sadl::Tensor<T>&, const sadl::Tensor<T>&) [with int in_D = 16; int s_h = 0; int s_w = 1; int o_i = 0; int o_j = 0; T = float]
+outputs=[0 0 0 0 0 0 0 0  ...]	OK
+[INFO] 285 Const (3.split_uv_path.1.2.1.bias):	outputs=[-1.72531e-34 -1.72714e-34 1.72811e-34 -1.72969e-34 1.7292e-34 1.72863e-34 -1.72905e-34 -1.72751e-34  ...]	OK
+[INFO] 286 BiasAdd (/3/split_uv_path.1/split_uv_path.1.2/split_uv_path.1.2.1/Conv_output_0_NOT_IN_GRAPH):	inputs={284, 285} 
+[ANALYZE] add (in):	16
+outputs=[-1.72531e-34 -1.72714e-34 1.72811e-34 -1.72969e-34 1.7292e-34 1.72863e-34 -1.72905e-34 -1.72751e-34  ...]	OK
+[INFO] 287 Const (3.split_uv_path.1.2.2.weight):	outputs=[4.90477e-37 -4.90483e-37 -4.90458e-37 4.90475e-37 4.90492e-37 4.90492e-37 -4.90483e-37 4.90458e-37  ...]	OK
+[INFO] 288 Conv2D (/3/split_uv_path.1/split_uv_path.1.2/split_uv_path.1.2.2/Conv_output_0):	inputs={286, 287} 
+[ANALYZE] conv (in/out):	16	16
+void sadl::layers::Conv2D<T>::simd8_conv2d_1x1_s_d(const sadl::Tensor<T>&, const sadl::Tensor<T>&) [with int in_D = 16; int s_h = 1; int s_w = 1; T = float]
+outputs=[0 0 0 0 0 0 0 0  ...]	OK
+[INFO] 289 Const (3.split_uv_path.1.2.2.bias):	outputs=[1.06472e-33 -1.13983e-37 -4.90479e-37 -0.0135938 4.90466e-37 -4.90482e-37 -4.90472e-37 4.9049e-37  ...]	OK
+[INFO] 290 BiasAdd (/3/split_uv_path.1/split_uv_path.1.2/split_uv_path.1.2.2/Conv_output_0_NOT_IN_GRAPH):	inputs={288, 289} 
+[ANALYZE] add (in):	16
+outputs=[1.06472e-33 -1.13983e-37 -4.90479e-37 -0.0135938 4.90466e-37 -4.90482e-37 -4.90472e-37 4.9049e-37  ...]	OK
+[INFO] 291 Add (/3/split_uv_path.1/Add_output_0):	inputs={-10, 290} 
+[ANALYZE] add (in):	82944
+outputs=[3.94004e-33 2.63147e-34 -9.95222e-37 0.736977 9.39112e-37 -7.71461e-38 -1.0581e-36 9.25586e-37  ...]	OK
+[INFO] -11 Copy (copy):	inputs={291} outputs=[3.94004e-33 2.63147e-34 -9.95222e-37 0.736977 9.39112e-37 -7.71461e-38 -1.0581e-36 9.25586e-37  ...]	OK
+[INFO] 292 Const (3.split_uv_path.2.0.0.weight):	outputs=[-4.90472e-37 4.905e-37 4.90463e-37 4.90455e-37 -4.90496e-37 -4.90472e-37 4.90458e-37 4.90488e-37  ...]	OK
+[INFO] 293 Conv2D (/3/split_uv_path.2/split_uv_path.2.0/split_uv_path.2.0.0/Conv_output_0):	inputs={291, 292} 
+[ANALYZE] conv (in/out):	16	16
+void sadl::layers::Conv2D<T>::simd8_conv2d_1x1_s_d(const sadl::Tensor<T>&, const sadl::Tensor<T>&) [with int in_D = 16; int s_h = 1; int s_w = 1; T = float]
+outputs=[2.07906e-37 -2.95552e-37 2.95521e-37 -5.15023e-37 6.0979e-37 -5.15023e-37 4.27393e-37 -1.13153e-37  ...]	OK
+[INFO] 294 Const (3.split_uv_path.2.0.0.bias):	outputs=[4.90455e-37 4.90471e-37 4.90465e-37 4.90487e-37 4.905e-37 -4.90492e-37 4.90494e-37 4.90491e-37  ...]	OK
+[INFO] 295 BiasAdd (/3/split_uv_path.2/split_uv_path.2.0/split_uv_path.2.0.0/Conv_output_0_NOT_IN_GRAPH):	inputs={293, 294} 
+[ANALYZE] add (in):	16
+outputs=[6.98361e-37 1.94919e-37 7.85986e-37 -2.45359e-38 1.10029e-36 -1.00551e-36 9.17887e-37 3.77338e-37  ...]	OK
+[INFO] 296 Const (onnx::PRelu_353):	outputs=[-4.905e-37 ]	OK
+[INFO] 297 PReLU (/3/split_uv_path.2/split_uv_path.2.0/split_uv_path.2.0.1/PRelu_output_0):	inputs={295, 296} 
+[ANALYZE] prelu (in):	82944
+bool sadl::layers::PReLU<T>::apply_simd256(std::vector<sadl::Tensor<T>*>&) [with bool multialpha = false; T = float]
+outputs=[6.98361e-37 1.94919e-37 7.85986e-37 0 1.10029e-36 0 9.17887e-37 3.77338e-37  ...]	OK
+[INFO] 298 Const (3.split_uv_path.2.1.0.weight):	outputs=[-4.90477e-37 4.90457e-37 4.90463e-37 -4.90472e-37 4.90464e-37 4.90464e-37 -4.90479e-37 -4.90481e-37  ...]	OK
+[INFO] 299 Conv2D (/3/split_uv_path.2/split_uv_path.2.1/split_uv_path.2.1.0/Conv_output_0):	inputs={297, 298} 
+[ANALYZE] conv (in/out):	16	16
+void sadl::layers::Conv2D<T>::simd8_conv2d_1x1_s_d(const sadl::Tensor<T>&, const sadl::Tensor<T>&) [with int in_D = 16; int s_h = 1; int s_w = 1; T = float]
+outputs=[0 0 0 0 0 0 0 0  ...]	OK
+[INFO] 300 Const (3.split_uv_path.2.1.0.bias):	outputs=[-4.90479e-37 4.90462e-37 4.90455e-37 4.90455e-37 -4.90462e-37 -4.90462e-37 4.90465e-37 -4.90475e-37  ...]	OK
+[INFO] 301 BiasAdd (/3/split_uv_path.2/split_uv_path.2.1/split_uv_path.2.1.0/Conv_output_0_NOT_IN_GRAPH):	inputs={299, 300} 
+[ANALYZE] add (in):	16
+outputs=[-4.90479e-37 4.90462e-37 4.90455e-37 4.90455e-37 -4.90462e-37 -4.90462e-37 4.90465e-37 -4.90475e-37  ...]	OK
+[INFO] 302 Const (3.split_uv_path.2.2.0.weight):	outputs=[-4.9049e-37 4.90504e-37 -4.90462e-37 -4.9049e-37 -4.90493e-37 4.90464e-37 4.90455e-37 4.90477e-37  ...]	OK
+[INFO] 303 Conv2D (/3/split_uv_path.2/split_uv_path.2.2/split_uv_path.2.2.0/Conv_output_0):	inputs={301, 302} 
+[ANALYZE] conv (in/out):	16	16
+void sadl::layers::Conv2D<T>::conv2d_ixj_s_peel(const sadl::Tensor<T>&, const sadl::Tensor<T>&) [with int s_h = 1; int s_w = 1; T = float]
+
+[WARN] partially generic version conv2d_ixj_s11_gD_d_core 3x1g16 inD=16 outD=16 s=[1 1]  72x72 ?? kMAC
+void sadl::layers::Conv2D<T>::conv2d_ixj_s11_gD_d_core(const sadl::Tensor<T>&, const sadl::Tensor<T>&) [with int in_D = 16; int s_h = 1; int s_w = 0; int o_i = 0; int o_j = 0; T = float]
+outputs=[0 0 0 0 0 0 0 0  ...]	OK
+[INFO] 304 Const (3.split_uv_path.2.2.0.bias):	outputs=[-4.90469e-37 4.90462e-37 -4.905e-37 4.90488e-37 -4.90492e-37 4.90475e-37 4.90475e-37 4.90458e-37  ...]	OK
+[INFO] 305 BiasAdd (/3/split_uv_path.2/split_uv_path.2.2/split_uv_path.2.2.0/Conv_output_0_NOT_IN_GRAPH):	inputs={303, 304} 
+[ANALYZE] add (in):	16
+outputs=[-4.90469e-37 4.90462e-37 -4.905e-37 4.90488e-37 -4.90492e-37 4.90475e-37 4.90475e-37 4.90458e-37  ...]	OK
+[INFO] 306 Const (3.split_uv_path.2.2.1.weight):	outputs=[-4.90466e-37 -4.9049e-37 -4.90458e-37 4.90472e-37 -4.90469e-37 -4.90476e-37 -4.90457e-37 -4.90493e-37  ...]	OK
+[INFO] 307 Conv2D (/3/split_uv_path.2/split_uv_path.2.2/split_uv_path.2.2.1/Conv_output_0):	inputs={305, 306} 
+[ANALYZE] conv (in/out):	16	16
+void sadl::layers::Conv2D<T>::conv2d_ixj_s_peel(const sadl::Tensor<T>&, const sadl::Tensor<T>&) [with int s_h = 1; int s_w = 1; T = float]
+
+[WARN] partially generic version conv2d_ixj_s11_gD_d_core 1x3g16 inD=16 outD=16 s=[1 1]  72x72 ?? kMAC
+void sadl::layers::Conv2D<T>::conv2d_ixj_s11_gD_d_core(const sadl::Tensor<T>&, const sadl::Tensor<T>&) [with int in_D = 16; int s_h = 0; int s_w = 1; int o_i = 0; int o_j = 0; T = float]
+outputs=[0 0 0 0 0 0 0 0  ...]	OK
+[INFO] 308 Const (3.split_uv_path.2.2.1.bias):	outputs=[1.72845e-34 -1.71183e-34 -1.72359e-34 -1.72864e-34 1.72854e-34 1.72823e-34 -1.72859e-34 1.72907e-34  ...]	OK
+[INFO] 309 BiasAdd (/3/split_uv_path.2/split_uv_path.2.2/split_uv_path.2.2.1/Conv_output_0_NOT_IN_GRAPH):	inputs={307, 308} 
+[ANALYZE] add (in):	16
+outputs=[1.72845e-34 -1.71183e-34 -1.72359e-34 -1.72864e-34 1.72854e-34 1.72823e-34 -1.72859e-34 1.72907e-34  ...]	OK
+[INFO] 310 Const (3.split_uv_path.2.2.2.weight):	outputs=[-4.90488e-37 -1.8934e-37 4.90488e-37 4.90459e-37 -4.90475e-37 -4.90475e-37 4.90491e-37 -4.905e-37  ...]	OK
+[INFO] 311 Conv2D (/3/split_uv_path.2/split_uv_path.2.2/split_uv_path.2.2.2/Conv_output_0):	inputs={309, 310} 
+[ANALYZE] conv (in/out):	16	16
+void sadl::layers::Conv2D<T>::simd8_conv2d_1x1_s_d(const sadl::Tensor<T>&, const sadl::Tensor<T>&) [with int in_D = 16; int s_h = 1; int s_w = 1; T = float]
+outputs=[0 0 0 0 0 0 0 0  ...]	OK
+[INFO] 312 Const (3.split_uv_path.2.2.2.bias):	outputs=[-5.22907e-35 7.88099e-37 4.90476e-37 -0.00310534 -4.90458e-37 -4.90462e-37 -4.90492e-37 -4.90462e-37  ...]	OK
+[INFO] 313 BiasAdd (/3/split_uv_path.2/split_uv_path.2.2/split_uv_path.2.2.2/Conv_output_0_NOT_IN_GRAPH):	inputs={311, 312} 
+[ANALYZE] add (in):	16
+outputs=[-5.22907e-35 7.88099e-37 4.90476e-37 -0.00310534 -4.90458e-37 -4.90462e-37 -4.90492e-37 -4.90462e-37  ...]	OK
+[INFO] 314 Add (/3/split_uv_path.2/Add_output_0):	inputs={-11, 313} 
+[ANALYZE] add (in):	82944
+outputs=[3.88775e-33 2.63935e-34 -5.04746e-37 0.733872 4.48655e-37 -5.67608e-37 -1.54859e-36 4.35124e-37  ...]	OK
+[INFO] -12 Copy (copy):	inputs={314} outputs=[3.88775e-33 2.63935e-34 -5.04746e-37 0.733872 4.48655e-37 -5.67608e-37 -1.54859e-36 4.35124e-37  ...]	OK
+[INFO] 315 Const (3.split_uv_path.3.0.0.weight):	outputs=[4.90507e-37 -4.90483e-37 -4.90475e-37 -4.90485e-37 -4.90459e-37 -4.90458e-37 -4.90491e-37 -4.90496e-37  ...]	OK
+[INFO] 316 Conv2D (/3/split_uv_path.3/split_uv_path.3.0/split_uv_path.3.0.0/Conv_output_0):	inputs={314, 315} 
+[ANALYZE] conv (in/out):	16	16
+void sadl::layers::Conv2D<T>::simd8_conv2d_1x1_s_d(const sadl::Tensor<T>&, const sadl::Tensor<T>&) [with int in_D = 16; int s_h = 1; int s_w = 1; T = float]

@@ -1,0 +1,377 @@
+{
+    "verbose": 2,
+    "binaries": {
+        "ffmpeg": "ffmpeg",
+        "sadl_path": "./sadl"
+    },
+    "dataset": {
+        "div2k_train": {
+            "//": "dataset of png to convert",
+            "start": 1,
+            "count": 800,
+            "path": "../DIV2K/DIV2K_train_HR"
+        },
+        "div2k_valid": {
+            "start": 801,
+            "count": 100,
+            "path": "../DIV2K/DIV2K_valid_HR"
+        },
+        "bvi": {
+            "//": "dataset of yuv",
+            "path": "/path/to/bviorg",
+            "dataset_file": "/path/to/src/training/training_scripts/NN_Filtering/common/datasets/bvi.json"
+        },
+        "bvi_valid": {
+            "//": "dataset of yuv",
+            "path": "/path/to/bviorg",
+            "dataset_file": "/path/to/src/training/training_scripts/NN_Filtering/common/datasets/bvi_valid.json"
+        },
+        "tvd": {
+            "//": "dataset of yuv",
+            "path": "/path/to/tvdorg",
+            "dataset_file": "/path/to/src/training/training_scripts/NN_Filtering/common/datasets/tvd.json"
+        },
+        "tvd_valid": {
+            "//": "dataset of yuv",
+            "path": "/path/to/tvdorg",
+            "dataset_file": "/path/to/src/training/training_scripts/NN_Filtering/common/datasets/tvd_valid.json"
+        }
+    },
+    "stage1": {
+        "yuv": {
+            "dataset_file": "dataset_nnsr.json",
+            "//": "path to store yuv files dataset",
+            "path": "../DIV2K/yuv"
+        },
+        "yuv_valid": {
+            "dataset_file": "dataset_valid_nnsr.json",
+            "//": "path to store yuv files dataset",
+            "path": "../DIV2K/yuv"
+        },
+        "encdec": {
+            "dump_dir": "dump",
+            "enc_dir": "enc",
+            "dec_dir": "dec",
+            "cfg_dir": "cfg",
+            "qps": "19 22 24 27 29 32 34 37 39 42",
+            "dataset_file": "dataset.json",
+            "encode_script": "encode_decode_dataset.sh",
+            "vtm_option": "--ScalingRatioHor=2 --ScalingRatioVer=2 --FractionNumFrames=1 --UpscaledOutput=2",
+            "vtm_dec_option": "--UpscaledOutput=2",
+            "//": "path to store the shell script and all the generated files by the encoder/decoder",
+            "path": "../stage1/encdec",
+            "vtm_enc": "./bin/EncoderAppStatic",
+            "vtm_dec": "./bin/DecoderAppStatic",
+            "vtm_cfg": "../codec/encoder_intra_vtm.cfg"
+        },
+        "encdec_valid": {
+            "dump_dir": "dump_valid",
+            "enc_dir": "enc_valid",
+            "dec_dir": "dec_valid",
+            "cfg_dir": "cfg_valid",
+            "qps": "19 22 24 27 29 32 34 37 39 42",
+            "dataset_file": "dataset_valid.json",
+            "encode_script": "encode_decode_dataset_valid.sh",
+            "vtm_option": "--ScalingRatioHor=2 --ScalingRatioVer=2 --FractionNumFrames=1 --UpscaledOutput=2",
+            "vtm_dec_option": "--UpscaledOutput=2",
+            "//": "path to store the shell script and all the generated files by the encoder/decoder",
+            "path": "../stage1/encdec",
+            "vtm_enc": "./bin/EncoderAppStatic",
+            "vtm_dec": "./bin/DecoderAppStatic",
+            "vtm_cfg": "../codec/encoder_intra_vtm.cfg"
+        },
+        "dataset": {
+            "dataset_file": "div2k-2x.json",
+            "//": "path to store the full dataset which will be used by the training",
+            "path": "/home/SR_test_tmei/stage1/encdec/dataset"
+        },
+        "dataset_valid": {
+            "dataset_file": "div2k_valid-2x.json",
+            "//": "path to store the full dataset which will be used by the training",
+            "path": "/home/SR_test_tmei/stage1/encdec/dataset"
+        }
+    },
+    "stage2": {
+        "yuv_tvd": {
+            "dataset_file": "dataset_tvd_nnsr.json",
+            "//": "path to store yuv files dataset",
+            "path": "/path/to/stage2/yuv"
+        },
+        "yuv_tvd_valid": {
+            "dataset_file": "dataset_tvd_valid_nnsr.json",
+            "//": "path to store yuv files dataset",
+            "path": "/path/to/stage2/yuv"
+        },
+        "yuv_bvi": {
+            "dataset_file": "dataset_bvi_nnsr.json",
+            "//": "path to store yuv files dataset",
+            "path": "/path/to/stage2/yuv"
+        },
+        "yuv_bvi_valid": {
+            "dataset_file": "dataset_bvi_valid_nnsr.json",
+            "//": "path to store yuv files dataset",
+            "path": "/path/to/stage2/yuv"
+        },
+        "encdec_bvi": {
+            "dump_dir": "dump_bvi",
+            "enc_dir": "enc_bvi",
+            "dec_dir": "dec_bvi",
+            "cfg_dir": "cfg_bvi",
+            "qps": "22 27 32 37 42",
+            "dataset_file": "dataset_bvi.json",
+            "encode_script": "encode_decode_dataset_bvi.sh",
+            "vtm_option": "--NnsrModelName=default_rpr --ScalingRatioHor=2 --ScalingRatioVer=2 --FractionNumFrames=1 --UpscaledOutput=2",
+            "vtm_dec_option": "--UpscaledOutput=2",
+            "//": "path to store the shell script and all the generated files by the encoder/decoder",
+            "path": "/path/to/stage2/encdec",
+            "vtm_enc": "/path/to/src/bin/EncoderAppStatic",
+            "vtm_dec": "/path/to/src/bin/DecoderAppStatic",
+            "vtm_cfg": "/path/to/src/cfg/encoder_randomaccess_nnvc.cfg -c /path/to/src/cfg/nn-based/nnsr.cfg"
+        },
+        "encdec_bvi_valid": {
+            "dump_dir": "dump_bvi_valid",
+            "enc_dir": "enc_bvi_valid",
+            "dec_dir": "dec_bvi_valid",
+            "cfg_dir": "cfg_bvi_valid",
+            "qps": "22 27 32 37 42",
+            "dataset_file": "dataset_bvi_valid.json",
+            "encode_script": "encode_decode_dataset_bvi_valid.sh",
+            "vtm_option": "--NnsrModelName=default_rpr --ScalingRatioHor=2 --ScalingRatioVer=2 --FractionNumFrames=1 --UpscaledOutput=2",
+            "vtm_dec_option": "--NnsrModelName=default_rpr --UpscaledOutput=2",
+            "//": "path to store the shell script and all the generated files by the encoder/decoder",
+            "path": "/path/to/stage2/encdec",
+            "vtm_enc": "/path/to/src/bin/EncoderAppStatic",
+            "vtm_dec": "/path/to/src/bin/DecoderAppStatic",
+            "vtm_cfg": "/path/to/src/cfg/encoder_randomaccess_nnvc.cfg -c /path/to/src/cfg/nn-based/nnsr.cfg"
+        },
+        "encdec_tvd": {
+            "dump_dir": "dump_tvd",
+            "enc_dir": "enc_tvd",
+            "dec_dir": "dec_tvd",
+            "cfg_dir": "cfg_tvd",
+            "qps": "22 27 32 37 42",
+            "vtm_model": "stage1/conversion",
+            "dataset_file": "dataset_tvd.json",
+            "encode_script": "encode_decode_dataset_tvd.sh",
+            "vtm_option": "--NnsrModelName=default_rpr --ScalingRatioHor=2 --ScalingRatioVer=2 --FractionNumFrames=1 --UpscaledOutput=2",
+            "vtm_dec_option": "--NnsrModelName=default_rpr --UpscaledOutput=2",
+            "//": "path to store the shell script and all the generated files by the encoder/decoder",
+            "path": "/path/to/stage2/encdec",
+            "vtm_enc": "/path/to/src/bin/EncoderAppStatic",
+            "vtm_dec": "/path/to/src/bin/DecoderAppStatic",
+            "vtm_cfg": "/path/to/src/cfg/encoder_randomaccess_nnvc.cfg -c /path/to/src/cfg/nn-based/nnsr.cfg"
+        },
+        "encdec_tvd_valid": {
+            "dump_dir": "dump_tvd_valid",
+            "enc_dir": "enc_tvd_valid",
+            "dec_dir": "dec_tvd_valid",
+            "cfg_dir": "cfg_tvd_valid",
+            "qps": "22 27 32 37 42",
+            "vtm_model": "stage1/conversion",
+            "dataset_file": "dataset_tvd_valid.json",
+            "encode_script": "encode_decode_dataset_tvd_valid.sh",
+            "vtm_option": "--NnsrModelName=default_rpr --ScalingRatioHor=2 --ScalingRatioVer=2 --FractionNumFrames=1 --UpscaledOutput=2",
+            "vtm_dec_option": "--NnsrModelName=default_rpr --UpscaledOutput=2",
+            "//": "path to store the shell script and all the generated files by the encoder/decoder",
+            "path": "/path/to/stage2/encdec",
+            "vtm_enc": "/path/to/src/bin/EncoderAppStatic",
+            "vtm_dec": "/path/to/src/bin/DecoderAppStatic",
+            "vtm_cfg": "/path/to/src/cfg/encoder_randomaccess_nnvc.cfg -c /path/to/src/cfg/nn-based/nnsr.cfg"
+        },
+        "dataset": {
+            "dataset_files": {
+                "bvi": {
+                    "dataset_file": "bvi-2x.json",
+                    "augs": [
+                        "vflip",
+                        "hflip",
+                        "transpose"
+                    ],
+                    "aug_prob": 0.2
+                },
+                "tvd": {
+                    "dataset_file": "tvd-2x.json",
+                    "augs": [
+                        "vflip",
+                        "hflip",
+                        "transpose"
+                    ],
+                    "aug_prob": 0.2
+                }
+            },
+            "//": "path to store the full dataset which will be used by the training",
+            "path": "/path/to/stage2/dataset"
+        },
+        "dataset_valid": {
+            "dataset_files": {
+                "bvi": {
+                    "dataset_file": "bvi_valid-2x.json",
+                    "augs": [],
+                    "aug_prob": 0.2
+                },
+                "tvd": {
+                    "dataset_file": "tvd_valid-2x.json",
+                    "augs": [],
+                    "aug_prob": 0.2
+                }
+            },
+            "//": "path to store the full dataset which will be used by the training",
+            "path": "/path/to/stage2/dataset"
+        }
+    },
+    "stage3": {
+        "dataset": {
+            "dataset_files": {
+                "div2k-2x": {
+                    "dataset_file": "div2k-2x.json",
+                    "augs": [],
+                    "aug_prob": 0.0
+                }
+            },
+            "//": "path to store the full dataset which will be used by the training",
+            "path": "/home/SR_test_tmei/stage1/encdec/dataset"
+        },
+        "dataset_valid": {
+            "dataset_files": {
+                "div2k-2x": {
+                    "dataset_file": "div2k_valid-2x.json",
+                    "augs": [],
+                    "aug_prob": 0.0
+                }
+            },
+            "//": "path to store the full dataset which will be used by the training",
+            "path": "/home/SR_test_tmei/stage1/encdec/dataset"
+        },
+        "training": {
+            "use_dwt_loss": true,
+            "ckpt_dir": "ckpt",
+            "ckpt_reload": "last.ckpt",
+            "model_onnx_filename": "last.onnx",
+            "seed": 42,
+            "device": "cuda",
+            "validation_interval": 1,
+            "component_loss_weightings": [
+                12,
+                2
+            ],
+            "dataset_config": {
+                "class": "FilterDataset",
+                "quantizer": {
+                    "org_Y": 1024,
+                    "org_U": 1024,
+                    "org_V": 1024,
+                    "qp_base": 64,
+                    "qp_slice": 64,
+                    "ipb_Y": 2,
+                    "scaling_ratio": 2,
+                    "rec_Y": 1024,
+                    "rec_U": 1024,
+                    "rec_V": 1024
+                }
+            },
+            "dataloader": {
+                "num_workers": 1,
+                "shuffle": true,
+                "pin_memory": false,
+                "drop_last": false,
+                "batch_size": 1
+            },
+            "optimizer": {
+                "class": "Adam",
+                "betas": [
+                    0.9,
+                    0.999
+                ],
+                "eps": 1e-08,
+                "weight_decay": 1e-08,
+                "amsgrad": false,
+                "lr": 0.0004
+            },
+            "lr_scheduler": {
+                "class": "MultiStepLR",
+                "gamma": 0.1,
+                "last_epoch": -1,
+                "verbose": false,
+                "milestones": [
+                    55,
+                    57,
+                    58
+                ]
+            },
+            "model_ckpt": {
+                "//": "checkpoint training state regularly",
+                "save_last": true,
+                "export_last": true,
+                "every_n_epochs": 1
+            },
+            "loggers": {
+                "PrintLogger": {
+                    "log_train_interval": 1000,
+                    "out_filename": "logs/logs.txt",
+                    "log_val_metrics": true
+                },
+                "ProgressLogger": {
+                    "out_filename": "logs/progress.txt",
+                    "log_train_epochs": true,
+                    "log_val_epochs": true,
+                    "log_train_iterations": false,
+                    "log_stage_ends": false
+                },
+                "TensorboardLogger": {
+                    "log_dir": "tensorboard",
+                    "log_train_interval": 1000,
+                    "log_train_progress": true,
+                    "log_val_metrics": true
+                }
+            },
+            "mse_epoch": 1,
+            "max_epochs": 3,
+            "path": "/home/SR_test_tmei/stage3/train"
+        },
+        "conversion": {
+            "//": "full path to output the model. input model is taken in training/ckpt_dir",
+            "full_path_filename": "/home/SR_test_tmei/stage3/train/model_float.sadl"
+        },
+        "quantize": {
+            "//": "full path to output the quantized model",
+            "full_path_filename": "/home/SR_test_tmei/stage3/train/model_int16.sadl"
+        }
+    },
+    "model": {
+        "path": "/home/SR_test_tmei/src/training/training_scripts/NN_SR_WaveletLoss_Multiratio/model/model.py",
+        "class": "Net",
+        "input_channels": [
+            [
+                "rec_Y",
+                "rec_U",
+                "rec_V"
+            ],
+            [
+                "qp_base"
+            ],
+            [
+                "qp_slice"
+            ],
+            [
+                "scaling_ratio"
+            ]
+        ],
+        "input_kernels": [
+            3,
+            1,
+            1,
+            1
+        ],
+        "D1": 16,
+        "D4": 8,
+        "D5": 8,
+        "D6": 8,
+        "D7": 16,
+        "N_Y": 8,
+        "N_UV": 4,
+        "C": 16,
+        "C1_Y": 32,
+        "C1_UV": 16,
+        "C21": 16
+    }
+}

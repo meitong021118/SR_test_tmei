@@ -1,0 +1,91 @@
+2025-11-19 14:53:50.893788: Training started
+2025-11-19 14:53:50.893952: Training started epoch 42
+[INFO] epoch 42 L2 loss,                     lr=[0.0004]                         0.0004
+[INFO] optimizer: lr=0.0004 betas=[0.9, 0.999] eps=1e-08 weight_decay=1e-08 amsgrad=False maximize=False foreach=None capturable=False differentiable=False fused=None initial_lr=0.0004 
+[INFO] scheduler: {'milestones': Counter({55: 1, 57: 1, 58: 1}), 'gamma': 0.1, 'base_lrs': [0.0004], 'last_epoch': 42, 'verbose': False, '_step_count': 43, '_get_lr_called_within_step': False, '_last_lr': [0.0004]}
+2025-11-19 15:15:54.556819: Validation starting epoch 42
+2025-11-19 15:17:42.102347: Training started epoch 43
+[INFO] epoch 43 L2 loss,                     lr=[0.0004]                         0.0004
+[INFO] optimizer: lr=0.0004 betas=[0.9, 0.999] eps=1e-08 weight_decay=1e-08 amsgrad=False maximize=False foreach=None capturable=False differentiable=False fused=None initial_lr=0.0004 
+[INFO] scheduler: {'milestones': Counter({55: 1, 57: 1, 58: 1}), 'gamma': 0.1, 'base_lrs': [0.0004], 'last_epoch': 43, 'verbose': False, '_step_count': 44, '_get_lr_called_within_step': False, '_last_lr': [0.0004]}
+2025-11-19 15:38:40.304761: Validation starting epoch 43
+2025-11-19 15:40:29.349671: Training started epoch 44
+[INFO] epoch 44 L2 loss,                     lr=[0.0004]                         0.0004
+[INFO] optimizer: lr=0.0004 betas=[0.9, 0.999] eps=1e-08 weight_decay=1e-08 amsgrad=False maximize=False foreach=None capturable=False differentiable=False fused=None initial_lr=0.0004 
+[INFO] scheduler: {'milestones': Counter({55: 1, 57: 1, 58: 1}), 'gamma': 0.1, 'base_lrs': [0.0004], 'last_epoch': 44, 'verbose': False, '_step_count': 45, '_get_lr_called_within_step': False, '_last_lr': [0.0004]}
+2025-11-19 16:01:24.223112: Validation starting epoch 44
+2025-11-19 16:03:17.412506: Training started epoch 45
+[INFO] epoch 45 L2 loss,                     lr=[0.0004]                         0.0004
+[INFO] optimizer: lr=0.0004 betas=[0.9, 0.999] eps=1e-08 weight_decay=1e-08 amsgrad=False maximize=False foreach=None capturable=False differentiable=False fused=None initial_lr=0.0004 
+[INFO] scheduler: {'milestones': Counter({55: 1, 57: 1, 58: 1}), 'gamma': 0.1, 'base_lrs': [0.0004], 'last_epoch': 45, 'verbose': False, '_step_count': 46, '_get_lr_called_within_step': False, '_last_lr': [0.0004]}
+2025-11-19 16:24:12.989263: Validation starting epoch 45
+2025-11-19 16:26:02.153663: Training started epoch 46
+[INFO] epoch 46 L2 loss,                     lr=[0.0004]                         0.0004
+[INFO] optimizer: lr=0.0004 betas=[0.9, 0.999] eps=1e-08 weight_decay=1e-08 amsgrad=False maximize=False foreach=None capturable=False differentiable=False fused=None initial_lr=0.0004 
+[INFO] scheduler: {'milestones': Counter({55: 1, 57: 1, 58: 1}), 'gamma': 0.1, 'base_lrs': [0.0004], 'last_epoch': 46, 'verbose': False, '_step_count': 47, '_get_lr_called_within_step': False, '_last_lr': [0.0004]}
+2025-11-19 16:46:42.744383: Validation starting epoch 46
+2025-11-19 16:48:28.668303: Training started epoch 47
+[INFO] epoch 47 L2 loss,                     lr=[0.0004]                         0.0004
+[INFO] optimizer: lr=0.0004 betas=[0.9, 0.999] eps=1e-08 weight_decay=1e-08 amsgrad=False maximize=False foreach=None capturable=False differentiable=False fused=None initial_lr=0.0004 
+[INFO] scheduler: {'milestones': Counter({55: 1, 57: 1, 58: 1}), 'gamma': 0.1, 'base_lrs': [0.0004], 'last_epoch': 47, 'verbose': False, '_step_count': 48, '_get_lr_called_within_step': False, '_last_lr': [0.0004]}
+2025-11-19 17:08:57.117962: Validation starting epoch 47
+2025-11-19 17:10:48.063159: Training started epoch 48
+[INFO] epoch 48 L2 loss,                     lr=[0.0004]                         0.0004
+[INFO] optimizer: lr=0.0004 betas=[0.9, 0.999] eps=1e-08 weight_decay=1e-08 amsgrad=False maximize=False foreach=None capturable=False differentiable=False fused=None initial_lr=0.0004 
+[INFO] scheduler: {'milestones': Counter({55: 1, 57: 1, 58: 1}), 'gamma': 0.1, 'base_lrs': [0.0004], 'last_epoch': 48, 'verbose': False, '_step_count': 49, '_get_lr_called_within_step': False, '_last_lr': [0.0004]}
+2025-11-19 17:31:56.176140: Validation starting epoch 48
+2025-11-19 17:33:49.724953: Training started epoch 49
+[INFO] epoch 49 L2 loss,                     lr=[0.0004]                         0.0004
+[INFO] optimizer: lr=0.0004 betas=[0.9, 0.999] eps=1e-08 weight_decay=1e-08 amsgrad=False maximize=False foreach=None capturable=False differentiable=False fused=None initial_lr=0.0004 
+[INFO] scheduler: {'milestones': Counter({55: 1, 57: 1, 58: 1}), 'gamma': 0.1, 'base_lrs': [0.0004], 'last_epoch': 49, 'verbose': False, '_step_count': 50, '_get_lr_called_within_step': False, '_last_lr': [0.0004]}
+2025-11-19 17:54:23.799348: Validation starting epoch 49
+2025-11-19 17:56:14.152405: Training started epoch 50
+[INFO] epoch 50 L2 loss,                     lr=[0.0004]                         0.0004
+[INFO] optimizer: lr=0.0004 betas=[0.9, 0.999] eps=1e-08 weight_decay=1e-08 amsgrad=False maximize=False foreach=None capturable=False differentiable=False fused=None initial_lr=0.0004 
+[INFO] scheduler: {'milestones': Counter({55: 1, 57: 1, 58: 1}), 'gamma': 0.1, 'base_lrs': [0.0004], 'last_epoch': 50, 'verbose': False, '_step_count': 51, '_get_lr_called_within_step': False, '_last_lr': [0.0004]}
+2025-11-19 18:16:43.339747: Validation starting epoch 50
+2025-11-19 18:18:28.327708: Training started epoch 51
+[INFO] epoch 51 L2 loss,                     lr=[0.0004]                         0.0004
+[INFO] optimizer: lr=0.0004 betas=[0.9, 0.999] eps=1e-08 weight_decay=1e-08 amsgrad=False maximize=False foreach=None capturable=False differentiable=False fused=None initial_lr=0.0004 
+[INFO] scheduler: {'milestones': Counter({55: 1, 57: 1, 58: 1}), 'gamma': 0.1, 'base_lrs': [0.0004], 'last_epoch': 51, 'verbose': False, '_step_count': 52, '_get_lr_called_within_step': False, '_last_lr': [0.0004]}
+2025-11-19 18:38:58.084328: Validation starting epoch 51
+2025-11-19 18:40:47.014087: Training started epoch 52
+[INFO] epoch 52 L2 loss,                     lr=[0.0004]                         0.0004
+[INFO] optimizer: lr=0.0004 betas=[0.9, 0.999] eps=1e-08 weight_decay=1e-08 amsgrad=False maximize=False foreach=None capturable=False differentiable=False fused=None initial_lr=0.0004 
+[INFO] scheduler: {'milestones': Counter({55: 1, 57: 1, 58: 1}), 'gamma': 0.1, 'base_lrs': [0.0004], 'last_epoch': 52, 'verbose': False, '_step_count': 53, '_get_lr_called_within_step': False, '_last_lr': [0.0004]}
+2025-11-19 19:02:30.183822: Validation starting epoch 52
+2025-11-19 19:04:22.467577: Training started epoch 53
+[INFO] epoch 53 L2 loss,                     lr=[0.0004]                         0.0004
+[INFO] optimizer: lr=0.0004 betas=[0.9, 0.999] eps=1e-08 weight_decay=1e-08 amsgrad=False maximize=False foreach=None capturable=False differentiable=False fused=None initial_lr=0.0004 
+[INFO] scheduler: {'milestones': Counter({55: 1, 57: 1, 58: 1}), 'gamma': 0.1, 'base_lrs': [0.0004], 'last_epoch': 53, 'verbose': False, '_step_count': 54, '_get_lr_called_within_step': False, '_last_lr': [0.0004]}
+2025-11-19 19:24:49.253473: Validation starting epoch 53
+2025-11-19 19:26:34.760804: Training started epoch 54
+[INFO] epoch 54 L2 loss,                     lr=[0.0004]                         0.0004
+[INFO] optimizer: lr=0.0004 betas=[0.9, 0.999] eps=1e-08 weight_decay=1e-08 amsgrad=False maximize=False foreach=None capturable=False differentiable=False fused=None initial_lr=0.0004 
+[INFO] scheduler: {'milestones': Counter({55: 1, 57: 1, 58: 1}), 'gamma': 0.1, 'base_lrs': [0.0004], 'last_epoch': 54, 'verbose': False, '_step_count': 55, '_get_lr_called_within_step': False, '_last_lr': [0.0004]}
+2025-11-19 19:47:36.701147: Validation starting epoch 54
+2025-11-19 19:49:28.082018: Training started epoch 55
+[INFO] epoch 55 L2 loss,                     lr=[4e-05]                         4e-05
+[INFO] optimizer: lr=4e-05 betas=[0.9, 0.999] eps=1e-08 weight_decay=1e-08 amsgrad=False maximize=False foreach=None capturable=False differentiable=False fused=None initial_lr=0.0004 
+[INFO] scheduler: {'milestones': Counter({55: 1, 57: 1, 58: 1}), 'gamma': 0.1, 'base_lrs': [0.0004], 'last_epoch': 55, 'verbose': False, '_step_count': 56, '_get_lr_called_within_step': False, '_last_lr': [4e-05]}
+2025-11-19 20:10:48.407435: Validation starting epoch 55
+2025-11-19 20:12:40.354283: Training started epoch 56
+[INFO] epoch 56 L2 loss,                     lr=[4e-05]                         4e-05
+[INFO] optimizer: lr=4e-05 betas=[0.9, 0.999] eps=1e-08 weight_decay=1e-08 amsgrad=False maximize=False foreach=None capturable=False differentiable=False fused=None initial_lr=0.0004 
+[INFO] scheduler: {'milestones': Counter({55: 1, 57: 1, 58: 1}), 'gamma': 0.1, 'base_lrs': [0.0004], 'last_epoch': 56, 'verbose': False, '_step_count': 57, '_get_lr_called_within_step': False, '_last_lr': [4e-05]}
+2025-11-19 20:33:04.440479: Validation starting epoch 56
+2025-11-19 20:34:54.316945: Training started epoch 57
+[INFO] epoch 57 L2 loss,                     lr=[4.000000000000001e-06]                         4.000000000000001e-06
+[INFO] optimizer: lr=4.000000000000001e-06 betas=[0.9, 0.999] eps=1e-08 weight_decay=1e-08 amsgrad=False maximize=False foreach=None capturable=False differentiable=False fused=None initial_lr=0.0004 
+[INFO] scheduler: {'milestones': Counter({55: 1, 57: 1, 58: 1}), 'gamma': 0.1, 'base_lrs': [0.0004], 'last_epoch': 57, 'verbose': False, '_step_count': 58, '_get_lr_called_within_step': False, '_last_lr': [4.000000000000001e-06]}
+2025-11-19 20:56:30.057823: Validation starting epoch 57
+2025-11-19 20:58:20.326578: Training started epoch 58
+[INFO] epoch 58 L2 loss,                     lr=[4.000000000000001e-07]                         4.000000000000001e-07
+[INFO] optimizer: lr=4.000000000000001e-07 betas=[0.9, 0.999] eps=1e-08 weight_decay=1e-08 amsgrad=False maximize=False foreach=None capturable=False differentiable=False fused=None initial_lr=0.0004 
+[INFO] scheduler: {'milestones': Counter({55: 1, 57: 1, 58: 1}), 'gamma': 0.1, 'base_lrs': [0.0004], 'last_epoch': 58, 'verbose': False, '_step_count': 59, '_get_lr_called_within_step': False, '_last_lr': [4.000000000000001e-07]}
+2025-11-19 21:19:24.048030: Validation starting epoch 58
+2025-11-19 21:21:13.625980: Training started epoch 59
+[INFO] epoch 59 L2 loss,                     lr=[4.000000000000001e-07]                         4.000000000000001e-07
+[INFO] optimizer: lr=4.000000000000001e-07 betas=[0.9, 0.999] eps=1e-08 weight_decay=1e-08 amsgrad=False maximize=False foreach=None capturable=False differentiable=False fused=None initial_lr=0.0004 
+[INFO] scheduler: {'milestones': Counter({55: 1, 57: 1, 58: 1}), 'gamma': 0.1, 'base_lrs': [0.0004], 'last_epoch': 59, 'verbose': False, '_step_count': 60, '_get_lr_called_within_step': False, '_last_lr': [4.000000000000001e-07]}
+2025-11-19 21:42:31.621396: Validation starting epoch 59
